@@ -1,0 +1,8 @@
+export { default as Root } from './AvatarRoot.vue'
+export { default as Image } from './AvatarImage.vue'
+export { default as Fallback } from './AvatarFallback.vue'
+export type { AvatarRootProps, AvatarRootState } from './AvatarRoot.vue'
+export type { AvatarImageProps, AvatarImageState } from './AvatarImage.vue'
+export type { AvatarFallbackProps, AvatarFallbackState } from './AvatarFallback.vue'
+export type { ImageLoadingStatus } from './context'
+export * from './attributes'

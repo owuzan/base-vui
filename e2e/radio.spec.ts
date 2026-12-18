@@ -1,0 +1,37 @@
+import { expect, test } from './fixtures'
+
+test.describe('Radio', () => {
+  test('pointer and label presses select a radio, disabled is skipped', async ({ demo, press }) => {
+    const page = await demo('radio')
+    const group = page.getByRole('radiogroup', { name: 'Size' })
+    const s = group.getByRole('radio', { name: 'S', exact: true })
+    const m = group.getByRole('radio', { name: 'M', exact: true })
+    const xl = group.getByRole('radio', { name: /XL/ })
+    await expect(m).toBeChecked()
+    await press(s)
+    await expect(s).toBeChecked()
+    await expect(m).not.toBeChecked()
+    await expect(page.locator('main p').last()).toHaveText('s')
+    await press(page.getByText('L', { exact: true }))
+    await expect(group.getByRole('radio', { name: 'L', exact: true })).toBeChecked()
+    await expect(xl).toHaveAttribute('data-disabled', '')
+    await page.getByText('XL (disabled)').click({ force: true })
+    await expect(xl).not.toBeChecked()
+  })
+
+  test('arrow keys move and select within the group', async ({ demo }) => {
+    const page = await demo('radio')
+    const group = page.getByRole('radiogroup', { name: 'Size' })
+    const m = group.getByRole('radio', { name: 'M', exact: true })
+    await m.focus()
+    await page.keyboard.press('ArrowDown')
+    const l = group.getByRole('radio', { name: 'L', exact: true })
+    await expect(l).toBeFocused()
+    await expect(l).toBeChecked()
+    await page.keyboard.press('ArrowDown')
+    await expect(group.getByRole('radio', { name: 'S', exact: true })).toBeChecked()
+    await page.keyboard.press('ArrowUp')
+    await expect(l).toBeChecked()
+    await expect(page.locator('main p').last()).toHaveText('l')
+  })
+})

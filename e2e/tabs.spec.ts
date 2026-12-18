@@ -1,0 +1,66 @@
+import { expect, section, test } from './fixtures'
+
+test.describe('Tabs', () => {
+  test('pointer selects tabs, the canceled tab stays inactive', async ({ demo, press }) => {
+    const page = await demo('tabs')
+    const s = section(page, 'Horizontal')
+    const overview = s.getByRole('tab', { name: 'Overview' })
+    const projects = s.getByRole('tab', { name: 'Projects' })
+    await expect(overview).toHaveAttribute('aria-selected', 'true')
+    await expect(s.getByRole('tabpanel', { name: 'Overview' })).toHaveText('Overview panel')
+    await press(projects)
+    await expect(projects).toHaveAttribute('aria-selected', 'true')
+    await expect(s.getByRole('tabpanel', { name: 'Projects' })).toHaveText('Projects panel')
+    await expect(s.getByRole('tabpanel')).toHaveCount(1)
+    await expect(s.getByText('value: projects (last activation direction: right)')).toBeVisible()
+    await expect(s.locator('.indicator')).toBeVisible()
+
+    await press(s.getByRole('tab', { name: 'Account settings' }))
+    await expect(projects).toHaveAttribute('aria-selected', 'true')
+    await expect(s.getByText(/value: projects/)).toBeVisible()
+
+    await press(overview)
+    await expect(s.getByText('value: overview (last activation direction: left)')).toBeVisible()
+  })
+
+  test('keyboard moves focus with arrows and activates with Enter', async ({ demo }) => {
+    const page = await demo('tabs')
+    const s = section(page, 'Horizontal')
+    const overview = s.getByRole('tab', { name: 'Overview' })
+    await overview.focus()
+    await page.keyboard.press('ArrowRight')
+    const projects = s.getByRole('tab', { name: 'Projects' })
+    await expect(projects).toBeFocused()
+    await expect(overview).toHaveAttribute('aria-selected', 'true')
+    await page.keyboard.press('Enter')
+    await expect(projects).toHaveAttribute('aria-selected', 'true')
+    await page.keyboard.press('End')
+    await expect(s.getByRole('tab', { name: 'Account settings' })).toBeFocused()
+    await page.keyboard.press('ArrowRight')
+    await expect(overview).toBeFocused()
+  })
+
+  test('vertical tabs activate on focus, skip the disabled tab and keep panels mounted', async ({
+    demo,
+  }) => {
+    const page = await demo('tabs')
+    const s = section(page, 'Vertical')
+    const first = s.getByRole('tab', { name: 'First' })
+    const third = s.getByRole('tab', { name: 'Third' })
+    await expect(s.getByRole('tablist')).toHaveAttribute('aria-orientation', 'vertical')
+    const disabled = s.getByRole('tab', { name: 'Disabled' })
+    await first.focus()
+    await page.keyboard.press('ArrowDown')
+    await expect(disabled).toBeFocused()
+    await expect(first).toHaveAttribute('aria-selected', 'true')
+    await page.keyboard.press('ArrowDown')
+    await expect(third).toBeFocused()
+    await expect(third).toHaveAttribute('aria-selected', 'true')
+    await expect(s.getByText('Panel 2')).toBeVisible()
+    await expect(s.getByText('Panel 0')).toBeAttached()
+    await expect(s.getByText('Panel 0')).toBeHidden()
+    await page.keyboard.press('Home')
+    await expect(first).toHaveAttribute('aria-selected', 'true')
+    await expect(disabled).toHaveAttribute('aria-disabled', 'true')
+  })
+})

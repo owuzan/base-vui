@@ -1,0 +1,106 @@
+import { center, expect, section, test } from './fixtures'
+
+test.describe('NumberField', () => {
+  test('steppers, keyboard and typing update and commit the value', async ({ demo, press }) => {
+    const page = await demo('number-field')
+    const s = section(page, 'Scrub area')
+    const input = s.getByRole('textbox', { name: 'Amount' })
+    await expect(input).toHaveValue('100')
+    await press(s.getByRole('button', { name: 'Increase' }))
+    await expect(input).toHaveValue('101')
+    await press(s.getByRole('button', { name: 'Decrease' }))
+    await press(s.getByRole('button', { name: 'Decrease' }))
+    await expect(s.getByText('Value: 99 · committed: 99')).toBeVisible()
+
+    await input.focus()
+    await page.keyboard.press('ArrowUp')
+    await expect(input).toHaveValue('100')
+    await page.keyboard.press('Shift+ArrowUp')
+    await expect(input).toHaveValue('110')
+    await page.keyboard.press('End')
+    await expect(input).toHaveValue('1,000')
+    await page.keyboard.press('ArrowUp')
+    await expect(input).toHaveValue('1,000')
+    await page.keyboard.press('Home')
+    await expect(input).toHaveValue('0')
+
+    await input.fill('42')
+    await expect(s.getByText(/Value: 42/)).toBeVisible()
+    await input.blur()
+    await expect(s.getByText('Value: 42 · committed: 42')).toBeVisible()
+    await input.fill('5000')
+    await input.blur()
+    await expect(input).toHaveValue('1,000')
+  })
+
+  test('wheel scrubs the focused input', async ({ demo, mobile }) => {
+    test.skip(mobile, 'no mouse wheel on touch devices')
+    const page = await demo('number-field')
+    const s = section(page, 'Scrub area')
+    const input = s.getByRole('textbox', { name: 'Amount' })
+    await input.focus()
+    await input.hover()
+    await page.mouse.wheel(0, -100)
+    await expect(input).toHaveValue('101')
+    await page.mouse.wheel(0, 100)
+    await expect(input).toHaveValue('100')
+  })
+
+  test('dragging the scrub area changes the value', async ({ demo, mobile, browserName }) => {
+    test.skip(mobile, 'pointer lock scrubbing is a mouse interaction')
+    test.skip(browserName === 'firefox', 'Firefox denies pointer lock in headless automation')
+    const page = await demo('number-field')
+    const s = section(page, 'Scrub area')
+    const input = s.getByRole('textbox', { name: 'Amount' })
+    const { x, y } = await center(s.getByText('Amount', { exact: true }))
+    await page.mouse.move(x, y)
+    await page.mouse.down()
+    await page.mouse.move(x + 30, y, { steps: 10 })
+    await page.mouse.up()
+    await expect
+      .poll(async () => Number((await input.inputValue()).replace(',', '')))
+      .toBeGreaterThan(100)
+  })
+
+  test('read-only field keeps its value and steppers are aria-disabled', async ({ demo }) => {
+    const page = await demo('number-field')
+    const s = section(page, 'Label inside the scrub area')
+    const input = s.locator('input#qty-input')
+    await expect(input).toHaveValue('3')
+    await expect(input).toHaveAttribute('readonly', '')
+    const increment = s.getByRole('button', { name: 'Increase' })
+    await expect(increment).toHaveAttribute('aria-disabled', 'true')
+    await increment.click({ force: true })
+    await expect(input).toHaveValue('3')
+    await s.getByText('Quantity (click focuses the input)').click()
+    await expect(input).toBeFocused()
+    await expect(s.getByText(/Hidden input: <input/)).toBeVisible()
+  })
+
+  test('currency field formats with the locale and steps by 0.5', async ({ demo, press }) => {
+    const page = await demo('number-field')
+    const s = section(page, 'Currency')
+    const input = s.getByRole('textbox', { name: 'Price' })
+    await expect(input).toHaveValue(/1\.234,50\s€/)
+    await press(s.getByRole('button', { name: 'Increase' }))
+    await expect(input).toHaveValue(/1\.235,00\s€/)
+    await input.fill('7,5')
+    await input.blur()
+    await expect(input).toHaveValue(/7,50\s€/)
+  })
+
+  test('percent field snaps on step and the disabled field ignores input', async ({
+    demo,
+    press,
+  }) => {
+    const page = await demo('number-field')
+    const s = section(page, 'Percent')
+    const percent = s.getByRole('textbox', { name: 'Percent' })
+    await expect(percent).toHaveValue('25%')
+    await press(s.getByRole('button', { name: 'Increase' }).first())
+    await expect(percent).toHaveValue('30%')
+    const disabled = s.getByRole('textbox', { name: 'Disabled' })
+    await expect(disabled).toBeDisabled()
+    await expect(s.getByRole('button', { name: 'Increase' }).last()).toBeDisabled()
+  })
+})

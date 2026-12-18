@@ -1,0 +1,85 @@
+import { center, expect, longPress, test } from './fixtures'
+
+test.describe('ContextMenu', () => {
+  test('right click opens at the cursor and an item runs its action', async ({ demo, mobile }) => {
+    test.skip(mobile, 'touch flow covered by the long press test')
+    const page = await demo('context-menu')
+    const area = page.getByText('Right click here')
+    const { box } = await center(area)
+    await page.mouse.click(box.x + 30, box.y + 20, { button: 'right' })
+    const menu = page.getByRole('menu')
+    await expect(menu).toBeVisible()
+    const menuBox = (await menu.boundingBox())!
+    expect(Math.abs(menuBox.x - (box.x + 30))).toBeLessThan(40)
+    await expect(area).toHaveAttribute('data-popup-open', '')
+
+    await menu.getByRole('menuitem', { name: 'Reload' }).click()
+    await expect(menu).toBeHidden()
+    await expect(page.getByText(/last action: Reload/)).toBeVisible()
+  })
+
+  test('keyboard navigates, skips disabled items, toggles checkbox and opens the submenu', async ({
+    demo,
+    mobile,
+  }) => {
+    test.skip(mobile, 'no right click on iOS')
+    const page = await demo('context-menu')
+    const area = page.getByText('Right click here')
+    await area.click({ button: 'right' })
+    const menu = page.getByRole('menu').first()
+    await expect(menu).toBeVisible()
+    await page.keyboard.press('ArrowDown')
+    await expect(menu.getByRole('menuitem', { name: 'Back' })).toBeFocused()
+    await page.keyboard.press('ArrowDown')
+    await page.keyboard.press('ArrowDown')
+    await expect(menu.getByRole('menuitemcheckbox', { name: 'Word wrap' })).toBeFocused()
+    await expect(page.getByText(/highlighted: .*Word wrap \(keyboard\)/)).toBeVisible()
+    await page.keyboard.press('Enter')
+    await expect(page.getByText(/wrap: true/)).toBeVisible()
+
+    await area.click({ button: 'right' })
+    await expect(menu).toBeVisible()
+    await page.keyboard.press('End')
+    await expect(menu.getByRole('menuitem', { name: /More tools/ })).toBeFocused()
+    await page.keyboard.press('ArrowRight')
+    const submenu = page.getByRole('menu').nth(1)
+    await expect(submenu).toBeVisible()
+    await expect(submenu.getByRole('menuitem', { name: 'Inspect' })).toBeFocused()
+    await page.keyboard.press('ArrowLeft')
+    await expect(submenu).toBeHidden()
+    await expect(menu.getByRole('menuitem', { name: /More tools/ })).toBeFocused()
+    await page.keyboard.press('ArrowRight')
+    await page.keyboard.press('ArrowDown')
+    await page.keyboard.press('Enter')
+    await expect(page.getByRole('menu')).toHaveCount(0)
+    await expect(page.getByText(/last action: Save page/)).toBeVisible()
+  })
+
+  test('Escape and outside press close the menu', async ({ demo, mobile }) => {
+    test.skip(mobile, 'no right click on iOS')
+    const page = await demo('context-menu')
+    const area = page.getByText('Right click here')
+    await area.click({ button: 'right' })
+    await expect(page.getByRole('menu')).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('menu')).toBeHidden()
+    await area.click({ button: 'right' })
+    await expect(page.getByRole('menu')).toBeVisible()
+    await page.mouse.click(5, 5)
+    await expect(page.getByRole('menu')).toBeHidden()
+  })
+
+  test('long press opens the menu on touch and a tap runs an item', async ({ demo, mobile }) => {
+    test.skip(!mobile, 'touch only')
+    const page = await demo('context-menu')
+    const area = page.getByText('Right click here')
+    const point = await center(area)
+    await longPress(page, point)
+    const menu = page.getByRole('menu')
+    await expect(menu).toBeVisible()
+    await page.waitForTimeout(600)
+    await menu.getByRole('menuitem', { name: 'Back' }).tap()
+    await expect(menu).toBeHidden()
+    await expect(page.getByText(/last action: Back/)).toBeVisible()
+  })
+})

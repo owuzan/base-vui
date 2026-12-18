@@ -1,0 +1,6 @@
+export { default as Root } from './RadioRoot.vue'
+export { default as Indicator } from './RadioIndicator.vue'
+export type { RadioRootProps } from './RadioRoot.vue'
+export type { RadioIndicatorProps } from './RadioIndicator.vue'
+export type { RadioIndicatorState, RadioRootState } from './context'
+export { RadioIndicatorDataAttributes, RadioRootDataAttributes } from './dataAttributes'

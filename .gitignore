@@ -1,0 +1,13 @@
+node_modules
+dist
+coverage
+.vitest-attachments
+__screenshots__
+*.log
+.DS_Store
+test-results
+playwright-report
+.impeccable
+.nuxt
+.output
+.wrangler
