@@ -1,4 +1,5 @@
 import { onScopeDispose, toValue, watch, type MaybeRefOrGetter } from 'vue'
+import { isClient } from '../../utils/ssr'
 
 let lockCount = 0
 let restore: (() => void) | undefined
@@ -33,6 +34,7 @@ function unlock() {
 
 /** Locks document scrolling while `active` is true. Reference counted across all callers. */
 export function useScrollLock(active: MaybeRefOrGetter<boolean>) {
+  if (!isClient) return
   let locked = false
   const set = (value: boolean) => {
     if (value === locked) return

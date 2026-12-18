@@ -1,0 +1,37 @@
+import { describe, expect, it } from 'vitest'
+import { renderFixture } from './entry-server'
+import { fixtureNames } from './fixtures'
+
+describe('server rendering', () => {
+  it('runs without DOM globals', () => {
+    expect(typeof window).toBe('undefined')
+    expect(typeof document).toBe('undefined')
+    expect(typeof requestAnimationFrame).toBe('undefined')
+  })
+
+  it.each(fixtureNames)('renders %s without errors, warnings or pending timers', async (name) => {
+    await renderFixture(name)
+    const timers = () =>
+      process.getActiveResourcesInfo().filter((type) => type === 'Timeout').length
+    const before = timers()
+    const result = await renderFixture(name)
+    expect(result.warnings).toEqual([])
+    expect(result.html.length).toBeGreaterThan(0)
+    expect(timers()).toBe(before)
+  })
+
+  it.each(fixtureNames)('renders %s deterministically', async (name) => {
+    const first = await renderFixture(name)
+    const second = await renderFixture(name)
+    expect(second.html).toBe(first.html)
+  })
+
+  it('renders closed state for portaled popups and keeps inline open state', async () => {
+    const { html, teleports } = await renderFixture('OpenStates')
+    expect(Object.values(teleports).join('')).toBe('')
+    expect(html).not.toContain('Rendered open')
+    expect(html).toContain('Panel A')
+    expect(html).toContain('Panel B')
+    expect(html).toMatch(/role="tab" aria-selected="true"/)
+  })
+})

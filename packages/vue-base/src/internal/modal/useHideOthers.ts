@@ -6,6 +6,7 @@ import {
   watch,
   type MaybeRefOrGetter,
 } from 'vue'
+import { isClient } from '../../utils/ssr'
 import { getExemptElements } from '../layer/exempt'
 
 export interface HideOthersOptions {
@@ -81,6 +82,7 @@ export function useHideOthers(
   keep: () => Element[],
   options: HideOthersOptions = {},
 ) {
+  if (!isClient) return
   ensureScope()
   const request: HideRequest = { keep, mode: options.mode ?? 'aria-hidden' }
   const remove = () => {

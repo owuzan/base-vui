@@ -1,4 +1,5 @@
 import { onScopeDispose } from 'vue'
+import { isClient } from './ssr'
 
 export interface Timeout {
   start: (delay: number, fn: () => void) => void
@@ -37,6 +38,7 @@ export function useAnimationFrame(): AnimationFrame {
     id = undefined
   }
   const request = (fn: () => void) => {
+    if (!isClient) return
     cancel()
     id = requestAnimationFrame(() => {
       id = undefined

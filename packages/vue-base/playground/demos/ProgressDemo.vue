@@ -1,12 +1,15 @@
 <script setup lang="ts">
-import { onBeforeUnmount, ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { Progress } from 'vue-base'
 
 const value = ref(20)
 const playing = ref(true)
-const timer = setInterval(() => {
-  if (playing.value) value.value = value.value >= 100 ? 0 : value.value + 10
-}, 800)
+let timer: ReturnType<typeof setInterval> | undefined
+onMounted(() => {
+  timer = setInterval(() => {
+    if (playing.value) value.value = value.value >= 100 ? 0 : value.value + 10
+  }, 800)
+})
 onBeforeUnmount(() => clearInterval(timer))
 </script>
 

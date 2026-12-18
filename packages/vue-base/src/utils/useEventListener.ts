@@ -1,5 +1,6 @@
 import { onScopeDispose, toValue, watch, type MaybeRefOrGetter } from 'vue'
 import { unrefElement, type MaybeElementRef } from './dom'
+import { isClient } from './ssr'
 
 type Target = EventTarget | MaybeElementRef | null | undefined
 
@@ -28,6 +29,7 @@ export function useEventListener(
   handler: (event: Event) => void,
   options?: boolean | AddEventListenerOptions,
 ): () => void {
+  if (!isClient) return () => {}
   let cleanup: (() => void) | undefined
 
   const stopWatch = watch(

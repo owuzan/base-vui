@@ -20,6 +20,7 @@ import {
   focusElement,
   getActiveElement,
   getTabbables,
+  isClient,
   mergeProps,
   useControllableState,
   useEventListener,
@@ -138,7 +139,7 @@ function settleInstant() {
     })
   })
 }
-if (open.value) settleInstant()
+if (open.value && isClient) settleInstant()
 watch(open, (isOpen, wasOpen) => {
   cancelInstantFrame()
   if (!isOpen) {

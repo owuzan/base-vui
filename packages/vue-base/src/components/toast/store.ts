@@ -1,7 +1,7 @@
 import { markRaw, ref, shallowRef, type Ref, type VNode, type VNodeChild } from 'vue'
 import type { PositionerProps } from '../../internal/floating'
 import type { PrimitiveProps } from '../../internal/primitive'
-import { contains, getActiveElement } from '../../utils'
+import { contains, getActiveElement, isClient } from '../../utils'
 
 export type ToastPriority = 'low' | 'high'
 export type ToastTransitionStatus = 'starting' | 'ending' | undefined
@@ -363,6 +363,7 @@ export class ToastStore<Data extends object = ToastData> implements ToastMethods
   }
 
   private scheduleTimer(id: string, delay: number) {
+    if (!isClient) return
     const timer: Timer = { delay, remaining: delay, startedAt: 0, handle: undefined }
     this.timers.set(id, timer)
     if (!this.paused) this.startTimer(id, timer)

@@ -2,7 +2,7 @@
 import { computed, onScopeDispose, useAttrs, watch } from 'vue'
 import { Primitive, useForwardElement, type PrimitiveProps } from '../../internal/primitive'
 import { useTransitionStatus, type TransitionStatus } from '../../internal/transition'
-import { dataAttrs, mergeProps } from '../../utils'
+import { dataAttrs, isClient, mergeProps, useClientOnlyReady } from '../../utils'
 import { useAvatarRootContext, type ImageLoadingStatus } from './context'
 
 export interface AvatarImageProps extends PrimitiveProps {
@@ -55,11 +55,14 @@ function detach() {
   loader = undefined
 }
 
+const clientReady = useClientOnlyReady()
+
 // Preload off-DOM so the <img> is only rendered once it can actually be shown.
 watch(
   () => [props.src, props.srcset, props.sizes, props.crossorigin, props.referrerpolicy] as const,
   ([src, srcset, sizes, crossOrigin, referrerPolicy]) => {
     detach()
+    if (!isClient) return
     if (!src && !srcset) {
       setStatus('error')
       return
@@ -82,7 +85,7 @@ watch(
     if (sizes) image.sizes = sizes
     if (srcset) image.srcset = srcset
     if (src) image.src = src
-    if (image.complete && image.naturalWidth > 0) setStatus('loaded')
+    if (clientReady.value && image.complete && image.naturalWidth > 0) setStatus('loaded')
   },
   { immediate: true },
 )

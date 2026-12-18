@@ -50,8 +50,16 @@ watch(
   { immediate: true },
 )
 
-useEventListener(window, 'blur', () => (store.windowFocused.value = false))
-useEventListener(window, 'focus', () => (store.windowFocused.value = true))
+useEventListener(
+  () => window,
+  'blur',
+  () => (store.windowFocused.value = false),
+)
+useEventListener(
+  () => window,
+  'focus',
+  () => (store.windowFocused.value = true),
+)
 
 watch(
   () => props.toastManager,

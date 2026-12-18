@@ -11,6 +11,7 @@ import {
   type MaybeRefOrGetter,
 } from 'vue'
 import { unrefElement, type MaybeElementRef } from '../../utils/dom'
+import { isClient } from '../../utils/ssr'
 import {
   getSubtreeElements,
   layerContains,
@@ -98,24 +99,28 @@ export function useLayer(options: UseLayerOptions): LayerApi {
     dismiss: (reason, event) => options.onDismiss?.(reason, event),
   }
 
-  parent?.children.add(node)
   provide(LayerKey, node)
-  retainGlobalListeners()
 
-  watch(
-    open,
-    (value) => {
-      if (value) pushOpenLayer(node)
-      else removeOpenLayer(node)
-    },
-    { immediate: true, flush: 'sync' },
-  )
+  // The layer tree and its document listeners are module state: never touch them on the server.
+  if (isClient) {
+    parent?.children.add(node)
+    retainGlobalListeners()
 
-  onScopeDispose(() => {
-    removeOpenLayer(node)
-    parent?.children.delete(node)
-    releaseGlobalListeners()
-  })
+    watch(
+      open,
+      (value) => {
+        if (value) pushOpenLayer(node)
+        else removeOpenLayer(node)
+      },
+      { immediate: true, flush: 'sync' },
+    )
+
+    onScopeDispose(() => {
+      removeOpenLayer(node)
+      parent?.children.delete(node)
+      releaseGlobalListeners()
+    })
+  }
 
   return {
     node,

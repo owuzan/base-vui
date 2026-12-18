@@ -8,6 +8,7 @@ import {
   type InjectionKey,
   type Ref,
 } from 'vue'
+import { useClientOnlyReady } from '../../utils/ssr'
 
 export interface CollectionItem<T> {
   element: HTMLElement
@@ -40,12 +41,19 @@ export function createCollection<T = undefined>(name: string) {
 
   function provideCollection(): Collection<T> {
     const entries = shallowReactive(new Set<Entry<T>>())
+    // While hydrating, items register one by one; keep indexes at -1 (as on the server) until mount.
+    const ready = useClientOnlyReady()
     const items = computed(() =>
-      sortByDomOrder(
-        [...entries]
-          .filter((entry) => !!entry.element.value)
-          .map((entry) => ({ element: entry.element.value as HTMLElement, data: entry.data() })),
-      ),
+      !ready.value
+        ? []
+        : sortByDomOrder(
+            [...entries]
+              .filter((entry) => !!entry.element.value)
+              .map((entry) => ({
+                element: entry.element.value as HTMLElement,
+                data: entry.data(),
+              })),
+          ),
     )
     const collection: Collection<T> = {
       items,
