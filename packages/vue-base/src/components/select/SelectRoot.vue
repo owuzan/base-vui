@@ -434,6 +434,7 @@ const context: SelectRootContext = {
     collection.items.value.findIndex((item) => isSelected(item.data.value)),
   ),
   alignedMode: ref(false),
+  alignedScrollerHeight: ref('none'),
   positionPopup: shallowRef(null),
   scroll,
   updateScroll,

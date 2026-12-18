@@ -188,6 +188,8 @@ export interface SelectRootContext {
   selectedIndex: ComputedRef<number>
   /** Whether the popup is positioned over the trigger (`alignItemWithTrigger`). */
   alignedMode: Ref<boolean>
+  /** Max height of the scrolling element while aligned: the popup's room minus its own chrome. */
+  alignedScrollerHeight: Ref<string>
   /** Set by the Positioner: lays the popup out before initial focus is placed. */
   positionPopup: ShallowRef<(() => Promise<void>) | null>
   scroll: Ref<{ top: number; max: number }>

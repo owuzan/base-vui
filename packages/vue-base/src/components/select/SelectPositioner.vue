@@ -149,6 +149,7 @@ async function alignWithTrigger() {
     ...anchorVars,
     '--available-height': 'none',
   }
+  ctx.alignedScrollerHeight.value = 'none'
   await nextTick()
   scroller.scrollTop = 0
 
@@ -191,11 +192,12 @@ async function alignWithTrigger() {
     left: `${left}px`,
     ...anchorVars,
     '--available-width': `${viewportWidth - padding.left - padding.right}px`,
-    '--available-height': `${Math.floor(height - chrome)}px`,
+    '--available-height': `${Math.floor(height)}px`,
     '--transform-origin': `${triggerRect.left + triggerRect.width / 2 - left}px ${
       triggerRect.top + triggerRect.height / 2 - top
     }px`,
   }
+  ctx.alignedScrollerHeight.value = `${Math.floor(height - chrome)}px`
   await nextTick()
   scroller.scrollTop = scrollTop
 }

@@ -29,7 +29,7 @@ const rootProps = computed(() =>
       'aria-labelledby': ctx.labelId.value,
       'aria-multiselectable': ctx.multiple.value ? 'true' : undefined,
       style: ctx.alignedMode.value
-        ? { maxHeight: 'var(--available-height)', overflowY: 'auto' }
+        ? { maxHeight: ctx.alignedScrollerHeight.value, overflowY: 'auto' }
         : undefined,
       class: ctx.alignedMode.value ? DISABLE_SCROLLBAR_CLASS : undefined,
     },

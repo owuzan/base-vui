@@ -1554,6 +1554,23 @@ describe('Select parity', () => {
         .toBeLessThan(2)
     })
 
+    it('sets --available-height to the room for the whole popup, padding included', async () => {
+      await renderSelect(
+        basic({
+          before: '<div style="height: 200px"></div>',
+          popup:
+            'style="box-sizing: border-box; padding: 8px 0; border: 1px solid; display: flex; flex-direction: column; max-height: var(--available-height)"',
+        }),
+      )
+      await userEvent.click(trigger())
+      await expect.element(page.getByTestId('positioner')).toHaveAttribute('data-side', 'none')
+      const list = page.getByTestId('list').element() as HTMLElement
+      const popup = page.getByTestId('popup').element() as HTMLElement
+      await expect.poll(() => list.scrollHeight - list.clientHeight).toBe(0)
+      expect(popup.scrollHeight - popup.clientHeight).toBe(0)
+      expect(list.getBoundingClientRect().height).toBeCloseTo(list.scrollHeight, 0)
+    })
+
     it('keeps the fallback position while the popup closes', async () => {
       const onOutside = vi.fn()
       await renderSelect(basic({ root: ':modal="false"' }))

@@ -26,11 +26,7 @@ const role = ref('viewer')
               <Select.Icon class="select-icon"><PhCaretUpDown :size="16" /></Select.Icon>
             </Select.Trigger>
             <Select.Portal>
-              <Select.Positioner
-                class="select-positioner"
-                :align-item-with-trigger="false"
-                :side-offset="6"
-              >
+              <Select.Positioner class="select-positioner">
                 <Select.Popup class="select-popup">
                   <Select.List class="select-list">
                     <Select.Item

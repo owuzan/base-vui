@@ -145,7 +145,7 @@ const rootProps = computed(() =>
       hidden: !ctx.mounted.value || undefined,
       style:
         ctx.alignedMode.value && !hasList.value
-          ? { maxHeight: 'var(--available-height)', overflowY: 'auto' }
+          ? { maxHeight: ctx.alignedScrollerHeight.value, overflowY: 'auto' }
           : undefined,
       class: ctx.alignedMode.value && !hasList.value ? DISABLE_SCROLLBAR_CLASS : undefined,
       onKeydown,
