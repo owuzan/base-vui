@@ -14,12 +14,18 @@ Hepsi ücretsiz katmanlarda çalışır: Cloudflare Pages (statik site, ayda 500
 
    | Ayar                   | Değer                      |
    | ---------------------- | -------------------------- |
+   | Production branch      | `main`                     |
+   | Build system version   | v3                         |
    | Framework preset       | None                       |
    | Root directory         | _(boş bırakın, repo kökü)_ |
    | Build command          | `pnpm docs:build`          |
    | Build output directory | `apps/docs/.output/public` |
 
    `pnpm docs:build` önce kütüphaneyi derler (`pnpm build`), sonra `apps/docs` içinde `nuxt generate` çalıştırır ve tüm sayfaları prerender eder.
+
+   Build system v3 (Node 22+ ve güncel pnpm destekler) seçili olmalı; eski projelerde **Settings → Build → Build system version** altından değiştirilir. Production branch `main` olmalı; diğer branch'ler preview olarak dağıtılır.
+
+   Öneri: Nuxt, Cloudflare ortamını algılayınca Nitro preset'ini otomatik olarak `cloudflare-pages`'e çevirebilir ve çıktıya `_worker.js` ekleyebilir. Site tamamen statik olduğu için `apps/docs/nuxt.config.ts` içinde preset'i `nitro: { preset: 'static' }` olarak sabitleyin (bu değişiklik henüz yapılmadı, docs sitesiyle birlikte yapılacak).
 
 3. **Settings → Environment variables** (Production ve Preview için):
 
@@ -52,6 +58,6 @@ Yayın, `release.yml` iş akışında `npm publish --provenance` ile yapılır; 
    git push origin main --tags
    ```
 
-3. `Release` iş akışı lint, typecheck ve testleri çalıştırır, tag'in `package.json` sürümüyle aynı olduğunu kontrol eder, paketi derler ve npm'e yayınlar.
+3. `Release` iş akışı tag'lenen commit'in `main` içinde olduğunu doğrular, lint, typecheck ve testleri çalıştırır, tag'in `package.json` sürümüyle aynı olduğunu kontrol eder, paketi derler ve npm'e yayınlar.
 
 Paket adını değiştirmek için: `node scripts/rename-package.mjs @yeni/ad` ve ardından `pnpm install`.
