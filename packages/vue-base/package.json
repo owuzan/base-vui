@@ -41,7 +41,7 @@
   },
   "scripts": {
     "dev": "vite --config playground/vite.config.ts",
-    "build": "vite build && vue-tsc -p tsconfig.build.json",
+    "build": "vite build && vue-tsc -p tsconfig.build.json && node scripts/fix-dts-specifiers.mjs",
     "test": "vitest run",
     "test:ssr": "vitest run tests/ssr",
     "test:watch": "vitest",
