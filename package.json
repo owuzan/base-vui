@@ -16,7 +16,8 @@
     "format": "prettier --write .",
     "dev": "pnpm --filter ./packages/vue-base dev",
     "docs:dev": "pnpm build && pnpm --filter ./apps/docs dev",
-    "docs:build": "pnpm build && pnpm --filter ./apps/docs generate"
+    "docs:build": "pnpm build && pnpm --filter ./apps/docs generate",
+    "format:check": "prettier --check ."
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

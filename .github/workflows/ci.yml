@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Lint, typecheck, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright Chromium
+        run: pnpm --filter ./packages/vue-base exec playwright install --with-deps chromium
+
+      - name: Lint
+        run: pnpm lint && pnpm format:check
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Unit tests (Vitest browser mode, Chromium; includes hydration tests)
+        run: pnpm --filter ./packages/vue-base exec vitest run --project unit
+
+      - name: SSR tests (renderToString in Node)
+        run: pnpm --filter ./packages/vue-base exec vitest run --project ssr
+
+      - name: Build library
+        run: pnpm build
+
+      - name: Check package contents
+        working-directory: packages/vue-base
+        run: |
+          pnpm pack --pack-destination "$RUNNER_TEMP"
+          tar tzf "$RUNNER_TEMP"/*.tgz | grep -vE '^package/(dist/.*\.(js|d\.ts)|README\.md|LICENSE|package\.json)$' && exit 1 || true
+
+      - name: Prerender docs (nuxt generate)
+        run: pnpm --filter ./apps/docs generate
+
+      - name: SSR e2e on the prerendered docs (Chromium)
+        run: pnpm --filter ./apps/docs test:e2e --project chromium
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: |
+            apps/docs/test-results
+            packages/vue-base/test-results
+          retention-days: 7
+
+  e2e:
+    name: Library e2e (Chromium)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter ./packages/vue-base exec playwright install --with-deps chromium
+      - run: pnpm --filter ./packages/vue-base test:e2e --project chromium
