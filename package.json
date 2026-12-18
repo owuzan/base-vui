@@ -10,13 +10,13 @@
     "build": "pnpm --filter ./packages/vue-base build",
     "test": "pnpm --filter ./packages/vue-base test",
     "test:ssr": "pnpm --filter ./packages/vue-base test:ssr",
-    "test:e2e": "pnpm -r --workspace-concurrency=1 test:e2e",
+    "test:e2e": "pnpm build && pnpm --filter ./apps/docs generate && pnpm -r --workspace-concurrency=1 test:e2e",
     "typecheck": "pnpm -r typecheck",
     "lint": "eslint .",
     "format": "prettier --write .",
     "dev": "pnpm --filter ./packages/vue-base dev",
-    "docs:dev": "pnpm --filter ./apps/docs dev",
-    "docs:build": "pnpm --filter ./apps/docs generate"
+    "docs:dev": "pnpm build && pnpm --filter ./apps/docs dev",
+    "docs:build": "pnpm build && pnpm --filter ./apps/docs generate"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

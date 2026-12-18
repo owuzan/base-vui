@@ -1,0 +1,25 @@
+{
+  "name": "@vue-base/docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/ensure-port-free.mjs 6200",
+    "dev": "nuxt dev --port 6200",
+    "build": "nuxt build",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@owuzan/vue-base": "workspace:*",
+    "nuxt": "^4.7.1",
+    "vue": "^3.5.48"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "typescript": "^6.0.3",
+    "vue-tsc": "^3.4.3"
+  }
+}
