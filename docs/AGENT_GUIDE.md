@@ -1,12 +1,13 @@
 # Agent guide: building a component
 
-Read `CONVENTIONS.md` first. This guide says which shared pieces to use and how to ship a component folder. `src/components/button` is the reference implementation: copy its shape.
+Read `CONVENTIONS.md` first. This guide says which shared pieces to use and how to ship a component folder. All paths below are relative to `packages/vue-base/` (run the commands there). `src/components/button` is the reference implementation: copy its shape.
 
 ## Commands
 
 ```sh
 VITEST_PORT=<port> pnpm vitest run src/components/<name>   # only your tests; parallel runs need distinct ports
-pnpm test                               # everything
+pnpm test                               # everything (browser unit tests, SSR in Node, hydration)
+pnpm test:ssr                           # only tests/ssr: renderToString in Node + hydration in Chromium
 pnpm test:e2e                           # Playwright e2e over every playground demo (chromium, firefox, webkit-iphone)
 pnpm typecheck && pnpm lint             # must be green before you are done
 pnpm dev                                # playground on http://localhost:6180
@@ -84,7 +85,8 @@ All imports come from `src/internal` (`../../internal/<area>`) or `src/utils`.
 | Enter/exit animations                                          | `const { mounted, transitionAttrs } = useTransitionStatus(open, popupEl, { onComplete: v => emit('openChangeComplete', v) })`. Render with `v-if="mounted"` (or `hidden` when keepMounted) and spread `transitionAttrs`. For always-mounted parts, use `useOpenChangeComplete`.                                                                                                                                                                                                                                                                 |
 | Lists with arrow keys                                          | `createCollection<Data>('menu')` once per component kind (in `context.ts`). Root calls `provideCollection()`, items call `useCollectionItem(el, () => data)` to get `index`. Then `useRovingFocus({ items: () => collection.elements.value, highlightedIndex, orientation, loop, typeahead })`: attach `onKeydown` to the container, use `getTabIndex(i)` on items, and call `highlight(i, { focus: false })` on item focus or hover. Set `focusItems: false` for `aria-activedescendant` widgets (Combobox).                                   |
 | RTL                                                            | `useDirection()` (set by `DirectionProvider`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| Timers / listeners                                             | `useTimeout`, `useAnimationFrame`, `useEventListener` (all cleaned up automatically)                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Server / hydration safety                                      | `isClient` and `useClientOnlyReady()` (`src/utils/ssr.ts`). See "SSR checklist" below.                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Timers / listeners                                             | `useTimeout`, `useAnimationFrame`, `useEventListener` (all cleaned up automatically, no-ops on the server)                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | Toast viewport                                                 | Put the `data-base-ui-toast-viewport` attribute on it (or call `useLayerExemption(el)`). Presses inside it never dismiss layers, and it is never hidden or made inert.                                                                                                                                                                                                                                                                                                                                                                          |
 
 `tests/fixtures/TestPopup.vue` is a small popup built only from these internals. Read it to see how they fit together.
@@ -132,6 +134,16 @@ describe('Popover', () => {
 - Playwright refuses to click elements that are `disabled` or `aria-disabled`; pass `{ force: true }` when you test that a click is blocked.
 - Cover what `CONVENTIONS.md` lists: ARIA, controlled + uncontrolled, keyboard, pointer, disabled, data attributes and transitions. For layers, also test nesting (outside press inside a child, Escape order).
 - DOM is cleaned up before each test, and teleported content is unmounted with it.
+
+## SSR checklist
+
+Every part is server-rendered and hydrated by `tests/ssr` through the playground demos, so your demo is your SSR test.
+
+- No DOM globals in setup, module scope, `computed`s or immediate watchers. Pass getters to `useEventListener` (`() => window`), not `window`.
+- Rendered markup must not depend on DOM measurements, element refs or collection indexes before mount. If it must, gate it with `useClientOnlyReady()` so the server and the first client render agree.
+- Use `useId()` for ids; never render the same id twice (the SSR test checks it).
+- Never start timers on the server; `useTimeout` is fine because it only starts from handlers and watchers that do not run there.
+- `pnpm test:ssr` must pass. If the demo needs a state it does not show (for example `defaultOpen`), add it to `tests/ssr/fixtures/OpenStates.vue`.
 
 ## Playground demo
 

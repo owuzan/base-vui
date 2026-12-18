@@ -43,7 +43,14 @@ export default tseslint.config(
     },
   },
   {
-    files: ['**/playground/**', '**/*.test.ts', '**/tests/**', '**/e2e/**', 'apps/**'],
+    files: [
+      '**/playground/**',
+      '**/*.test.ts',
+      '**/tests/**',
+      '**/e2e/**',
+      'apps/**',
+      'scripts/**',
+    ],
     rules: { 'no-console': 'off', 'vue/one-component-per-file': 'off' },
   },
   prettier,
