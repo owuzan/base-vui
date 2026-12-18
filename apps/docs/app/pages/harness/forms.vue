@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { definePageMeta } from '#imports'
 import {
   Button,
   Checkbox,
@@ -18,6 +19,8 @@ import {
   ToggleGroup,
 } from '@owuzan/vue-base'
 import { ref } from 'vue'
+
+definePageMeta({ layout: 'harness' })
 
 const presses = ref(0)
 const checked = ref(true)

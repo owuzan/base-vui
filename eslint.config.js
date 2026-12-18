@@ -53,5 +53,9 @@ export default tseslint.config(
     ],
     rules: { 'no-console': 'off', 'vue/one-component-per-file': 'off' },
   },
+  {
+    files: ['apps/docs/app/components/doc/CodeBlock.vue'],
+    rules: { 'vue/no-v-html': 'off' },
+  },
   prettier,
 )

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { definePageMeta } from '#imports'
 import {
   AlertDialog,
   Autocomplete,
@@ -16,6 +17,8 @@ import {
   Tooltip,
 } from '@owuzan/vue-base'
 import { ref } from 'vue'
+
+definePageMeta({ layout: 'harness' })
 
 const fruits = ['Apple', 'Banana', 'Cherry']
 const fruit = ref<string | null>(null)

@@ -24,7 +24,16 @@ const test = base.extend<{
   },
 })
 
-const pages = ['/', '/forms', '/overlays', '/display', '/scenarios']
+const pages = [
+  '/',
+  '/components/select',
+  '/guides/installation',
+  '/harness',
+  '/harness/forms',
+  '/harness/overlays',
+  '/harness/display',
+  '/harness/scenarios',
+]
 
 test.describe('prerendered pages', () => {
   for (const path of pages) {
@@ -34,21 +43,21 @@ test.describe('prerendered pages', () => {
   }
 
   test('server HTML contains the components and no portaled popups', async ({ request }) => {
-    const forms = await (await request.get('/forms')).text()
+    const forms = await (await request.get('/harness/forms')).text()
     expect(forms).toContain('role="switch"')
     expect(forms).toContain('role="radiogroup"')
     expect(forms).toContain('type="range"')
     expect(forms.match(/id="([^"]+)"/g)!.length).toBe(new Set(forms.match(/id="([^"]+)"/g)).size)
-    const display = await (await request.get('/display')).text()
+    const display = await (await request.get('/harness/display')).text()
     expect(display).toContain('role="tablist"')
     expect(display).toContain('Panel one')
-    const overlays = await (await request.get('/overlays')).text()
+    const overlays = await (await request.get('/harness/overlays')).text()
     expect(overlays).toContain('Toggle initial dialog')
     expect(overlays).not.toContain('Initially open')
   })
 
   test('client-side navigation keeps working', async ({ visit, press }) => {
-    const page = await visit('/')
+    const page = await visit('/harness')
     for (const name of ['Forms', 'Overlays', 'Display', 'Layered scenarios']) {
       await press(page.getByRole('navigation', { name: 'Pages' }).getByRole('link', { name }))
       await expect(page.getByRole('heading', { level: 1, name })).toBeVisible()
@@ -58,7 +67,7 @@ test.describe('prerendered pages', () => {
 
 test.describe('interactions after hydration', () => {
   test('form controls', async ({ visit, press }) => {
-    const page = await visit('/forms')
+    const page = await visit('/harness/forms')
     await press(page.getByTestId('button'))
     await expect(page.getByTestId('button')).toHaveText('Pressed 1')
     await press(page.getByTestId('checkbox'))
@@ -72,7 +81,7 @@ test.describe('interactions after hydration', () => {
   })
 
   test('overlays', async ({ visit, press }) => {
-    const page = await visit('/overlays')
+    const page = await visit('/harness/overlays')
     await expect(page.getByRole('dialog', { name: 'Initially open' })).toBeVisible()
     await press(page.getByRole('button', { name: 'Close initial' }))
     await expect(page.getByRole('dialog', { name: 'Initially open' })).toBeHidden()
@@ -95,7 +104,7 @@ test.describe('interactions after hydration', () => {
   })
 
   test('Select inside Dialog and a toast while the dialog is open', async ({ visit, press }) => {
-    const page = await visit('/scenarios')
+    const page = await visit('/harness/scenarios')
     await press(page.getByRole('button', { name: 'Open select dialog' }))
     const dialog = page.getByRole('dialog', { name: 'Select dialog' })
     await expect(dialog).toBeVisible()
@@ -118,7 +127,7 @@ test.describe('interactions after hydration', () => {
   })
 
   test('Dialog inside Dialog with a Select', async ({ visit, press }) => {
-    const page = await visit('/scenarios')
+    const page = await visit('/harness/scenarios')
     await press(page.getByRole('button', { name: 'Open outer dialog' }))
     const outer = page.getByRole('dialog', { name: 'Outer dialog' })
     await press(outer.getByRole('button', { name: 'Open inner dialog' }))
@@ -137,7 +146,7 @@ test.describe('interactions after hydration', () => {
   })
 
   test('Menu and Combobox inside Dialog', async ({ visit, press }) => {
-    const page = await visit('/scenarios')
+    const page = await visit('/harness/scenarios')
     await press(page.getByRole('button', { name: 'Open layers dialog' }))
     const dialog = page.getByRole('dialog', { name: 'Layers dialog' })
     await press(dialog.getByRole('button', { name: 'Actions' }))
@@ -149,5 +158,78 @@ test.describe('interactions after hydration', () => {
     await press(page.getByRole('option', { name: 'Berlin' }))
     await expect(page.getByTestId('last')).toHaveText('City Berlin')
     await expect(dialog).toBeVisible()
+  })
+})
+
+test.describe('documentation site', () => {
+  test('server HTML of the Select page has its content and no portaled popups', async ({
+    request,
+  }) => {
+    const html = await (await request.get('/components/select')).text()
+    expect(html).toContain('<h1 class="doc-title">Select</h1>')
+    expect(html).toContain('API reference')
+    expect(html).toContain('class="shiki')
+    expect(html).not.toContain('role="listbox"')
+    const ids = html.match(/ id="([^"]+)"/g)!
+    expect(ids.length).toBe(new Set(ids).size)
+  })
+
+  test('landing demo: select inside a dialog and a toast while it is open', async ({
+    visit,
+    press,
+  }) => {
+    const page = await visit('/')
+    await press(page.getByRole('button', { name: 'Deploy', exact: true }))
+    const dialog = page.getByRole('dialog', { name: 'Deploy to production' })
+    await expect(dialog).toBeVisible()
+    await press(dialog.getByRole('combobox', { name: 'Branch' }))
+    await press(page.getByRole('option', { name: 'release-2.4' }))
+    await expect(page.getByRole('listbox')).toBeHidden()
+    await expect(dialog.getByRole('combobox', { name: 'Branch' })).toHaveText('release-2.4')
+
+    await press(dialog.getByRole('button', { name: 'Notify team' }))
+    await expect(page.getByText('Team notified')).toBeVisible()
+    await expect(dialog).toBeVisible()
+
+    await press(dialog.getByRole('button', { name: 'Deploy' }))
+    await expect(dialog).toBeHidden()
+    await expect(page.getByText('release-2.4 is live in Frankfurt.')).toBeVisible()
+  })
+
+  test('Select page demos respond after hydration', async ({ visit, press }) => {
+    const page = await visit('/components/select')
+    await press(page.getByRole('combobox', { name: 'Region' }))
+    await press(page.getByRole('option', { name: 'EU West' }))
+    await expect(page.getByTestId('region')).toHaveText('eu-west')
+
+    await press(page.getByRole('button', { name: 'Invite teammate' }))
+    const dialog = page.getByRole('dialog', { name: 'Invite teammate' })
+    await press(dialog.getByRole('combobox', { name: 'Role' }))
+    await press(page.getByRole('option', { name: 'Admin' }))
+    await expect(dialog.getByRole('combobox', { name: 'Role' })).toHaveText('Admin')
+    await expect(dialog).toBeVisible()
+  })
+
+  test('theme toggle switches and persists the color mode', async ({ visit, press }) => {
+    const page = await visit('/guides/installation')
+    const html = page.locator('html')
+    const initial = await html.getAttribute('data-mode')
+    expect(['light', 'dark']).toContain(initial)
+    await press(page.getByRole('button', { name: 'Toggle color theme' }))
+    const next = initial === 'dark' ? 'light' : 'dark'
+    await expect(html).toHaveAttribute('data-mode', next)
+    await page.reload()
+    await expect(html).toHaveAttribute('data-mode', next)
+  })
+
+  test('mobile navigation opens in a drawer and navigates', async ({ visit, press }) => {
+    const page = await visit('/guides/installation')
+    await page.setViewportSize({ width: 390, height: 844 })
+    await press(page.getByRole('button', { name: 'Open navigation' }))
+    const drawer = page.getByRole('dialog', { name: 'Navigation' })
+    await expect(drawer).toBeVisible()
+    await press(drawer.getByRole('link', { name: 'Select' }))
+    await expect(page.getByRole('heading', { level: 1, name: 'Select' })).toBeVisible()
+    await expect(drawer).toBeHidden()
   })
 })

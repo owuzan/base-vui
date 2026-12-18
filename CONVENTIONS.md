@@ -13,7 +13,7 @@ Headless Vue 3 port of [Base UI](https://base-ui.com). Same component set, same 
 
 ```
 packages/vue-base/          the library, published to npm as @owuzan/vue-base
-apps/docs/                  Nuxt 4 site consuming the package via workspace:* (SSR test harness for now)
+apps/docs/                  Nuxt 4 docs site consuming the package via workspace:*; SSR harness under /harness
 docs/DEPLOY.md              Cloudflare Pages, npm token and release steps (Turkish)
 .github/workflows/          ci.yml (push/PR) and release.yml (tag v*)
 scripts/rename-package.mjs  renames the npm package everywhere

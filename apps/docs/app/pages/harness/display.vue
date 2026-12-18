@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { definePageMeta } from '#imports'
 import {
   Accordion,
   Avatar,
@@ -12,6 +13,8 @@ import {
   Tabs,
   Toolbar,
 } from '@owuzan/vue-base'
+
+definePageMeta({ layout: 'harness' })
 
 const image =
   'data:image/svg+xml,' +
