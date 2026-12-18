@@ -1,61 +1,33 @@
 {
-  "name": "vue-base",
-  "version": "0.0.0",
+  "name": "vue-base-monorepo",
   "private": true,
   "type": "module",
-  "description": "Headless Vue 3 port of Base UI",
-  "main": "./dist/vue-base.js",
-  "module": "./dist/vue-base.js",
-  "types": "./dist/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/vue-base.js"
-    }
+  "packageManager": "pnpm@10.18.2",
+  "engines": {
+    "node": ">=22"
   },
-  "files": [
-    "dist"
-  ],
-  "sideEffects": false,
   "scripts": {
-    "dev": "vite --config playground/vite.config.ts",
-    "build": "vite build && vue-tsc -p tsconfig.build.json",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "test:e2e": "playwright test",
-    "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "build": "pnpm --filter ./packages/vue-base build",
+    "test": "pnpm --filter ./packages/vue-base test",
+    "test:ssr": "pnpm --filter ./packages/vue-base test:ssr",
+    "test:e2e": "pnpm -r --workspace-concurrency=1 test:e2e",
+    "typecheck": "pnpm -r typecheck",
     "lint": "eslint .",
-    "format": "prettier --write ."
-  },
-  "peerDependencies": {
-    "vue": "^3.5.0"
-  },
-  "dependencies": {
-    "@floating-ui/dom": "^1.7.0",
-    "@floating-ui/vue": "^1.1.0"
+    "format": "prettier --write .",
+    "dev": "pnpm --filter ./packages/vue-base dev",
+    "docs:dev": "pnpm --filter ./apps/docs dev",
+    "docs:build": "pnpm --filter ./apps/docs generate"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@playwright/test": "1.66.1",
-    "@types/node": "^26.6.12",
-    "@vitejs/plugin-vue": "^6.1.2",
-    "@vitest/browser": "^5.1.2",
-    "@vitest/browser-playwright": "^5.1.2",
     "@vue/eslint-config-typescript": "^14.9.0",
-    "@vue/test-utils": "^2.6.0",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-vue": "^10.13.0",
     "globals": "^17.15.0",
-    "playwright": "^1.66.1",
     "prettier": "^3.10.3",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.76.0",
-    "vite": "^8.4.4",
-    "vitest": "^5.1.2",
-    "vitest-browser-vue": "^3.1.0",
-    "vue": "^3.5.48",
-    "vue-eslint-parser": "^10.5.1",
-    "vue-tsc": "^3.4.3"
+    "vue-eslint-parser": "^10.5.1"
   }
 }

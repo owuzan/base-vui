@@ -5,7 +5,18 @@ import globals from 'globals'
 import tseslint from 'typescript-eslint'
 
 export default tseslint.config(
-  { ignores: ['dist', 'node_modules', 'coverage', 'test-results', 'playwright-report'] },
+  {
+    ignores: [
+      '**/dist',
+      '**/node_modules',
+      '**/coverage',
+      '**/test-results',
+      '**/playwright-report',
+      '**/.nuxt',
+      '**/.output',
+      '**/.data',
+    ],
+  },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   ...pluginVue.configs['flat/recommended'],
@@ -32,7 +43,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ['playground/**', '**/*.test.ts', 'tests/**', 'e2e/**'],
+    files: ['**/playground/**', '**/*.test.ts', '**/tests/**', '**/e2e/**', 'apps/**'],
     rules: { 'no-console': 'off', 'vue/one-component-per-file': 'off' },
   },
   prettier,

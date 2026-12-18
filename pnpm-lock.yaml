@@ -7,6 +7,39 @@ settings:
 importers:
 
   .:
+    devDependencies:
+      '@eslint/js':
+        specifier: ^10.0.1
+        version: 10.0.1(eslint@10.17.0)
+      '@vue/eslint-config-typescript':
+        specifier: ^14.9.0
+        version: 14.9.0(eslint-plugin-vue@10.13.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0)(typescript@6.0.3))(eslint@10.17.0)(vue-eslint-parser@10.5.1(eslint@10.17.0)))(eslint@10.17.0)(typescript@6.0.3)
+      eslint:
+        specifier: ^10.17.0
+        version: 10.17.0
+      eslint-config-prettier:
+        specifier: ^10.2.0
+        version: 10.2.0(eslint@10.17.0)
+      eslint-plugin-vue:
+        specifier: ^10.13.0
+        version: 10.13.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0)(typescript@6.0.3))(eslint@10.17.0)(vue-eslint-parser@10.5.1(eslint@10.17.0))
+      globals:
+        specifier: ^17.15.0
+        version: 17.15.0
+      prettier:
+        specifier: ^3.10.3
+        version: 3.10.3
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+      typescript-eslint:
+        specifier: ^8.76.0
+        version: 8.76.0(eslint@10.17.0)(typescript@6.0.3)
+      vue-eslint-parser:
+        specifier: ^10.5.1
+        version: 10.5.1(eslint@10.17.0)
+
+  packages/vue-base:
     dependencies:
       '@floating-ui/dom':
         specifier: ^1.7.0
@@ -15,9 +48,6 @@ importers:
         specifier: ^1.1.0
         version: 1.1.11(vue@3.5.48(typescript@6.0.3))
     devDependencies:
-      '@eslint/js':
-        specifier: ^10.0.1
-        version: 10.0.1(eslint@10.17.0)
       '@playwright/test':
         specifier: 1.66.1
         version: 1.66.1
@@ -33,36 +63,15 @@ importers:
       '@vitest/browser-playwright':
         specifier: ^5.1.2
         version: 5.1.2(playwright@1.66.1)(vite@8.4.4(@types/node@26.6.12))(vitest@5.1.2)
-      '@vue/eslint-config-typescript':
-        specifier: ^14.9.0
-        version: 14.9.0(eslint-plugin-vue@10.13.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0)(typescript@6.0.3))(eslint@10.17.0)(vue-eslint-parser@10.5.1(eslint@10.17.0)))(eslint@10.17.0)(typescript@6.0.3)
+      '@vue/server-renderer':
+        specifier: ^3.5.48
+        version: 3.5.48
       '@vue/test-utils':
         specifier: ^2.6.0
         version: 2.6.0(@vue/compiler-dom@3.5.48)(@vue/server-renderer@3.5.48)(vue@3.5.48(typescript@6.0.3))
-      eslint:
-        specifier: ^10.17.0
-        version: 10.17.0
-      eslint-config-prettier:
-        specifier: ^10.2.0
-        version: 10.2.0(eslint@10.17.0)
-      eslint-plugin-vue:
-        specifier: ^10.13.0
-        version: 10.13.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0)(typescript@6.0.3))(eslint@10.17.0)(vue-eslint-parser@10.5.1(eslint@10.17.0))
-      globals:
-        specifier: ^17.15.0
-        version: 17.15.0
       playwright:
         specifier: ^1.66.1
         version: 1.66.1
-      prettier:
-        specifier: ^3.10.3
-        version: 3.10.3
-      typescript:
-        specifier: ^6.0.3
-        version: 6.0.3
-      typescript-eslint:
-        specifier: ^8.76.0
-        version: 8.76.0(eslint@10.17.0)(typescript@6.0.3)
       vite:
         specifier: ^8.4.4
         version: 8.4.4(@types/node@26.6.12)
@@ -75,9 +84,6 @@ importers:
       vue:
         specifier: ^3.5.48
         version: 3.5.48(typescript@6.0.3)
-      vue-eslint-parser:
-        specifier: ^10.5.1
-        version: 10.5.1(eslint@10.17.0)
       vue-tsc:
         specifier: ^3.4.3
         version: 3.4.3(typescript@6.0.3)

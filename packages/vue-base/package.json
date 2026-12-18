@@ -1,0 +1,75 @@
+{
+  "name": "@owuzan/vue-base",
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Headless, accessible Vue 3 components: a port of Base UI",
+  "license": "MIT",
+  "author": "Oğuzhan Yılmaz",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/owuzan/vue-base.git",
+    "directory": "packages/vue-base"
+  },
+  "homepage": "https://github.com/owuzan/vue-base#readme",
+  "bugs": "https://github.com/owuzan/vue-base/issues",
+  "keywords": [
+    "vue",
+    "vue3",
+    "headless",
+    "components",
+    "accessibility",
+    "base-ui",
+    "ssr",
+    "nuxt"
+  ],
+  "module": "./dist/vue-base.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/vue-base.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/**/*.js",
+    "dist/**/*.d.ts"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "dev": "vite --config playground/vite.config.ts",
+    "build": "vite build && vue-tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "test:unit": "vitest run --project unit",
+    "test:ssr": "vitest run --project ssr --project hydration",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "prepack": "pnpm build"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "dependencies": {
+    "@floating-ui/dom": "^1.7.0",
+    "@floating-ui/vue": "^1.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "^26.6.12",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "@vitest/browser": "^5.1.2",
+    "@vitest/browser-playwright": "^5.1.2",
+    "@vue/server-renderer": "^3.5.48",
+    "@vue/test-utils": "^2.6.0",
+    "playwright": "^1.66.1",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2",
+    "vitest-browser-vue": "^3.1.0",
+    "vue": "^3.5.48",
+    "vue-tsc": "^3.4.3"
+  }
+}

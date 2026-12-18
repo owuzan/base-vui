@@ -13,6 +13,6 @@ export default defineConfig({
     rollupOptions: {
       external: ['vue', /^@floating-ui\//],
     },
-    sourcemap: true,
+    sourcemap: false,
   },
 })
