@@ -194,7 +194,8 @@ const rootProps = computed(() => {
   const ariaLabel = first ? undefined : (ariaLabelAttr as string | undefined)
   return mergeProps(
     {
-      id: first ? id : `${id}-${i + 1}`,
+      // Slot indexes are unknown before mount (SSR, hydration): omit ids rather than duplicate them.
+      id: i < 0 ? undefined : first ? id : `${id}-${i + 1}`,
       value: composingValue.value ?? slotValue.value,
       type: ctx.mask.value ? 'password' : 'text',
       inputmode: ctx.inputMode.value,

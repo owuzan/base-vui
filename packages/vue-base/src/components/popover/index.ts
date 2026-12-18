@@ -3,7 +3,10 @@ import PopoverTrigger from './PopoverTrigger.vue'
 import { PopoverRootContextKey } from './context'
 
 export { default as Root } from './PopoverRoot.vue'
-export const Trigger = withHandleContext(PopoverTrigger, PopoverRootContextKey)
+export const Trigger: typeof PopoverTrigger = withHandleContext(
+  PopoverTrigger,
+  PopoverRootContextKey,
+)
 /**
  * Controls a Popover imperatively and connects a `Popover.Root` with detached `Popover.Trigger` parts.
  * Calls made while no `Root` using the handle is mounted are ignored.

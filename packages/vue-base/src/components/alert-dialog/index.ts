@@ -2,14 +2,17 @@ import { withNamespace } from '../../internal/context'
 import * as Dialog from '../dialog'
 
 export { default as Root } from './AlertDialogRoot.vue'
-export const Trigger = withNamespace(Dialog.Trigger, 'AlertDialog')
-export const Portal = withNamespace(Dialog.Portal, 'AlertDialog')
-export const Backdrop = withNamespace(Dialog.Backdrop, 'AlertDialog')
-export const Viewport = withNamespace(Dialog.Viewport, 'AlertDialog')
-export const Popup = withNamespace(Dialog.Popup, 'AlertDialog')
-export const Title = withNamespace(Dialog.Title, 'AlertDialog')
-export const Description = withNamespace(Dialog.Description, 'AlertDialog')
-export const Close = withNamespace(Dialog.Close, 'AlertDialog')
+export const Trigger: typeof Dialog.Trigger = withNamespace(Dialog.Trigger, 'AlertDialog')
+export const Portal: typeof Dialog.Portal = withNamespace(Dialog.Portal, 'AlertDialog')
+export const Backdrop: typeof Dialog.Backdrop = withNamespace(Dialog.Backdrop, 'AlertDialog')
+export const Viewport: typeof Dialog.Viewport = withNamespace(Dialog.Viewport, 'AlertDialog')
+export const Popup: typeof Dialog.Popup = withNamespace(Dialog.Popup, 'AlertDialog')
+export const Title: typeof Dialog.Title = withNamespace(Dialog.Title, 'AlertDialog')
+export const Description: typeof Dialog.Description = withNamespace(
+  Dialog.Description,
+  'AlertDialog',
+)
+export const Close: typeof Dialog.Close = withNamespace(Dialog.Close, 'AlertDialog')
 export { createHandle, AlertDialogHandle, AlertDialogHandle as Handle } from './handle'
 export {
   DialogBackdropDataAttributes as AlertDialogBackdropDataAttributes,

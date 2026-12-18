@@ -20,6 +20,12 @@ describe('server rendering', () => {
     expect(timers()).toBe(before)
   })
 
+  it.each(fixtureNames)('renders %s without duplicate ids', async (name) => {
+    const { html } = await renderFixture(name)
+    const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1])
+    expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([])
+  })
+
   it.each(fixtureNames)('renders %s deterministically', async (name) => {
     const first = await renderFixture(name)
     const second = await renderFixture(name)

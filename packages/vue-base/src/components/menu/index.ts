@@ -3,7 +3,7 @@ import MenuTrigger from './MenuTrigger.vue'
 import { MenuRootContextKey } from './context'
 
 export { default as Root } from './MenuRoot.vue'
-export const Trigger = withHandleContext(MenuTrigger, MenuRootContextKey)
+export const Trigger: typeof MenuTrigger = withHandleContext(MenuTrigger, MenuRootContextKey)
 export { createPopupHandle as createHandle } from '../../internal/floating'
 export type { PopupHandle as MenuHandle, PopupHandle as Handle } from '../../internal/floating'
 export { default as Portal } from './MenuPortal.vue'

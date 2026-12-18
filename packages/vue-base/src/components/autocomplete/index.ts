@@ -11,26 +11,41 @@ import type {
 } from '../combobox'
 
 export { default as Root } from './AutocompleteRoot.vue'
-export const Input = withNamespace(Combobox.Input, 'Autocomplete')
-export const InputGroup = withNamespace(Combobox.InputGroup, 'Autocomplete')
-export const Trigger = withNamespace(Combobox.Trigger, 'Autocomplete')
-export const Icon = withNamespace(Combobox.Icon, 'Autocomplete')
-export const Clear = withNamespace(Combobox.Clear, 'Autocomplete')
-export const Value = withNamespace(Combobox.Value, 'Autocomplete')
-export const Portal = withNamespace(Combobox.Portal, 'Autocomplete')
-export const Backdrop = withNamespace(Combobox.Backdrop, 'Autocomplete')
-export const Positioner = withNamespace(Combobox.Positioner, 'Autocomplete')
-export const Popup = withNamespace(Combobox.Popup, 'Autocomplete')
-export const Arrow = withNamespace(Combobox.Arrow, 'Autocomplete')
-export const List = withNamespace(Combobox.List, 'Autocomplete')
-export const Item = withNamespace(Combobox.Item, 'Autocomplete')
-export const Group = withNamespace(Combobox.Group, 'Autocomplete')
-export const GroupLabel = withNamespace(Combobox.GroupLabel, 'Autocomplete')
-export const Empty = withNamespace(Combobox.Empty, 'Autocomplete')
-export const Status = withNamespace(Combobox.Status, 'Autocomplete')
-export const Collection = withNamespace(Combobox.Collection, 'Autocomplete')
-export const Row = withNamespace(Combobox.Row, 'Autocomplete')
-export const Separator = withNamespace(Combobox.Separator, 'Autocomplete')
+export const Input: typeof Combobox.Input = withNamespace(Combobox.Input, 'Autocomplete')
+export const InputGroup: typeof Combobox.InputGroup = withNamespace(
+  Combobox.InputGroup,
+  'Autocomplete',
+)
+export const Trigger: typeof Combobox.Trigger = withNamespace(Combobox.Trigger, 'Autocomplete')
+export const Icon: typeof Combobox.Icon = withNamespace(Combobox.Icon, 'Autocomplete')
+export const Clear: typeof Combobox.Clear = withNamespace(Combobox.Clear, 'Autocomplete')
+export const Value: typeof Combobox.Value = withNamespace(Combobox.Value, 'Autocomplete')
+export const Portal: typeof Combobox.Portal = withNamespace(Combobox.Portal, 'Autocomplete')
+export const Backdrop: typeof Combobox.Backdrop = withNamespace(Combobox.Backdrop, 'Autocomplete')
+export const Positioner: typeof Combobox.Positioner = withNamespace(
+  Combobox.Positioner,
+  'Autocomplete',
+)
+export const Popup: typeof Combobox.Popup = withNamespace(Combobox.Popup, 'Autocomplete')
+export const Arrow: typeof Combobox.Arrow = withNamespace(Combobox.Arrow, 'Autocomplete')
+export const List: typeof Combobox.List = withNamespace(Combobox.List, 'Autocomplete')
+export const Item: typeof Combobox.Item = withNamespace(Combobox.Item, 'Autocomplete')
+export const Group: typeof Combobox.Group = withNamespace(Combobox.Group, 'Autocomplete')
+export const GroupLabel: typeof Combobox.GroupLabel = withNamespace(
+  Combobox.GroupLabel,
+  'Autocomplete',
+)
+export const Empty: typeof Combobox.Empty = withNamespace(Combobox.Empty, 'Autocomplete')
+export const Status: typeof Combobox.Status = withNamespace(Combobox.Status, 'Autocomplete')
+export const Collection: typeof Combobox.Collection = withNamespace(
+  Combobox.Collection,
+  'Autocomplete',
+)
+export const Row: typeof Combobox.Row = withNamespace(Combobox.Row, 'Autocomplete')
+export const Separator: typeof Combobox.Separator = withNamespace(
+  Combobox.Separator,
+  'Autocomplete',
+)
 export {
   AutocompleteArrowDataAttributes,
   AutocompleteBackdropDataAttributes,

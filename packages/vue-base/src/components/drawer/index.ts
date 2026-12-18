@@ -11,11 +11,11 @@ export { default as Backdrop } from './DrawerBackdrop.vue'
 export { default as Viewport } from './DrawerViewport.vue'
 export { default as Popup } from './DrawerPopup.vue'
 export { default as Content } from './DrawerContent.vue'
-export const Trigger = withNamespace(Dialog.Trigger, 'Drawer')
-export const Portal = withNamespace(Dialog.Portal, 'Drawer')
-export const Title = withNamespace(Dialog.Title, 'Drawer')
-export const Description = withNamespace(Dialog.Description, 'Drawer')
-export const Close = withNamespace(Dialog.Close, 'Drawer')
+export const Trigger: typeof Dialog.Trigger = withNamespace(Dialog.Trigger, 'Drawer')
+export const Portal: typeof Dialog.Portal = withNamespace(Dialog.Portal, 'Drawer')
+export const Title: typeof Dialog.Title = withNamespace(Dialog.Title, 'Drawer')
+export const Description: typeof Dialog.Description = withNamespace(Dialog.Description, 'Drawer')
+export const Close: typeof Dialog.Close = withNamespace(Dialog.Close, 'Drawer')
 export { createHandle, DrawerHandle, DrawerHandle as Handle } from './handle'
 export * from './dataAttributes'
 export type { DrawerRootProps, DrawerRootState } from './DrawerRoot.vue'

@@ -3,7 +3,10 @@ import PreviewCardTrigger from './PreviewCardTrigger.vue'
 import { PreviewCardRootContextKey } from './context'
 
 export { default as Root } from './PreviewCardRoot.vue'
-export const Trigger = withHandleContext(PreviewCardTrigger, PreviewCardRootContextKey)
+export const Trigger: typeof PreviewCardTrigger = withHandleContext(
+  PreviewCardTrigger,
+  PreviewCardRootContextKey,
+)
 /**
  * Controls a PreviewCard imperatively and connects a `PreviewCard.Root` with detached `PreviewCard.Trigger` parts.
  * Calls made while no `Root` using the handle is mounted are ignored.

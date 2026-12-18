@@ -4,7 +4,10 @@ import { TooltipRootContextKey } from './context'
 
 export { default as Provider } from './TooltipProvider.vue'
 export { default as Root } from './TooltipRoot.vue'
-export const Trigger = withHandleContext(TooltipTrigger, TooltipRootContextKey)
+export const Trigger: typeof TooltipTrigger = withHandleContext(
+  TooltipTrigger,
+  TooltipRootContextKey,
+)
 /**
  * Controls a Tooltip imperatively and connects a `Tooltip.Root` with detached `Tooltip.Trigger` parts.
  * Calls made while no `Root` using the handle is mounted are ignored.
