@@ -1,0 +1,53 @@
+.merge-props-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.merge-props-label {
+  font-size: var(--text-base);
+  color: var(--text-color-kumo-default);
+}
+
+.merge-props-label output {
+  color: var(--text-color-kumo-subtle);
+}
+
+.merge-props-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.merge-props-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 8px 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-kumo-fill);
+  color: var(--text-color-kumo-default);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  transition:
+    background-color var(--duration),
+    box-shadow var(--duration);
+}
+
+.merge-props-tag:hover {
+  background: var(--color-kumo-fill-hover);
+}
+
+.merge-props-tag:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-kumo-brand);
+}
+
+.merge-props-tag svg {
+  color: var(--text-color-kumo-subtle);
+}
