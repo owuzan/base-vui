@@ -19,8 +19,6 @@ export interface DocEntry extends NavItem {
   metaDescription?: string
   /** Group on the components overview page. */
   group?: ComponentGroup
-  /** URL slug when the label does not slugify to it (`TypeScript` -> `typescript`). */
-  slug?: string
 }
 
 export interface NavSection {
