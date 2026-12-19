@@ -19,7 +19,10 @@ import {
 } from './context'
 
 export interface DrawerRootProps<Payload = unknown> extends DialogRootBaseProps<Payload> {
-  /** `true` traps focus, locks scroll and hides outside content; `'trap-focus'` only traps. */
+  /**
+   * `true` traps focus, locks scroll and hides outside content; `'trap-focus'` traps focus and
+   * hides outside content from assistive technology, but leaves page scroll unlocked.
+   */
   modal?: DialogModal
   /** Whether pressing outside the popup should not close the drawer. */
   disablePointerDismissal?: boolean

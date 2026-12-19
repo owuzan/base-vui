@@ -4,7 +4,10 @@ import type { DialogModal, DialogOpenChangeDetails, DialogRootActions } from './
 import { useDialogRoot, type DialogRootBaseProps } from './useDialogRoot'
 
 export interface DialogRootProps<Payload = unknown> extends DialogRootBaseProps<Payload> {
-  /** `true` traps focus, locks scroll and hides outside content; `'trap-focus'` only traps. */
+  /**
+   * `true` traps focus, locks scroll and hides outside content; `'trap-focus'` traps focus and
+   * hides outside content from assistive technology, but leaves page scroll unlocked.
+   */
   modal?: DialogModal
   /**
    * Whether pressing outside the popup should not close the dialog. For non-modal dialogs, this

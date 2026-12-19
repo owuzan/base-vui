@@ -397,10 +397,11 @@ describe('Dialog', () => {
       await expect.element(popup()).not.toBeInTheDocument()
     })
 
-    it("modal='trap-focus' traps focus without locking scroll", async () => {
+    it("modal='trap-focus' traps focus and hides outside content without locking scroll", async () => {
       await renderDialog(basic('modal="trap-focus" default-open'))
       await expect.element(page.getByTestId('field')).toHaveFocus()
       expect(html.hasAttribute('data-base-ui-scroll-locked')).toBe(false)
+      await expect.poll(() => isHidden(page.getByTestId('outside'))).toBe(true)
       await userEvent.tab()
       await userEvent.tab()
       await expect.element(page.getByTestId('field')).toHaveFocus()
