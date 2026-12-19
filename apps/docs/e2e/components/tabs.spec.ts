@@ -75,6 +75,8 @@ test.describe('Tabs page', () => {
 
   test('the scrolling list brings the focused tab into view', async ({ visit }) => {
     const page = await visit('/components/tabs')
+    // WebKit skips revealing the newly focused tab while the page is still smooth scrolling.
+    await page.emulateMedia({ reducedMotion: 'reduce' })
     const list = page.getByRole('tablist', { name: 'Product categories' })
     await list.getByRole('tab', { name: 'Compute' }).focus()
     await page.keyboard.press('End')
