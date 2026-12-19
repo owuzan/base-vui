@@ -1,0 +1,367 @@
+.collapsible-card {
+  width: min(100%, 320px);
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: var(--color-kumo-base);
+  box-shadow:
+    0 0 0 1px var(--color-kumo-line),
+    var(--shadow-xs);
+}
+
+.collapsible-row + .collapsible-row {
+  border-top: 1px solid var(--color-kumo-hairline);
+}
+
+.collapsible-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  font-size: var(--text-base);
+  font-weight: 500;
+  line-height: 20px;
+  text-align: start;
+  color: var(--text-color-kumo-strong);
+  cursor: pointer;
+  outline: none;
+  transition: background-color var(--duration);
+}
+
+.collapsible-trigger:hover:not([data-disabled]) {
+  background: var(--color-kumo-tint);
+}
+
+.collapsible-trigger:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--color-kumo-brand);
+}
+
+.collapsible-trigger[data-disabled] {
+  color: var(--text-color-kumo-subtle);
+  cursor: not-allowed;
+}
+
+.collapsible-trigger .badge {
+  margin-inline-start: auto;
+}
+
+.collapsible-trigger-icon {
+  color: var(--text-color-kumo-subtle);
+  transition: rotate var(--duration) var(--ease-out);
+}
+
+[data-panel-open] > .collapsible-trigger-icon {
+  rotate: 90deg;
+}
+
+[data-disabled] > .collapsible-trigger-icon {
+  opacity: 0.5;
+}
+
+/* The size variables are `auto` at rest and the measured size while opening or closing. */
+.collapsible-panel {
+  height: var(--collapsible-panel-height);
+  overflow: hidden;
+  transition: height 200ms var(--ease-out);
+}
+
+.collapsible-panel[hidden]:not([hidden='until-found']) {
+  display: none;
+}
+
+.collapsible-panel[data-starting-style],
+.collapsible-panel[data-ending-style] {
+  height: 0;
+}
+
+.collapsible-content {
+  padding: 0 14px 14px 36px;
+  font-size: var(--text-base);
+  line-height: 1.55;
+  color: var(--text-color-kumo-subtle);
+  text-wrap: pretty;
+}
+
+.collapsible-content code,
+.collapsible-guide-text code {
+  font-size: var(--text-sm);
+  color: var(--text-color-kumo-default);
+}
+
+.collapsible-keys {
+  display: grid;
+  gap: 4px;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-color-kumo-default);
+}
+
+.collapsible-form {
+  display: grid;
+  gap: 16px;
+  width: min(100%, 300px);
+}
+
+.collapsible-section .collapsible-trigger {
+  margin-inline-start: -6px;
+  width: calc(100% + 12px);
+  padding: 4px 6px;
+  border-radius: var(--radius-md);
+}
+
+.collapsible-trigger[data-size='sm'] {
+  min-height: 28px;
+  gap: 6px;
+  font-size: var(--text-sm);
+}
+
+.collapsible-fields {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: 8px 2px 2px;
+}
+
+.collapsible-fields > .field {
+  justify-self: stretch;
+}
+
+.collapsible-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-base);
+  color: var(--text-color-kumo-default);
+}
+
+.collapsible-checkbox input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--color-kumo-brand);
+}
+
+.collapsible-form .button[type='submit'] {
+  justify-self: start;
+}
+
+.collapsible-tree {
+  display: grid;
+  width: min(100%, 260px);
+  padding: 8px;
+  border-radius: var(--radius-xl);
+  background: var(--color-kumo-base);
+  font-size: var(--text-base);
+  box-shadow:
+    0 0 0 1px var(--color-kumo-line),
+    var(--shadow-xs);
+}
+
+.collapsible-tree-item,
+.collapsible-tree-file {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: var(--radius-md);
+  line-height: 20px;
+  text-align: start;
+  white-space: nowrap;
+  color: var(--text-color-kumo-default);
+}
+
+.collapsible-tree-item {
+  cursor: pointer;
+  outline: none;
+}
+
+.collapsible-tree-item:hover {
+  background: var(--color-kumo-tint);
+}
+
+.collapsible-tree-item:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--color-kumo-brand);
+}
+
+.collapsible-tree-file {
+  padding-inline-start: 26px;
+  color: var(--text-color-kumo-subtle);
+}
+
+.collapsible-tree-icon {
+  color: var(--text-color-kumo-subtle);
+}
+
+.collapsible-tree-children {
+  display: grid;
+  margin-inline-start: 13px;
+  padding-inline-start: 8px;
+  border-inline-start: 1px solid var(--color-kumo-hairline);
+}
+
+.collapsible-frame {
+  display: flex;
+  width: min(100%, 520px);
+  min-height: 200px;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: var(--color-kumo-base);
+  box-shadow:
+    0 0 0 1px var(--color-kumo-line),
+    var(--shadow-xs);
+}
+
+.collapsible-sidebar {
+  flex-shrink: 0;
+  width: var(--collapsible-panel-width);
+  overflow: hidden;
+  background: var(--color-kumo-elevated);
+  transition: width 200ms var(--ease-out);
+}
+
+.collapsible-sidebar[data-starting-style],
+.collapsible-sidebar[data-ending-style] {
+  width: 0;
+}
+
+.collapsible-sidebar-content {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  width: 160px;
+  height: 100%;
+  padding: 10px 8px;
+  border-inline-end: 1px solid var(--color-kumo-hairline);
+}
+
+.collapsible-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: var(--radius-md);
+  font-size: var(--text-base);
+  white-space: nowrap;
+  color: var(--text-color-kumo-subtle);
+}
+
+.collapsible-sidebar-link:hover {
+  background: var(--color-kumo-tint);
+  color: var(--text-color-kumo-default);
+}
+
+.collapsible-sidebar-link[aria-current='page'] {
+  background: var(--color-kumo-fill);
+  color: var(--text-color-kumo-strong);
+  font-weight: 500;
+}
+
+.collapsible-main {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+  padding: 10px 16px 16px 10px;
+}
+
+.collapsible-main-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.collapsible-main-title {
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--text-color-kumo-strong);
+}
+
+.collapsible-main-text {
+  padding-inline-start: 6px;
+  font-size: var(--text-base);
+  line-height: 1.55;
+  color: var(--text-color-kumo-subtle);
+  text-wrap: pretty;
+}
+
+.collapsible-guide {
+  width: min(100%, 380px);
+}
+
+.collapsible-guide-header {
+  display: grid;
+  gap: 4px;
+  padding: 16px 14px 8px;
+}
+
+.collapsible-guide-title {
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--text-color-kumo-strong);
+}
+
+.collapsible-guide-text {
+  font-size: var(--text-base);
+  line-height: 1.55;
+  color: var(--text-color-kumo-subtle);
+  text-wrap: pretty;
+}
+
+.dialog-popup.collapsible-dialog-popup {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.collapsible-dialog-scroll {
+  min-height: 0;
+  flex: 1;
+  margin-top: 16px;
+  transition: box-shadow var(--duration);
+}
+
+.collapsible-dialog-scroll[data-overflow-y-start] {
+  box-shadow: inset 0 1px var(--color-kumo-hairline);
+}
+
+.collapsible-dialog-viewport {
+  max-height: min(60dvh, 400px);
+}
+
+.collapsible-dialog-content {
+  display: grid;
+  gap: 16px;
+  padding: 4px 20px 20px;
+}
+
+.collapsible-setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  justify-self: stretch;
+  font-size: var(--text-base);
+  color: var(--text-color-kumo-default);
+}
+
+.collapsible-code {
+  justify-self: stretch;
+  min-width: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-kumo-recessed);
+  box-shadow: inset 0 0 0 1px var(--color-kumo-hairline);
+}
+
+.collapsible-code-block {
+  width: max-content;
+  padding: 10px 12px;
+  font-size: var(--text-xs);
+  line-height: 1.6;
+  color: var(--text-color-kumo-default);
+}
