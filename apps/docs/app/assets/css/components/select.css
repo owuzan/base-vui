@@ -1,0 +1,83 @@
+.select-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 180px;
+  height: 36px;
+  padding: 0 10px 0 12px;
+  border-radius: var(--radius-lg);
+  background: var(--color-kumo-control);
+  color: var(--text-color-kumo-default);
+  font-size: var(--text-base);
+  line-height: 20px;
+  text-align: start;
+  cursor: pointer;
+  box-shadow:
+    0 0 0 1px var(--color-kumo-line),
+    var(--shadow-xs);
+}
+
+.select-trigger:focus-visible {
+  outline: none;
+  box-shadow:
+    inset 0 0 0 2px var(--color-kumo-brand),
+    var(--shadow-xs);
+}
+
+.select-trigger[data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.select-trigger[data-invalid] {
+  box-shadow: 0 0 0 1px var(--color-kumo-danger);
+}
+
+.select-trigger[data-size='sm'] {
+  height: 26px;
+  min-width: 140px;
+  padding: 0 6px 0 8px;
+  border-radius: var(--radius-md);
+  font-size: var(--text-xs);
+}
+
+.select-value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.select-value[data-placeholder] {
+  color: var(--text-color-kumo-placeholder);
+}
+
+.select-icon {
+  display: flex;
+  color: var(--text-color-kumo-subtle);
+}
+
+.select-popup {
+  display: flex;
+  flex-direction: column;
+  min-width: var(--anchor-width);
+  max-width: var(--available-width);
+  max-height: var(--available-height);
+}
+
+.select-popup[data-side='none'] {
+  transition: none;
+}
+
+.select-list {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: none;
+  scroll-padding: 8px 0;
+}
+
+.demo-form .select-trigger {
+  width: 100%;
+}

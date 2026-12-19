@@ -672,6 +672,7 @@ a.site-nav-link:hover {
 }
 
 .code-block {
+  --code-max-height: 480px;
   position: relative;
   border: 1px solid var(--color-kumo-hairline);
   border-radius: var(--radius-lg);
@@ -681,7 +682,16 @@ a.site-nav-link:hover {
 }
 
 .code-block-scroll {
-  overflow-x: auto;
+  border-radius: inherit;
+}
+
+.code-block-viewport {
+  max-height: var(--code-max-height);
+  overscroll-behavior-x: contain;
+}
+
+.code-block-scroll .scrollbar[data-orientation='vertical'] {
+  margin-top: 40px;
 }
 
 .code-block pre {
@@ -789,9 +799,8 @@ a.site-nav-link:hover {
   box-shadow: 0 0 0 1px var(--color-kumo-line);
 }
 
-.example-code .code-block-scroll {
-  max-height: 360px;
-  overflow-y: auto;
+.example-code {
+  --code-max-height: 360px;
 }
 
 .demo-readout {
@@ -915,10 +924,6 @@ a.site-nav-link:hover {
   justify-items: start;
   gap: 16px;
   width: min(100%, 280px);
-}
-
-.demo-form .select-trigger {
-  width: 100%;
 }
 
 .home {

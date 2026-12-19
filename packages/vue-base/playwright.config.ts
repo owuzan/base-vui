@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test'
 
-const PORT = 6180
+const PORT = Number(process.env.E2E_PORT ?? 6180)
 
 export default defineConfig({
   testDir: 'e2e',
@@ -18,7 +18,7 @@ export default defineConfig({
     { name: 'webkit-iphone', use: { ...devices['iPhone 17'] } },
   ],
   webServer: {
-    command: 'pnpm dev --port 6180 --strictPort',
+    command: `pnpm dev --port ${PORT} --strictPort`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: false,
     timeout: 120_000,

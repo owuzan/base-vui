@@ -7,7 +7,7 @@ Headless Vue 3 port of [Base UI](https://base-ui.com). Same component set, same 
 - Vue 3.5+, TypeScript (strict), Vite library build, pnpm workspace.
 - Positioning: `@floating-ui/vue` / `@floating-ui/dom`.
 - Tests: Vitest browser mode with Playwright Chromium (`vitest-browser-vue`) for component tests, plus a Node project for server rendering. Every component test runs in a real browser.
-- Ports: playground **6180**, docs dev server **6200**, prerendered docs preview for e2e **6201**, Vitest browser server **63415** (override with `VITEST_PORT`). All strict. Never use 5173.
+- Ports: playground **6180** (library e2e: override with `E2E_PORT`), docs dev server **6200**, prerendered docs preview for e2e **6201** (override with `DOCS_E2E_PORT`), Vitest browser server **63415** (override with `VITEST_PORT`). All strict. Never use 5173.
 
 ## Repository
 

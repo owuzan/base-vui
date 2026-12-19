@@ -1,7 +1,14 @@
+import { readdirSync } from 'node:fs'
 import { site } from './app/site'
 import { themeScript } from './app/utils/theme'
 import { componentApiPlugin } from './api/plugin'
 import { highlightPlugin } from './highlight'
+
+// Demo styles of each page, `app/assets/css/components/<slug>.css`, load after the shared skins.
+const componentStyles = readdirSync(new URL('app/assets/css/components', import.meta.url))
+  .filter((file) => file.endsWith('.css'))
+  .sort()
+  .map((file) => `~/assets/css/components/${file}`)
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-01',
@@ -14,6 +21,7 @@ export default defineNuxtConfig({
     '~/assets/css/tokens.css',
     '~/assets/css/base.css',
     '~/assets/css/ui.css',
+    ...componentStyles,
     '~/assets/css/docs.css',
   ],
   app: {
@@ -29,7 +37,11 @@ export default defineNuxtConfig({
     },
   },
   vite: { plugins: [highlightPlugin(), componentApiPlugin()] },
+  typescript: {
+    nodeTsConfig: { include: ['../api/**/*.ts', '../highlight.ts', '../e2e/**/*.ts'] },
+  },
   nitro: {
+    preset: 'static',
     // `nuxt generate` prerenders every page reachable from these routes into `.output/public`,
     // a static site Cloudflare Pages serves for free.
     prerender: { crawlLinks: true, routes: ['/', '/harness'], failOnError: true },

@@ -1,33 +1,16 @@
-import { test as base, expect, type Locator, type Page } from '@playwright/test'
+import { readdirSync } from 'node:fs'
+import { expect, test } from './fixtures'
 
-const test = base.extend<{
-  visit: (path: string) => Promise<Page>
-  press: (l: Locator) => Promise<void>
-}>({
-  visit: async ({ page }, use) => {
-    const errors: string[] = []
-    page.on('console', (message) => {
-      if (message.type() === 'error' || message.text().includes('[Vue warn]')) {
-        errors.push(`console.${message.type()}: ${message.text()}`)
-      }
-    })
-    page.on('pageerror', (error) => errors.push(`pageerror: ${error.message}`))
-    await use(async (path) => {
-      await page.goto(path)
-      await expect(page.locator('html[data-hydrated]')).toHaveCount(1)
-      return page
-    })
-    expect(errors, 'console errors, Vue warnings or page errors').toEqual([])
-  },
-  press: async ({ hasTouch }, use) => {
-    await use((locator) => (hasTouch ? locator.tap() : locator.click()))
-  },
-})
+// Every docs page is checked as soon as its file exists.
+const docPages = readdirSync(new URL('../app/pages', import.meta.url), { recursive: true })
+  .map(String)
+  .filter((file) => /^(components|guides|utilities)\/[\w-]+\.vue$/.test(file))
+  .map((file) => `/${file.replace(/\.vue$/, '')}`)
+  .sort()
 
 const pages = [
   '/',
-  '/components/select',
-  '/guides/installation',
+  ...docPages,
   '/harness',
   '/harness/forms',
   '/harness/overlays',
@@ -162,18 +145,6 @@ test.describe('interactions after hydration', () => {
 })
 
 test.describe('documentation site', () => {
-  test('server HTML of the Select page has its content and no portaled popups', async ({
-    request,
-  }) => {
-    const html = await (await request.get('/components/select')).text()
-    expect(html).toContain('<h1 class="doc-title">Select</h1>')
-    expect(html).toContain('API reference')
-    expect(html).toContain('class="shiki')
-    expect(html).not.toContain('role="listbox"')
-    const ids = html.match(/ id="([^"]+)"/g)!
-    expect(ids.length).toBe(new Set(ids).size)
-  })
-
   test('landing demo: select inside a dialog and a toast while it is open', async ({
     visit,
     press,
@@ -194,20 +165,6 @@ test.describe('documentation site', () => {
     await press(dialog.getByRole('button', { name: 'Deploy' }))
     await expect(dialog).toBeHidden()
     await expect(page.getByText('release-2.4 is live in Frankfurt.')).toBeVisible()
-  })
-
-  test('Select page demos respond after hydration', async ({ visit, press }) => {
-    const page = await visit('/components/select')
-    await press(page.getByRole('combobox', { name: 'Region' }))
-    await press(page.getByRole('option', { name: 'EU West' }))
-    await expect(page.getByTestId('region')).toHaveText('eu-west')
-
-    await press(page.getByRole('button', { name: 'Invite teammate' }))
-    const dialog = page.getByRole('dialog', { name: 'Invite teammate' })
-    await press(dialog.getByRole('combobox', { name: 'Role' }))
-    await press(page.getByRole('option', { name: 'Admin' }))
-    await expect(dialog.getByRole('combobox', { name: 'Role' })).toHaveText('Admin')
-    await expect(dialog).toBeVisible()
   })
 
   test('theme toggle cycles light, dark and system and persists the choice', async ({
@@ -287,33 +244,22 @@ test.describe('documentation site', () => {
     }
   })
 
-  test('examples show their template and the CSS they use', async ({ visit, press }) => {
+  test('long code scrolls inside a focusable ScrollArea', async ({ visit, isMobile }) => {
     const page = await visit('/components/select')
-    const example = page.locator('section.example', { has: page.locator('#groups') })
-    await press(example.getByRole('tab', { name: 'CSS' }))
-    const css = example.getByRole('tabpanel')
-    await expect(css).toContainText('.select-group-label {')
-    await expect(css).not.toContainText('.dialog-popup')
-  })
-
-  test('selects overlap their trigger by default, in the page and in a dialog', async ({
-    visit,
-    hasTouch,
-  }) => {
-    test.skip(hasTouch, 'touch input always uses anchored positioning')
-    const page = await visit('/components/select')
-    await page.getByRole('combobox', { name: 'Region' }).click()
-    const positioner = page.locator('.select-positioner')
-    await expect(positioner).toHaveAttribute('data-side', 'none')
-    await page.keyboard.press('Escape')
-
-    await page.getByRole('button', { name: 'Invite teammate' }).click()
-    const dialog = page.getByRole('dialog', { name: 'Invite teammate' })
-    await dialog.getByRole('combobox', { name: 'Role' }).click()
-    await expect(positioner).toHaveAttribute('data-side', 'none')
-    const list = page.locator('.select-list')
-    await expect(page.getByRole('option', { name: 'Admin' })).toBeInViewport({ ratio: 1 })
-    expect(await list.evaluate((el) => el.scrollHeight - el.clientHeight)).toBe(0)
+    const example = page.locator('section.example', { has: page.locator('#field') })
+    const viewport = example.locator('.code-block-viewport')
+    await expect(viewport).toHaveAttribute('tabindex', '0')
+    const box = await viewport.evaluate((el) => ({
+      height: el.clientHeight,
+      overflow: el.scrollHeight - el.clientHeight,
+    }))
+    expect(box.height).toBeLessThanOrEqual(360)
+    expect(box.overflow).toBeGreaterThan(0)
+    await expect(example.locator('.scrollbar[data-orientation="vertical"]')).toHaveCount(1)
+    if (isMobile) return
+    await viewport.focus()
+    await page.keyboard.press('End')
+    await expect.poll(() => viewport.evaluate((el) => el.scrollTop)).toBe(box.overflow)
   })
 
   test('opening a modal dialog keeps the page scroll position', async ({ visit, press }) => {

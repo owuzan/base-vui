@@ -51,17 +51,17 @@ function deploy() {
             <Select.Icon class="select-icon"><PhCaretUpDown :size="16" /></Select.Icon>
           </Select.Trigger>
           <Select.Portal>
-            <Select.Positioner class="select-positioner">
-              <Select.Popup class="select-popup">
+            <Select.Positioner class="positioner">
+              <Select.Popup class="popup select-popup">
                 <Select.List class="select-list">
                   <Select.Item
                     v-for="(label, value) in regions"
                     :key="value"
                     :value
-                    class="select-item"
+                    class="popup-item"
                   >
                     <Select.ItemText>{{ label }}</Select.ItemText>
-                    <Select.ItemIndicator class="select-item-indicator">
+                    <Select.ItemIndicator class="popup-item-indicator">
                       <PhCheck :size="16" />
                     </Select.ItemIndicator>
                   </Select.Item>
@@ -103,17 +103,17 @@ function deploy() {
                       <Select.Icon class="select-icon"><PhCaretUpDown :size="16" /></Select.Icon>
                     </Select.Trigger>
                     <Select.Portal>
-                      <Select.Positioner class="select-positioner">
-                        <Select.Popup class="select-popup">
+                      <Select.Positioner class="positioner">
+                        <Select.Popup class="popup select-popup">
                           <Select.List class="select-list">
                             <Select.Item
                               v-for="(label, value) in branches"
                               :key="value"
                               :value
-                              class="select-item"
+                              class="popup-item"
                             >
                               <Select.ItemText>{{ label }}</Select.ItemText>
-                              <Select.ItemIndicator class="select-item-indicator">
+                              <Select.ItemIndicator class="popup-item-indicator">
                                 <PhCheck :size="16" />
                               </Select.ItemIndicator>
                             </Select.Item>

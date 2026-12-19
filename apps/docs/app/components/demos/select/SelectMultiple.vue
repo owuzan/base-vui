@@ -16,12 +16,12 @@ const selected = ref<string[]>(['TypeScript'])
       <Select.Icon class="select-icon"><PhCaretUpDown :size="16" /></Select.Icon>
     </Select.Trigger>
     <Select.Portal>
-      <Select.Positioner class="select-positioner">
-        <Select.Popup class="select-popup">
+      <Select.Positioner class="positioner">
+        <Select.Popup class="popup select-popup">
           <Select.List class="select-list">
-            <Select.Item v-for="item in languages" :key="item" :value="item" class="select-item">
+            <Select.Item v-for="item in languages" :key="item" :value="item" class="popup-item">
               <Select.ItemText>{{ item }}</Select.ItemText>
-              <Select.ItemIndicator class="select-item-indicator">
+              <Select.ItemIndicator class="popup-item-indicator">
                 <PhCheck :size="16" />
               </Select.ItemIndicator>
             </Select.Item>

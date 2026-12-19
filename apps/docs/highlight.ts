@@ -1,4 +1,4 @@
-import { readFile } from 'node:fs/promises'
+import { readdir, readFile } from 'node:fs/promises'
 import { extname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import postcss, { type AtRule, type Rule } from 'postcss'
@@ -24,9 +24,15 @@ export async function highlight(code: string, lang: string) {
   return shiki.codeToHtml(code, { lang, themes: THEMES, defaultColor: false })
 }
 
-const STYLESHEETS = ['ui.css', 'docs.css'].map((name) =>
-  fileURLToPath(new URL(`app/assets/css/${name}`, import.meta.url)),
-)
+const CSS_DIR = fileURLToPath(new URL('app/assets/css/', import.meta.url))
+
+/** The stylesheets demos are styled with, in the order the site loads them. */
+async function stylesheets() {
+  const pages = (await readdir(`${CSS_DIR}components`)).filter((f) => f.endsWith('.css')).sort()
+  return ['ui.css', ...pages.map((file) => `components/${file}`), 'docs.css'].map(
+    (file) => CSS_DIR + file,
+  )
+}
 const CLASS_ATTR = /\bclass="([^"]+)"/g
 const VARIANT_ATTR = /\[(data-(?:variant|size|shape))='([^']+)'\]/g
 
@@ -34,7 +40,7 @@ const VARIANT_ATTR = /\[(data-(?:variant|size|shape))='([^']+)'\]/g
  * The rules from the site stylesheets that style a demo: every selector must only use classes
  * the demo renders, and variant attributes such as `[data-variant='primary']` it sets.
  */
-async function demoStyles(source: string) {
+async function demoStyles(source: string, files: string[]) {
   const classes = new Set(
     [...source.matchAll(CLASS_ATTR)].flatMap(([, list]) => list!.split(/\s+/)),
   )
@@ -47,7 +53,7 @@ async function demoStyles(source: string) {
     )
   }
   const out = postcss.root()
-  for (const file of STYLESHEETS) {
+  for (const file of files) {
     const sheet = postcss.parse(await readFile(file, 'utf8'))
     sheet.walkRules((rule: Rule) => {
       const selectors = rule.selectors.filter(matches)
@@ -101,8 +107,9 @@ export function highlightPlugin(): Plugin {
       const html = await highlight(code, ext)
       const snippet: Record<string, unknown> = { code, lang: ext, html }
       if (ext === 'vue') {
-        for (const sheet of STYLESHEETS) this.addWatchFile(sheet)
-        const css = (await demoStyles(source)).trimEnd()
+        const sheets = await stylesheets()
+        for (const sheet of sheets) this.addWatchFile(sheet)
+        const css = (await demoStyles(source, sheets)).trimEnd()
         if (css) snippet.css = { code: css, lang: 'css', html: await highlight(css, 'css') }
       }
       return `export default ${JSON.stringify(snippet)}`

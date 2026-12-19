@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { HighlightedSnippet } from '~/types/snippet'
 import { PhCheck, PhCopy } from '@phosphor-icons/vue'
+import { ScrollArea } from 'base-vui'
 import { onBeforeUnmount, ref } from 'vue'
 
 defineProps<{ snippet: HighlightedSnippet }>()
@@ -24,7 +25,20 @@ onBeforeUnmount(() => clearTimeout(timer))
 
 <template>
   <div class="code-block" data-pagefind-ignore>
-    <div class="code-block-scroll" v-html="snippet.html" />
+    <ScrollArea.Root class="scroll-area code-block-scroll">
+      <ScrollArea.Viewport class="scroll-area-viewport code-block-viewport">
+        <ScrollArea.Content>
+          <div v-html="snippet.html" />
+        </ScrollArea.Content>
+      </ScrollArea.Viewport>
+      <ScrollArea.Scrollbar orientation="horizontal" class="scrollbar">
+        <ScrollArea.Thumb class="scrollbar-thumb" />
+      </ScrollArea.Scrollbar>
+      <ScrollArea.Scrollbar orientation="vertical" class="scrollbar">
+        <ScrollArea.Thumb class="scrollbar-thumb" />
+      </ScrollArea.Scrollbar>
+      <ScrollArea.Corner />
+    </ScrollArea.Root>
     <button
       type="button"
       class="code-block-copy"

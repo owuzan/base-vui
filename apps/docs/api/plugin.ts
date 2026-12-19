@@ -1,13 +1,15 @@
-import { readFile } from 'node:fs/promises'
-import { dirname, join, resolve } from 'node:path'
+import { readdir, stat } from 'node:fs/promises'
+import { basename, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { createJiti } from 'jiti'
 import type { Plugin } from 'vite'
 import { createChecker, type ComponentMeta, type PropertyMetaSchema } from 'vue-component-meta'
 import type { ApiEvent, ApiPart, ApiProp } from '../app/types/api'
-import { commonEvents, commonProps, components, type PropDoc } from './descriptions'
+import { commonEvents, commonProps, type ComponentDocs, type PropDoc } from './shared'
 
 const LIBRARY = fileURLToPath(new URL('../../../packages/vue-base', import.meta.url))
 const COMPONENTS = join(LIBRARY, 'src/components')
+const DESCRIPTIONS = fileURLToPath(new URL('descriptions', import.meta.url))
 const PREFIX = 'virtual:component-api/'
 const RESOLVED = `\0${PREFIX}`
 
@@ -21,22 +23,69 @@ function getChecker() {
   return checker
 }
 
-const EXPORT_DEFAULT = /export \{ default as (\w+) \} from '(\.\/\w+\.vue)'/g
-const EXPORT_NAMED = /export \{ (\w+) \} from '(\.\.\/[\w-]+)'/g
+const descriptionFile = (component: string) => join(DESCRIPTIONS, `${component}.ts`)
 
-/** Parts in the order the component's `index.ts` exports them. */
-async function listParts(component: string) {
-  const dir = join(COMPONENTS, component)
-  const source = await readFile(join(dir, 'index.ts'), 'utf8')
-  const parts: { name: string; file: string }[] = []
-  for (const [, name, file] of source.matchAll(EXPORT_DEFAULT)) {
-    parts.push({ name: name!, file: resolve(dir, file!) })
+// Uncached, so `nuxt dev` picks up edits to a descriptions file.
+const jiti = createJiti(import.meta.url, { moduleCache: false, fsCache: false })
+
+async function loadDescriptions(component: string) {
+  const file = descriptionFile(component)
+  if (!(await stat(file).catch(() => undefined))) {
+    throw new Error(`[component-api] no descriptions for "${component}": create ${file}`)
   }
-  for (const [, name, from] of source.matchAll(EXPORT_NAMED)) {
-    const target = resolve(dir, from!)
-    const index = await readFile(join(target, 'index.ts'), 'utf8')
-    const match = [...index.matchAll(EXPORT_DEFAULT)].find(([, exported]) => exported === name)
-    if (match) parts.push({ name: name!, file: resolve(target, match[2]!) })
+  return jiti.import<ComponentDocs>(file, { default: true })
+}
+
+type Library = Record<string, unknown>
+
+const isComponent = (value: unknown): value is { __name?: string } =>
+  !!value && typeof value === 'object' && ('setup' in value || 'render' in value)
+
+/**
+ * Where the parts of a component live at runtime: its namespace (`Select`, `OTPField`), or the
+ * package itself for single-part components such as `Button` or `CSPProvider`.
+ */
+async function resolveScope(component: string) {
+  const library: Library = await import('base-vui')
+  const pascal = component.replace(/(^|-)(\w)/g, (_, __, char: string) => char.toUpperCase())
+  const key = Object.keys(library).find((name) => name.toLowerCase() === pascal.toLowerCase())
+  const value = key ? library[key] : undefined
+  const namespaced = !!value && typeof value === 'object' && !isComponent(value)
+  return {
+    library,
+    scope: namespaced ? (value as Library) : library,
+    prefix: namespaced ? key : '',
+  }
+}
+
+let vueFiles: Map<string, string> | undefined
+
+async function findVueFile(name: string | undefined) {
+  if (!vueFiles) {
+    const files = await readdir(COMPONENTS, { recursive: true })
+    vueFiles = new Map(
+      files
+        .filter((f) => f.endsWith('.vue'))
+        .map((f) => [basename(f, '.vue'), join(COMPONENTS, f)]),
+    )
+  }
+  return name ? vueFiles.get(name) : undefined
+}
+
+/** Parts in the order the component's `index.ts` exports them, with the file to read types from. */
+async function listParts(component: string) {
+  const index = join(COMPONENTS, component, 'index.ts')
+  const { scope } = await resolveScope(component)
+  const parts: { name: string; file: string; exportName: string }[] = []
+  for (const name of getChecker().getExportNames(index)) {
+    const value = scope[name]
+    if (!isComponent(value)) continue
+    // Re-exported SFCs are read from their file; wrapped parts (`export const Trigger = ...`) from
+    // the index, through their declared type.
+    const file = await findVueFile(value.__name)
+    parts.push(
+      file ? { name, file, exportName: 'default' } : { name, file: index, exportName: name },
+    )
   }
   return parts
 }
@@ -79,8 +128,22 @@ function describe(
   return { description, doc: typeof doc === 'string' ? undefined : doc }
 }
 
-function toProps(component: string, part: string, meta: ComponentMeta): ApiProp[] {
-  const docs = components[component]?.props?.[part]
+function rejectUnknown(
+  component: string,
+  part: string,
+  kind: string,
+  docs: Record<string, unknown> | undefined,
+  known: { name: string }[],
+) {
+  const unknown = Object.keys(docs ?? {}).filter((name) => !known.some((k) => k.name === name))
+  if (unknown.length) {
+    throw new Error(`[component-api] ${component} ${part} describes unknown ${kind}: ${unknown}`)
+  }
+}
+
+function toProps(component: string, part: string, meta: ComponentMeta, all: ComponentDocs) {
+  const docs = all.props?.[part]
+  rejectUnknown(component, part, 'props', docs, meta.props)
   return meta.props
     .filter((prop) => !prop.global)
     .map((prop) => {
@@ -97,12 +160,13 @@ function toProps(component: string, part: string, meta: ComponentMeta): ApiProp[
         type,
         default: doc?.default ?? fallback,
         description,
-      }
+      } satisfies ApiProp
     })
 }
 
-function toEvents(component: string, part: string, meta: ComponentMeta): ApiEvent[] {
-  const docs = components[component]?.events?.[part]
+function toEvents(component: string, part: string, meta: ComponentMeta, all: ComponentDocs) {
+  const docs = all.events?.[part]
+  rejectUnknown(component, part, 'events', docs, meta.events)
   return meta.events
     .filter((event) => !event.name.startsWith('update:'))
     .map((event) => {
@@ -110,37 +174,46 @@ function toEvents(component: string, part: string, meta: ComponentMeta): ApiEven
       if (!description) {
         throw new Error(`[component-api] ${component} ${part} @${event.name} has no description`)
       }
-      return { name: eventName(event.name), type: eventType(event.type), description }
+      return {
+        name: eventName(event.name),
+        type: eventType(event.type),
+        description,
+      } satisfies ApiEvent
     })
 }
 
 async function dataAttributes(component: string) {
-  const library: Record<string, unknown> = await import('base-vui')
-  const namespace = component.replace(/(^|-)(\w)/g, (_, __, char: string) => char.toUpperCase())
+  const { library, prefix } = await resolveScope(component)
   return (part: string) => {
     const read = (suffix: string) =>
-      Object.values((library[`${namespace}${part}${suffix}`] as Record<string, string>) ?? {})
+      Object.values((library[`${prefix}${part}${suffix}`] as Record<string, string>) ?? {})
     return { dataAttributes: read('DataAttributes'), cssVariables: read('CssVariables') }
   }
 }
 
+const kebab = (name: string) =>
+  name
+    .replace(/([a-z\d])([A-Z])/g, '$1-$2')
+    .replace(/([A-Z])([A-Z][a-z])/g, '$1-$2')
+    .toLowerCase()
+
 export async function extractApi(component: string): Promise<ApiPart[]> {
-  const docs = components[component]
-  if (!docs) throw new Error(`[component-api] no descriptions for "${component}"`)
+  const docs = await loadDescriptions(component)
   const parts = await listParts(component)
-  const unknown = Object.keys(docs.parts).filter((name) => !parts.some((p) => p.name === name))
+  const described = [docs.parts, docs.props, docs.events].flatMap((map) => Object.keys(map ?? {}))
+  const unknown = described.filter((name) => !parts.some((p) => p.name === name))
   if (unknown.length) throw new Error(`[component-api] unknown ${component} parts: ${unknown}`)
   const attributes = await dataAttributes(component)
-  return parts.map(({ name, file }) => {
-    const meta = getChecker().getComponentMeta(file)
+  return parts.map(({ name, file, exportName }) => {
+    const meta = getChecker().getComponentMeta(file, exportName)
     const description = docs.parts[name]
     if (!description) throw new Error(`[component-api] ${component} ${name} has no description`)
     return {
-      id: `api-${name.replace(/[A-Z]/g, (char, index) => (index ? '-' : '') + char.toLowerCase())}`,
+      id: `api-${kebab(name)}`,
       name,
       description,
-      props: toProps(component, name, meta),
-      events: toEvents(component, name, meta),
+      props: toProps(component, name, meta, docs),
+      events: toEvents(component, name, meta, docs),
       ...attributes(name),
     }
   })
@@ -149,9 +222,9 @@ export async function extractApi(component: string): Promise<ApiPart[]> {
 /**
  * `import api from 'virtual:component-api/select'` gives the API reference of a component, read
  * from the library's prop and emit types at build time so the tables cannot drift from the source.
+ * Prose comes from `descriptions/<slug>.ts`; the build fails when a part, prop or event has none.
  */
 export function componentApiPlugin(): Plugin {
-  const root = dirname(fileURLToPath(import.meta.url))
   return {
     name: 'docs-component-api',
     resolveId(id) {
@@ -160,7 +233,7 @@ export function componentApiPlugin(): Plugin {
     async load(id) {
       if (!id.startsWith(RESOLVED)) return null
       const component = id.slice(RESOLVED.length)
-      this.addWatchFile(join(root, 'descriptions.ts'))
+      this.addWatchFile(descriptionFile(component))
       for (const part of await listParts(component)) this.addWatchFile(part.file)
       return `export default ${JSON.stringify(await extractApi(component))}`
     },
