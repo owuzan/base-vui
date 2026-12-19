@@ -1,0 +1,311 @@
+.scroll-area-card {
+  width: min(100%, 380px);
+  height: 240px;
+  border-radius: var(--radius-lg);
+  background: var(--color-kumo-base);
+  box-shadow:
+    0 0 0 1px var(--color-kumo-line),
+    var(--shadow-xs);
+}
+
+.scroll-area-card .scrollbar[data-orientation='vertical'] {
+  margin-block: 4px;
+}
+
+.scroll-area-prose {
+  display: grid;
+  gap: 12px;
+  padding: 16px 20px;
+  color: var(--text-color-kumo-default);
+  font-size: var(--text-base);
+  line-height: 1.6;
+}
+
+.scroll-area-prose h4 {
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--text-color-kumo-strong);
+}
+
+.scroll-area-prose p,
+.scroll-area-prose ul {
+  margin: 0;
+}
+
+.scroll-area-prose section {
+  display: grid;
+  gap: 4px;
+}
+
+.scroll-area-prose ul {
+  padding-inline-start: 20px;
+  color: var(--text-color-kumo-subtle);
+}
+
+.scroll-area-table-card {
+  width: min(100%, 560px);
+  height: 280px;
+}
+
+.scroll-area-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+.scroll-area-table th,
+.scroll-area-table td {
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--color-kumo-hairline);
+  text-align: start;
+}
+
+.scroll-area-table th {
+  position: sticky;
+  top: 0;
+  background: var(--color-kumo-elevated);
+  color: var(--text-color-kumo-subtle);
+  font-weight: 500;
+}
+
+.scroll-area-table td:first-child {
+  color: var(--text-color-kumo-strong);
+  font-family: var(--font-mono);
+}
+
+.scroll-area-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.scroll-area-corner {
+  border-end-end-radius: var(--radius-lg);
+  background: var(--color-kumo-elevated);
+}
+
+.scroll-area-carousel {
+  display: grid;
+  gap: 12px;
+  width: min(100%, 560px);
+  padding-bottom: 14px;
+}
+
+.scroll-area-carousel-header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.scroll-area-carousel-title {
+  flex: 1;
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--text-color-kumo-strong);
+}
+
+.scroll-area-carousel-track {
+  display: flex;
+  gap: 12px;
+  padding: 2px;
+}
+
+.scroll-area-template {
+  display: grid;
+  flex: 0 0 180px;
+  align-content: start;
+  justify-items: start;
+  gap: 6px;
+  padding: 14px;
+  border-radius: var(--radius-lg);
+  background: var(--color-kumo-base);
+  color: var(--text-color-kumo-default);
+  text-decoration: none;
+  box-shadow:
+    0 0 0 1px var(--color-kumo-line),
+    var(--shadow-xs);
+  outline: none;
+  transition: box-shadow var(--duration);
+}
+
+.scroll-area-template:hover {
+  box-shadow:
+    0 0 0 1px var(--color-kumo-interact),
+    var(--shadow-xs);
+}
+
+.scroll-area-template:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-kumo-brand);
+}
+
+.scroll-area-template-name {
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--text-color-kumo-strong);
+}
+
+.scroll-area-template-description {
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--text-color-kumo-subtle);
+}
+
+/* The fallbacks keep the mask valid in the server HTML, before the variables are set. */
+.scroll-area-fade {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    black min(40px, var(--scroll-area-overflow-y-start, 0px)),
+    black calc(100% - min(40px, var(--scroll-area-overflow-y-end, 40px))),
+    transparent 100%
+  );
+  mask-repeat: no-repeat;
+}
+
+.scroll-area-activity {
+  display: grid;
+  margin: 0;
+  padding: 8px 20px;
+  list-style: none;
+  font-size: var(--text-base);
+}
+
+.scroll-area-activity li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+}
+
+.scroll-area-activity li + li {
+  border-top: 1px solid var(--color-kumo-hairline);
+}
+
+.scroll-area-activity p {
+  margin: 0;
+  color: var(--text-color-kumo-subtle);
+}
+
+.scroll-area-activity strong {
+  font-weight: 600;
+  color: var(--text-color-kumo-strong);
+}
+
+.scroll-area-activity time {
+  flex-shrink: 0;
+  font-size: var(--text-sm);
+  color: var(--text-color-kumo-subtle);
+}
+
+.scroll-area-back-to-top {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  visibility: hidden;
+  opacity: 0;
+  translate: -50% 8px;
+  box-shadow:
+    0 0 0 1px var(--color-kumo-line),
+    var(--shadow-m);
+  transition:
+    opacity var(--duration),
+    translate var(--duration) var(--ease-out),
+    visibility var(--duration);
+}
+
+.scroll-area-changelog[data-overflow-y-start] .scroll-area-back-to-top {
+  visibility: visible;
+  opacity: 1;
+  translate: -50% 0;
+}
+
+.scroll-area-popover {
+  display: flex;
+  flex-direction: column;
+  width: 320px;
+  max-width: var(--available-width);
+  max-height: min(400px, var(--available-height));
+  padding: 0;
+  overflow: hidden;
+}
+
+.scroll-area-popover-title {
+  margin: 0;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-kumo-hairline);
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--text-color-kumo-strong);
+}
+
+.scroll-area-popover .scroll-area {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+
+.scroll-area-popover-viewport {
+  min-height: 0;
+  flex: 1;
+}
+
+.scroll-area-notifications {
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+}
+
+.scroll-area-notifications li {
+  display: grid;
+  gap: 2px;
+  padding: 10px 16px;
+  font-size: var(--text-sm);
+  color: var(--text-color-kumo-subtle);
+}
+
+.scroll-area-notifications li + li {
+  border-top: 1px solid var(--color-kumo-hairline);
+}
+
+.scroll-area-notifications p {
+  margin: 0;
+}
+
+.scroll-area-notification-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--text-base);
+  font-weight: 500;
+  color: var(--text-color-kumo-strong);
+}
+
+.scroll-area-notification-title time {
+  font-size: var(--text-xs);
+  font-weight: 400;
+  color: var(--text-color-kumo-subtle);
+}
+
+.scroll-area-dialog {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.scroll-area-dialog-scroll {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+  margin-top: 12px;
+  border-top: 1px solid var(--color-kumo-hairline);
+}
+
+.scroll-area-dialog-viewport {
+  min-height: 0;
+  flex: 1;
+  max-height: 320px;
+}
