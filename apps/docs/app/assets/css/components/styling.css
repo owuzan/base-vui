@@ -1,0 +1,349 @@
+.styling-stack {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  width: min(100%, 380px);
+}
+
+/* State from data attributes: the card reads the radio's state with :has(). */
+
+.styling-plans {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+}
+
+.styling-plan {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-lg);
+  background: var(--color-kumo-base);
+  box-shadow:
+    0 0 0 1px var(--color-kumo-line),
+    var(--shadow-xs);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--duration),
+    box-shadow var(--duration);
+}
+
+.styling-plan:hover:not(:has([data-disabled])) {
+  background: var(--color-kumo-tint);
+}
+
+.styling-plan:has([data-checked]) {
+  background: var(--color-kumo-info-tint);
+  box-shadow:
+    0 0 0 1.5px var(--color-kumo-brand),
+    var(--shadow-xs);
+}
+
+.styling-plan:has(:focus-visible) {
+  box-shadow:
+    0 0 0 2px var(--color-kumo-base),
+    0 0 0 4px var(--color-kumo-brand);
+}
+
+.styling-plan:has([data-disabled]) {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.styling-plan-radio {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-kumo-control);
+  box-shadow: 0 0 0 1px color-mix(in oklch, var(--text-color-kumo-subtle) 45%, transparent);
+  outline: none;
+  cursor: inherit;
+}
+
+.styling-plan-radio[data-checked] {
+  background: var(--color-kumo-brand);
+  box-shadow: 0 0 0 1px var(--color-kumo-brand);
+}
+
+.styling-plan-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.styling-plan-body {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.styling-plan-name {
+  font-size: var(--text-base);
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--text-color-kumo-strong);
+}
+
+.styling-plan-detail {
+  font-size: var(--text-sm);
+  line-height: 18px;
+  color: var(--text-color-kumo-subtle);
+}
+
+.styling-plan-price {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--text-color-kumo-default);
+}
+
+/* CSS variables from the positioner: trigger width, room left in the viewport, origin. */
+
+.styling-menu-trigger {
+  width: 240px;
+  justify-content: flex-start;
+}
+
+.styling-menu-trigger[data-popup-open] {
+  background: var(--color-kumo-tint);
+}
+
+.styling-menu-trigger-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.styling-menu-trigger-icon {
+  color: var(--text-color-kumo-subtle);
+}
+
+.styling-menu-popup {
+  display: flex;
+  flex-direction: column;
+  width: var(--anchor-width);
+  max-width: var(--available-width);
+  padding: 0;
+}
+
+.styling-menu-viewport {
+  max-height: min(260px, calc(var(--available-height) - 8px));
+  padding-block: 6px;
+  overscroll-behavior: contain;
+}
+
+.styling-menu-viewport:focus-visible {
+  box-shadow: none;
+}
+
+/* Height transition: the panel exposes its measured height while it opens and closes. */
+
+.styling-release {
+  width: min(100%, 380px);
+  border-radius: var(--radius-xl);
+  background: var(--color-kumo-base);
+  box-shadow:
+    0 0 0 1px var(--color-kumo-line),
+    var(--shadow-xs);
+}
+
+.styling-release-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 12px 12px 16px;
+}
+
+.styling-release-title {
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--text-color-kumo-strong);
+}
+
+.styling-release-meta {
+  font-size: var(--text-sm);
+  color: var(--text-color-kumo-subtle);
+}
+
+.styling-release-icon {
+  transition: rotate var(--duration) var(--ease-out);
+}
+
+.styling-release-trigger[data-panel-open] .styling-release-icon {
+  rotate: 90deg;
+}
+
+.styling-release-panel {
+  height: var(--collapsible-panel-height);
+  overflow: hidden;
+  transition:
+    height 250ms var(--ease-out),
+    opacity 250ms var(--ease-out);
+}
+
+.styling-release-panel[data-starting-style],
+.styling-release-panel[data-ending-style] {
+  height: 0;
+  opacity: 0;
+}
+
+.styling-release-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 12px 16px 16px 34px;
+  border-top: 1px solid var(--color-kumo-hairline);
+  font-size: var(--text-sm);
+  line-height: 20px;
+  color: var(--text-color-kumo-default);
+}
+
+/* Keyframe animations: the exit animation runs while data-ending-style is set. */
+
+.styling-share-popup {
+  --styling-share-shift: 6px;
+
+  display: grid;
+  gap: 8px;
+  width: min(320px, var(--available-width));
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  background: var(--color-kumo-base);
+  color: var(--text-color-kumo-default);
+  box-shadow:
+    0 0 0 1px var(--color-kumo-line),
+    var(--shadow-lg);
+  outline: none;
+  animation: styling-share-in 220ms var(--ease-out);
+}
+
+.styling-share-popup[data-side='bottom'] {
+  --styling-share-shift: -6px;
+}
+
+.styling-share-popup[data-ending-style] {
+  animation: styling-share-out 150ms ease-in forwards;
+}
+
+@keyframes styling-share-in {
+  from {
+    opacity: 0;
+    translate: 0 var(--styling-share-shift);
+  }
+}
+
+@keyframes styling-share-out {
+  to {
+    opacity: 0;
+    translate: 0 var(--styling-share-shift);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .styling-share-popup,
+  .styling-share-popup[data-ending-style] {
+    animation: none;
+  }
+}
+
+.styling-share-title {
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--text-color-kumo-strong);
+}
+
+.styling-share-description {
+  font-size: var(--text-sm);
+  line-height: 18px;
+  color: var(--text-color-kumo-subtle);
+}
+
+.styling-share-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Composition: one button that is both a tooltip trigger and a menu trigger. */
+
+.styling-file {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 8px 8px 14px;
+  border-radius: var(--radius-lg);
+  background: var(--color-kumo-base);
+  box-shadow:
+    0 0 0 1px var(--color-kumo-line),
+    var(--shadow-xs);
+}
+
+.styling-file-name {
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--text-base);
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.styling-tooltip {
+  padding: 6px 10px;
+  border-radius: var(--radius-md);
+  background: var(--color-kumo-contrast);
+  color: var(--text-color-kumo-inverse);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 18px;
+  box-shadow: var(--shadow-lg);
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--duration),
+    transform var(--duration) var(--ease-out);
+}
+
+.styling-tooltip[data-starting-style],
+.styling-tooltip[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.94);
+}
+
+.styling-tooltip[data-instant] {
+  transition-duration: 0ms;
+}
+
+.styling-actions-popup {
+  min-width: 180px;
+}
+
+.styling-action {
+  justify-content: flex-start;
+}
+
+.styling-action[data-variant='danger'] {
+  color: var(--text-color-kumo-danger);
+}
+
+.styling-action[data-variant='danger'][data-highlighted] {
+  background: var(--color-kumo-danger-tint);
+}
+
+.styling-guide .prose + .example {
+  margin-top: 32px;
+}
+
+.styling-guide :is(.prose code:not(pre code), .inline-code) {
+  white-space: nowrap;
+}
