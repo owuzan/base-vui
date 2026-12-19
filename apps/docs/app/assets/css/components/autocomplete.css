@@ -1,0 +1,184 @@
+.autocomplete-field {
+  width: min(100%, 280px);
+}
+
+.autocomplete-input-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  width: min(100%, 280px);
+  height: 36px;
+  padding: 0 4px 0 12px;
+  border-radius: var(--radius-lg);
+  background: var(--color-kumo-control);
+  color: var(--text-color-kumo-default);
+  box-shadow: 0 0 0 1px var(--color-kumo-line);
+}
+
+.autocomplete-input-group:focus-within {
+  box-shadow: 0 0 0 1.5px color-mix(in oklch, var(--color-kumo-focus) 50%, transparent);
+}
+
+.autocomplete-input-group[data-disabled] {
+  opacity: 0.5;
+}
+
+.autocomplete-input-icon {
+  flex: none;
+  margin-right: 6px;
+  color: var(--text-color-kumo-subtle);
+}
+
+.autocomplete-input {
+  min-width: 0;
+  flex: 1;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: var(--text-base);
+  outline: none;
+}
+
+.autocomplete-input::placeholder {
+  color: var(--text-color-kumo-placeholder);
+}
+
+.autocomplete-clear,
+.autocomplete-trigger {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-md);
+  color: var(--text-color-kumo-subtle);
+  cursor: pointer;
+  transition:
+    background-color var(--duration),
+    color var(--duration);
+}
+
+.autocomplete-clear:hover,
+.autocomplete-trigger:hover {
+  background: var(--color-kumo-tint);
+  color: var(--text-color-kumo-default);
+}
+
+.autocomplete-clear:focus-visible,
+.autocomplete-trigger:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--color-kumo-brand);
+}
+
+.autocomplete-clear {
+  transition:
+    opacity var(--duration),
+    scale var(--duration) var(--ease-out);
+}
+
+.autocomplete-clear[data-starting-style],
+.autocomplete-clear[data-ending-style] {
+  opacity: 0;
+  scale: 0.8;
+}
+
+.autocomplete-popup {
+  display: flex;
+  flex-direction: column;
+  width: var(--anchor-width);
+  max-width: var(--available-width);
+  max-height: min(320px, var(--available-height));
+}
+
+.autocomplete-popup[data-empty]:not(:has([role='status']:not(:empty))) {
+  visibility: hidden;
+}
+
+.autocomplete-scroll {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+
+.autocomplete-viewport {
+  max-height: min(296px, calc(var(--available-height) - 12px));
+  overscroll-behavior: contain;
+  scroll-padding: 6px 0;
+}
+
+.autocomplete-list {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding: 6px 0;
+}
+
+.autocomplete-viewport .autocomplete-list {
+  overflow: visible;
+}
+
+.autocomplete-list[data-empty] {
+  display: none;
+}
+
+.autocomplete-group-label {
+  padding-top: 4px;
+}
+
+.autocomplete-item-meta {
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-color-kumo-subtle);
+}
+
+.autocomplete-empty:not(:empty),
+.autocomplete-status:not(:empty) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  font-size: var(--text-sm);
+  color: var(--text-color-kumo-subtle);
+}
+
+.autocomplete-footer:not(:empty) {
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-kumo-hairline);
+}
+
+.autocomplete-spinner {
+  animation: autocomplete-spin 800ms linear infinite;
+}
+
+@keyframes autocomplete-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.autocomplete-invite {
+  display: flex;
+  gap: 8px;
+}
+
+.autocomplete-people {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.autocomplete-person {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: var(--radius-md);
+  background: var(--color-kumo-tint);
+  font-size: var(--text-sm);
+}
