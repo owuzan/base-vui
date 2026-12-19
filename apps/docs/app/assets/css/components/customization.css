@@ -1,0 +1,15 @@
+.customization-stack {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.customization-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.customization-stack > .accordion {
+  width: min(100%, 420px);
+}

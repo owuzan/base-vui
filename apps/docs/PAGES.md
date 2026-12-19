@@ -17,7 +17,7 @@ For a component with slug `<slug>` (kebab-case, e.g. `number-field`) and name `<
 | `app/assets/css/components/<slug>.css`    | The demo skins for this component. Loaded automatically (restart `nuxt dev` after creating). |
 | `e2e/components/<slug>.spec.ts`           | Playwright checks for the page. Picked up automatically.                                     |
 
-Guides use `app/pages/guides/<slug>.vue` and `e2e/guides/<slug>.spec.ts`; utilities use `app/pages/utilities/<slug>.vue` and `e2e/utilities/<slug>.spec.ts`. The nav slug is the label in kebab-case (`Direction Provider` -> `direction-provider`, `mergeProps` -> `merge-props`), see `app/utils/navigation.ts`. Demo, snippet, CSS and description files for guides and utilities follow the same naming. Each entry in `navigation.ts` carries the page's `description` (components also a `group` for the `/components` overview); fill it in when you add the page.
+Guides use `app/pages/guides/<slug>.vue` and `e2e/guides/<slug>.spec.ts`; utilities use `app/pages/utilities/<slug>.vue` and `e2e/utilities/<slug>.spec.ts`. The nav slug is the label in kebab-case (`Direction Provider` -> `direction-provider`, `mergeProps` -> `merge-props`), see `app/utils/navigation.ts`; give the entry a `slug` when that does not fit (`TypeScript` -> `typescript`). Demo, snippet, CSS and description files for guides and utilities follow the same naming. Each entry in `navigation.ts` carries the page's `description` (components also a `group` for the `/components` overview); fill it in when you add the page.
 
 ## Page structure
 

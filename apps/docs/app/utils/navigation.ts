@@ -19,6 +19,8 @@ export interface DocEntry extends NavItem {
   metaDescription?: string
   /** Group on the components overview page. */
   group?: ComponentGroup
+  /** URL slug when the label does not slugify to it (`TypeScript` -> `typescript`). */
+  slug?: string
 }
 
 export interface NavSection {
@@ -308,6 +310,31 @@ export const guideNav = entries('guides', [
       'How portals, nested popups, modal layers and toasts stack, and how to keep them in order.',
     metaDescription:
       'How portals, nested popups, modal dialogs and toasts stack in Vue, and how Escape, focus and outside clicks reach the right layer.',
+  },
+  {
+    label: 'Composition',
+    seoTitle: 'Composition: as, as-child and wrapping Vue components',
+    description:
+      'Render parts as your own elements and components, combine several parts on one element and wrap them in your own components.',
+    metaDescription:
+      'Compose headless Vue components: change the rendered element with as, merge parts onto your own button with as-child, wrap parts in SFCs and use template refs.',
+  },
+  {
+    label: 'Customization',
+    seoTitle: 'Customization: change events, cancel and v-model in Vue',
+    description:
+      'Read why a component wants to change, cancel the change, let keys reach parent components and control state with v-model.',
+    metaDescription:
+      'Customize headless Vue components: read the reason of every change event, cancel a change, let Escape propagate, stop events and control state with v-model.',
+  },
+  {
+    label: 'TypeScript',
+    slug: 'typescript',
+    seoTitle: 'TypeScript: typing headless Vue components',
+    description:
+      'Import prop, state and event types, type your wrappers and change handlers, and keep generic values typed.',
+    metaDescription:
+      'Type headless Vue components with TypeScript: prop, state and change event types, typed wrapper components, generic v-model values and data attribute constants.',
   },
 ])
 
