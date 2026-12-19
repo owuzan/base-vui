@@ -1,0 +1,170 @@
+.progress {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 12px;
+  width: min(100%, 320px);
+  color: var(--text-color-kumo-default);
+  font-size: var(--text-base);
+}
+
+.progress-label {
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.progress-value {
+  color: var(--text-color-kumo-subtle);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-track {
+  grid-column: 1 / -1;
+  position: relative;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--color-kumo-interact);
+}
+
+.progress-indicator {
+  display: block;
+  border-radius: inherit;
+  background: var(--color-kumo-brand);
+  transition:
+    width 400ms var(--ease-out),
+    background-color var(--duration);
+}
+
+.progress-indicator[data-complete] {
+  background: var(--color-kumo-success);
+}
+
+.progress-indicator[data-indeterminate] {
+  position: absolute;
+  inset-block: 0;
+  width: 40%;
+  animation: progress-indeterminate 1.4s ease-in-out infinite;
+}
+
+@keyframes progress-indeterminate {
+  from {
+    translate: -100% 0;
+  }
+  to {
+    translate: 250% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-indicator[data-indeterminate] {
+    width: 100%;
+    animation: none;
+    opacity: 0.4;
+  }
+}
+
+.progress-track-steps {
+  mask-image: linear-gradient(
+    90deg,
+    #000 0 calc(20% - 4px),
+    transparent 0 20%,
+    #000 0 calc(40% - 4px),
+    transparent 0 40%,
+    #000 0 calc(60% - 4px),
+    transparent 0 60%,
+    #000 0 calc(80% - 4px),
+    transparent 0 80%,
+    #000 0 calc(100% - 4px),
+    transparent 0
+  );
+  mask-size: calc(100% + 4px) 100%;
+  mask-repeat: no-repeat;
+  border-radius: 2px;
+}
+
+.progress-stack {
+  display: grid;
+  gap: 28px;
+  width: min(100%, 320px);
+}
+
+.progress-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 14px;
+  width: min(100%, 380px);
+  padding: 16px;
+  border-radius: var(--radius-xl);
+  background: var(--color-kumo-base);
+  box-shadow:
+    0 0 0 1px var(--color-kumo-line),
+    var(--shadow-xs);
+}
+
+.progress-card .progress {
+  width: 100%;
+}
+
+.progress-card-icon {
+  display: grid;
+  grid-row: span 2;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-lg);
+  background: var(--color-kumo-tint);
+  color: var(--text-color-kumo-subtle);
+}
+
+.progress-card-status {
+  display: flex;
+  grid-column: 2;
+  gap: 6px;
+  margin: 0;
+  color: var(--text-color-kumo-subtle);
+  font-size: var(--text-sm);
+}
+
+.progress-card-action {
+  grid-column: 1 / -1;
+  justify-self: end;
+  margin-top: 10px;
+}
+
+.progress-inline {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.progress-inline .progress-track {
+  grid-column: auto;
+}
+
+.progress-toast-content {
+  gap: 4px;
+}
+
+.progress-toast-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.progress-toast-icon {
+  flex-shrink: 0;
+  color: var(--text-color-kumo-success);
+}
+
+.progress-dialog {
+  width: 100%;
+}
+
+.progress-card-icon[data-complete] {
+  background: var(--color-kumo-success-tint);
+  color: var(--text-color-kumo-success);
+}
