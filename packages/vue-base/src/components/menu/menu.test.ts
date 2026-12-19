@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
+import { afterAll, beforeAll, describe, expect, expectTypeOf, it, vi } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-vue'
 import { ref } from 'vue'
@@ -952,6 +952,13 @@ describe('Menu', () => {
   })
 
   describe('detached triggers and handle', () => {
+    it('types the root slot payload from the handle', () => {
+      type Member = { name: string }
+      type Root = typeof Menu.Root<Member>
+      type Slots = NonNullable<ReturnType<Root>['__ctx']>['slots']
+      type SlotState = Parameters<NonNullable<Slots['default']>>[0]
+      expectTypeOf<SlotState['payload']>().toEqualTypeOf<Member | undefined>()
+    })
     async function renderDetached(root = '', setup: () => Record<string, unknown> = () => ({})) {
       const handle = Menu.createHandle<{ items: string[] }>()
       const onOpenChange = vi.fn()
@@ -1178,6 +1185,7 @@ describe('Menu', () => {
       await userEvent.click(trigger())
       await expect.element(popup()).toHaveAttribute('data-instant', 'click')
       await expect.element(page.getByTestId('state')).toHaveTextContent('click')
+      await expect.element(page.getByTestId('positioner')).toHaveAttribute('data-instant', 'click')
       await userEvent.keyboard('{Escape}')
       await expect.element(popup()).toHaveAttribute('data-instant', 'dismiss')
       await expect.element(popup()).not.toBeVisible()

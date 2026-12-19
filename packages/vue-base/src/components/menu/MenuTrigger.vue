@@ -55,7 +55,10 @@ useHandleTrigger(
   () => id.value,
   () => props.payload,
 )
-const isActive = computed(() => ctx.open.value && ctx.triggerEl.value === element.value)
+// Before mount (and on the server) no trigger owns the menu, as in Base UI.
+const isActive = computed(
+  () => ctx.open.value && !!element.value && ctx.triggerEl.value === element.value,
+)
 watch(
   [id, () => !!element.value && ctx.triggerEl.value === element.value],
   ([value, active]) => {

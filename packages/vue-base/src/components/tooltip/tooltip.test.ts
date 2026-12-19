@@ -119,6 +119,9 @@ describe('Tooltip', () => {
       await renderTooltip(tooltip('A', 'track-cursor-axis="x"', ':delay="0"'))
       await userEvent.hover(trigger())
       await expect.element(popup()).toBeVisible()
+      await expect
+        .element(page.getByTestId('A-positioner'))
+        .toHaveAttribute('data-instant', 'tracking-cursor')
       await userEvent.hover(popup())
       await sleep(50)
       await expect.element(popup()).toBeVisible()
@@ -185,6 +188,9 @@ describe('Tooltip', () => {
       await userEvent.tab()
       await expect.element(popup()).toBeVisible()
       await expect.element(popup()).toHaveAttribute('data-instant', 'focus')
+      await expect
+        .element(page.getByTestId('A-positioner'))
+        .toHaveAttribute('data-instant', 'focus')
       await userEvent.tab()
       await expect.element(popup()).not.toBeInTheDocument()
     })
@@ -449,6 +455,14 @@ describe('Tooltip', () => {
   })
 
   describe('handle', () => {
+    it('types the root slot payload from the handle', () => {
+      type Member = { name: string }
+      type Root = typeof Tooltip.Root<Member>
+      type Slots = NonNullable<ReturnType<Root>['__ctx']>['slots']
+      type SlotState = Parameters<NonNullable<Slots['default']>>[0]
+      expectTypeOf<SlotState['payload']>().toEqualTypeOf<Member | undefined>()
+    })
+
     it('exports Handle as a constructible class that createHandle instantiates', async () => {
       const created = Tooltip.createHandle<string>()
       expect(created).toBeInstanceOf(Tooltip.Handle)

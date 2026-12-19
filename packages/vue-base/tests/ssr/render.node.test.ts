@@ -1,7 +1,8 @@
 import { describe, expect, it, vi } from 'vitest'
-import { createSSRApp, defineComponent, h } from 'vue'
+import { createSSRApp, defineComponent, h, renderSlot } from 'vue'
 import { renderToString } from 'vue/server-renderer'
-import { Toast, createToastManager, useRender } from 'base-vui'
+import { Checkbox, Switch, Toast, createToastManager, useRender } from 'base-vui'
+import { Primitive } from '../../src/internal/primitive'
 import { renderFixture } from './entry-server'
 import { fixtureNames } from './fixtures'
 
@@ -71,5 +72,45 @@ describe('server rendering', () => {
       setup: () => useRender(() => ({ render: h(Textarea), props: { rows: 3 } })),
     })
     expect(await renderToString(createSSRApp(Wrapped))).toBe('<textarea rows="3"></textarea>')
+  })
+
+  it('renders checkbox and switch hidden inputs without an indeterminate attribute', async () => {
+    const app = createSSRApp({
+      render: () => [
+        h(Checkbox.Root, { 'aria-label': 'a' }),
+        h(Checkbox.Root, { 'aria-label': 'b', indeterminate: true }),
+        h(Switch.Root, { 'aria-label': 'c' }),
+      ],
+    })
+    const html = await renderToString(app)
+    expect(html.match(/<input/g)).toHaveLength(3)
+    expect(html).not.toMatch(/<input[^>]*indeterminate/)
+  })
+
+  it('renders a Primitive textarea with an empty compiled slot as empty', async () => {
+    const Part = defineComponent({
+      setup:
+        (_, { slots }) =>
+        () =>
+          h(
+            Primitive,
+            { as: 'textarea', rows: 2 },
+            { default: () => [renderSlot(slots, 'default')] },
+          ),
+    })
+    expect(await renderToString(createSSRApp(Part))).toBe('<textarea rows="2"></textarea>')
+  })
+
+  it('renders triggers of default-open popups as not yet owning the popup, like Base UI', async () => {
+    const { html } = await renderFixture('OpenStates')
+    const tagBefore = (text: string) =>
+      html.match(new RegExp(`<(?:button|a|div)\\b[^>]*>(?:<!--\\[-->)?${text}<`))?.[0] ?? ''
+    for (const text of ['Dialog', 'Popover', 'Menu']) {
+      expect(tagBefore(text)).toContain('aria-expanded="false"')
+    }
+    for (const text of ['Dialog', 'Popover', 'Menu', 'Tooltip', 'Preview']) {
+      expect(tagBefore(text)).toMatch(/^</)
+      expect(tagBefore(text)).not.toContain('data-popup-open')
+    }
   })
 })

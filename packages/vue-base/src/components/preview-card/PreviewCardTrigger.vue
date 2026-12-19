@@ -41,7 +41,10 @@ useHandleTrigger(
   () => props.payload,
 )
 
-const isActive = computed(() => ctx.open.value && ctx.anchorTrigger.value === element.value)
+// Before mount (and on the server) no trigger owns the popup, as in Base UI.
+const isActive = computed(
+  () => ctx.open.value && !!element.value && ctx.anchorTrigger.value === element.value,
+)
 
 const hoverProps = ctx.hover.triggerProps(() => ({
   delay: props.delay,
