@@ -25,7 +25,7 @@ test.describe('Animation guide', () => {
     await dialog.evaluate((el) => {
       const body = el.ownerDocument.body
       el.addEventListener('animationstart', (event) => {
-        if (event.animationName === 'animation-dialog-out')
+        if ((event as AnimationEvent).animationName === 'animation-dialog-out')
           body.dataset.exitStart = `${performance.now()}`
       })
       new MutationObserver((_, observer) => {
@@ -56,7 +56,7 @@ test.describe('Animation guide', () => {
     await expect(settled).toHaveText('open')
 
     // Records whether the popup was still visible when its exit animation finished.
-    await popup.evaluate((el) => {
+    await popup.evaluate((el: HTMLElement) => {
       new MutationObserver((_, observer) => {
         const exit = el.getAnimations().find((animation) => animation.playState === 'running')
         if (!exit) return
