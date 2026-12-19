@@ -37,6 +37,7 @@ const { forwardRef, positioner, context, rootProps } = useFloatingPositioner({
   mounted: () => ctx.mounted.value,
   anchor: () => ctx.anchorTrigger.value,
   positionerEl: ctx.positionerEl,
+  state: () => ({ instant: ctx.instant.value }),
 })
 providePopoverPositionerContext(context)
 </script>

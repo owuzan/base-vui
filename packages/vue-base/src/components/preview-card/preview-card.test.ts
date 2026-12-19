@@ -359,6 +359,7 @@ describe('PreviewCard', () => {
       await expect.element(trigger()).toHaveFocus()
       await expect.element(popup()).toHaveAttribute('data-open', '')
       await expect.element(popup()).toHaveAttribute('data-instant', 'focus')
+      await expect.element(page.getByTestId('positioner')).toHaveAttribute('data-instant', 'focus')
       await userEvent.keyboard('{Escape}')
       await expect.element(popup()).toHaveAttribute('data-closed', '')
       await expect.element(popup()).toHaveAttribute('data-instant', 'dismiss')

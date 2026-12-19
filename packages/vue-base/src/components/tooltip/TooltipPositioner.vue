@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useAttrs } from 'vue'
+import { computed, useAttrs } from 'vue'
 import {
   useFloatingPositioner,
   type Align,
@@ -30,6 +30,9 @@ export interface TooltipPositionerState {
 defineSlots<{ default?: (state: TooltipPositionerState) => unknown }>()
 
 const ctx = useTooltipRootContext('Positioner')
+const instant = computed(() =>
+  ctx.trackCursorAxis() !== 'none' ? 'tracking-cursor' : ctx.instant.value,
+)
 const { forwardRef, positioner, context, rootProps } = useFloatingPositioner({
   props,
   attrs: useAttrs(),
@@ -37,6 +40,7 @@ const { forwardRef, positioner, context, rootProps } = useFloatingPositioner({
   mounted: () => ctx.mounted.value,
   anchor: () => ctx.cursorAnchor.value,
   positionerEl: ctx.positionerEl,
+  state: () => ({ instant: instant.value }),
 })
 provideTooltipPositionerContext(context)
 </script>
@@ -48,7 +52,7 @@ provideTooltipPositionerContext(context)
       :side="positioner.side.value"
       :align="positioner.align.value"
       :anchor-hidden="positioner.anchorHidden.value"
-      :instant="ctx.instant.value"
+      :instant="instant"
     />
   </Primitive>
 </template>

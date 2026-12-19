@@ -65,7 +65,7 @@ const { forwardRef, positioner, context, rootProps } = useFloatingPositioner({
   positionerEl: ctx.positionerEl,
   side: () => (nested || ctx.menubar?.orientation.value === 'vertical' ? 'inline-end' : 'bottom'),
   align: () => (ctx.kind === 'menu' && !ctx.menubar ? 'center' : 'start'),
-  state: () => ({ nested }),
+  state: () => ({ nested, instant: ctx.instant.value }),
 })
 provideMenuPositionerContext(context)
 

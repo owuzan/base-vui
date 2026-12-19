@@ -41,6 +41,7 @@ const { forwardRef, positioner, context, rootProps } = useFloatingPositioner({
   mounted: () => ctx.mounted.value,
   anchor: () => ctx.anchor.value,
   positionerEl: ctx.positionerEl,
+  state: () => ({ instant: ctx.instant.value }),
 })
 providePreviewCardPositionerContext(context)
 </script>
