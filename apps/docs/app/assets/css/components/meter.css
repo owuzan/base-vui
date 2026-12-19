@@ -1,0 +1,87 @@
+.meter {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  column-gap: 12px;
+  row-gap: 8px;
+  width: min(100%, 320px);
+  color: var(--text-color-kumo-default);
+  font-size: var(--text-base);
+}
+
+.meter[data-size='sm'] {
+  row-gap: 6px;
+  width: 100%;
+  font-size: var(--text-sm);
+}
+
+.meter[data-size='lg'] {
+  width: 100%;
+}
+
+.meter-label {
+  font-weight: 500;
+}
+
+.meter-value {
+  color: var(--text-color-kumo-subtle);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.meter-track {
+  grid-column: 1 / -1;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--color-kumo-fill);
+}
+
+.meter[data-size='sm'] .meter-track {
+  height: 4px;
+}
+
+.meter[data-size='lg'] .meter-track {
+  height: 10px;
+}
+
+.meter-indicator {
+  border-radius: inherit;
+  background: var(--color-kumo-brand);
+  transition:
+    width var(--duration) var(--ease-out),
+    background-color var(--duration);
+}
+
+.meter-indicator[data-level='success'] {
+  background: var(--color-kumo-success);
+}
+
+.meter-indicator[data-level='warning'] {
+  background: var(--color-kumo-warning);
+}
+
+.meter-indicator[data-level='danger'] {
+  background: var(--color-kumo-danger);
+}
+
+.meter-list {
+  display: grid;
+  gap: 20px;
+  width: min(100%, 320px);
+}
+
+.meter-form {
+  display: grid;
+  gap: 16px;
+  width: min(100%, 320px);
+}
+
+.meter-breakdown {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  background: var(--color-kumo-elevated);
+  box-shadow: 0 0 0 1px var(--color-kumo-hairline);
+}
