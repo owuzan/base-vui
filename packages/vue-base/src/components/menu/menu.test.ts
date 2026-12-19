@@ -1380,6 +1380,26 @@ describe('Menu', () => {
       await expect.element(popup()).not.toBeInTheDocument()
     })
 
+    it('arrow keys scroll the highlighted item into a scrolling list', async () => {
+      const names = Array.from({ length: 20 }, (_, i) => `Item ${i + 1}`)
+      await renderFilter(
+        '',
+        () => ({ names }),
+        `<MenuItem v-for="name in names" :key="name">{{ name }}</MenuItem>`,
+      )
+      await userEvent.click(trigger())
+      const list = page.getByTestId('list').element() as HTMLElement
+      list.style.cssText = 'display: block; max-height: 80px; overflow-y: auto'
+      for (let i = 0; i < 12; i++) await userEvent.keyboard('{ArrowDown}')
+      await expect.element(item('Item 12')).toHaveAttribute('data-highlighted', '')
+      expect(document.activeElement).toBe(input().element())
+      const itemBox = item('Item 12').element().getBoundingClientRect()
+      const listBox = list.getBoundingClientRect()
+      expect(list.scrollTop).toBeGreaterThan(0)
+      expect(itemBox.bottom).toBeLessThanOrEqual(listBox.bottom + 1)
+      expect(itemBox.top).toBeGreaterThanOrEqual(listBox.top - 1)
+    })
+
     it('typeahead is disabled while the input has focus', async () => {
       await renderFilter()
       await userEvent.click(trigger())

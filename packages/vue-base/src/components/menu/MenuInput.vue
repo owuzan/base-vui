@@ -50,7 +50,11 @@ function move(step: 1 | -1, event: KeyboardEvent) {
       : roving.findIndex(current, step, wrap)
   ctx.setHighlightCause('keyboard', event)
   if (next < 0) ctx.highlightedIndex.value = -1
-  else roving.highlight(next, { focus: false })
+  else {
+    roving.highlight(next, { focus: false })
+    // Focus stays in the input, so the browser does not scroll the highlighted item into view.
+    ctx.collection.value?.elements.value[next]?.scrollIntoView?.({ block: 'nearest' })
+  }
   navigated.value = next >= 0
 }
 
