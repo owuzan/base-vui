@@ -1,4 +1,4 @@
-import { expect, test } from '../fixtures'
+import { expect, test, example } from '../fixtures'
 
 test.describe('Drawer page', () => {
   test('server HTML has the page content and no portaled popups', async ({ request }) => {
@@ -124,7 +124,11 @@ test.describe('Drawer page', () => {
     await expect(drawer).toContainText('$640.00')
   })
 
-  test('popups, alert dialogs and toasts layer over the drawer', async ({ visit, press }) => {
+  test('popups, alert dialogs and toasts layer over the drawer', async ({
+    visit,
+    press,
+    dismissToast,
+  }) => {
     const page = await visit('/components/drawer')
     await press(page.getByRole('button', { name: 'New issue' }))
     const drawer = page.getByRole('dialog', { name: 'New issue' })
@@ -136,8 +140,7 @@ test.describe('Drawer page', () => {
     await press(drawer.getByRole('button', { name: 'Save draft' }))
     const toast = page.getByRole('dialog', { name: 'Draft saved' })
     await expect(toast).toBeVisible()
-    await toast.hover()
-    await press(toast.getByRole('button', { name: 'Dismiss notification' }))
+    await dismissToast(toast)
     await expect(toast).toHaveCount(0)
     await expect(drawer).toBeVisible()
 
@@ -153,9 +156,9 @@ test.describe('Drawer page', () => {
 
   test('examples show the CSS they use', async ({ visit, press }) => {
     const page = await visit('/components/drawer')
-    const example = page.locator('section.example', { has: page.locator('#controlled') })
-    await press(example.getByRole('tab', { name: 'CSS' }))
-    const css = example.getByRole('tabpanel')
+    const demo = example(page, 'controlled')
+    await press(demo.getByRole('tab', { name: 'CSS' }))
+    const css = demo.getByRole('tabpanel')
     await expect(css).toContainText('.drawer-panel {')
     await expect(css).not.toContainText('.drawer-sheet')
   })

@@ -108,7 +108,3 @@
 .alert-dialog-danger-item {
   color: var(--text-color-kumo-danger);
 }
-
-.alert-dialog-api {
-  margin-top: 40px;
-}

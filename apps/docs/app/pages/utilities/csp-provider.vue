@@ -44,7 +44,7 @@ const toc = [
         <PhGithubLogo :size="22" weight="fill" />
       </a>
       <a
-        href="https://base-ui.com/react/utils/csp-provider"
+        :href="`${site.baseUiUtils}/csp-provider`"
         class="doc-link"
         target="_blank"
         rel="noopener noreferrer"

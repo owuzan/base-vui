@@ -1,4 +1,4 @@
-import { expect, test } from '../fixtures'
+import { expect, test, example } from '../fixtures'
 
 test.describe('Scroll Area page', () => {
   test('server HTML has the page content and no portaled popups', async ({ request }) => {
@@ -22,18 +22,16 @@ test.describe('Scroll Area page', () => {
     await page.keyboard.press('End')
     await expect(viewport).toHaveAttribute('data-overflow-y-start', '')
     await expect(viewport).not.toHaveAttribute('data-overflow-y-end', '')
-    const thumb = page.locator('.example-preview').first().locator('.scrollbar-thumb')
+    const thumb = example(page).locator('.scrollbar-thumb')
     expect(await thumb.evaluate((el) => el.getBoundingClientRect().height)).toBeGreaterThan(16)
   })
 
   test('both scrollbars meet at a corner', async ({ visit }) => {
     const page = await visit('/components/scroll-area')
-    const example = page
-      .locator('section.example', { has: page.locator('#both-scrollbars') })
-      .locator('.example-preview')
-    await expect(example.locator('.scrollbar[data-orientation="vertical"]')).toBeAttached()
-    await expect(example.locator('.scrollbar[data-orientation="horizontal"]')).toBeAttached()
-    const corner = example.locator('.scroll-area-corner')
+    const demo = example(page, 'both-scrollbars')
+    await expect(demo.locator('.scrollbar[data-orientation="vertical"]')).toBeAttached()
+    await expect(demo.locator('.scrollbar[data-orientation="horizontal"]')).toBeAttached()
+    const corner = demo.locator('.scroll-area-corner')
     await expect(corner).toBeAttached()
     expect(await corner.evaluate((el) => el.getBoundingClientRect().width)).toBeGreaterThan(0)
   })
@@ -77,7 +75,11 @@ test.describe('Scroll Area page', () => {
     await expect(popover).toBeVisible()
   })
 
-  test('a scroll area in a dialog, with a toast above it', async ({ visit, press }) => {
+  test('a scroll area in a dialog, with a toast above it', async ({
+    visit,
+    press,
+    dismissToast,
+  }) => {
     const page = await visit('/components/scroll-area')
     await press(page.getByRole('button', { name: 'Review terms' }))
     const dialog = page.getByRole('dialog', { name: 'Terms of service' })
@@ -90,8 +92,7 @@ test.describe('Scroll Area page', () => {
     await press(dialog.getByRole('button', { name: 'Download PDF' }))
     const toast = page.getByRole('dialog', { name: 'Download started' })
     await expect(toast).toBeVisible()
-    await toast.hover()
-    await press(toast.getByRole('button', { name: 'Dismiss notification' }))
+    await dismissToast(toast)
     await expect(toast).toBeHidden()
     await expect(dialog).toBeVisible()
 

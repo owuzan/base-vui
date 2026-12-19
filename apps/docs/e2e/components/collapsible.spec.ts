@@ -1,8 +1,4 @@
-import type { Page } from '@playwright/test'
-import { expect, test } from '../fixtures'
-
-const preview = (page: Page, id: string) =>
-  page.locator('section.example', { has: page.locator(`#${id}`) }).locator('.example-preview')
+import { expect, test, example } from '../fixtures'
 
 test.describe('Collapsible page', () => {
   test('server HTML has the page content and no portaled popups', async ({ request }) => {
@@ -61,7 +57,7 @@ test.describe('Collapsible page', () => {
     await press(page.getByRole('button', { name: 'Create bucket' }))
     await expect(readout).toHaveText('open')
     const retention = page.getByRole('textbox', { name: 'Retention (days)' })
-    await expect(preview(page, 'controlled').getByText('Enter 1 to 365 days.')).toBeVisible()
+    await expect(example(page, 'controlled').getByText('Enter 1 to 365 days.')).toBeVisible()
     if (!hasTouch) await expect(retention).toBeFocused()
     await retention.fill('14')
     await press(page.getByRole('button', { name: 'Create bucket' }))
@@ -70,7 +66,7 @@ test.describe('Collapsible page', () => {
 
   test('nested collapsibles keep their own state', async ({ visit, press }) => {
     const page = await visit('/components/collapsible')
-    const tree = preview(page, 'nested')
+    const tree = example(page, 'nested')
     const src = page.getByRole('button', { name: 'src', exact: true })
     const pages = page.getByRole('button', { name: 'pages', exact: true })
     await expect(tree.getByText('AppHeader.vue')).toBeVisible()
@@ -111,7 +107,7 @@ test.describe('Collapsible page', () => {
       })
     await expect(trigger).toHaveAttribute('aria-expanded', 'true')
     await expect(
-      preview(page, 'hidden-until-found').getByText('remove any AAAA record'),
+      example(page, 'hidden-until-found').getByText('remove any AAAA record'),
     ).toBeVisible()
   })
 
@@ -123,7 +119,11 @@ test.describe('Collapsible page', () => {
     await expect(page.getByRole('button', { name: 'Usage this month' })).toBeEnabled()
   })
 
-  test('select and toasts inside the dialog keep it open', async ({ visit, press }) => {
+  test('select and toasts inside the dialog keep it open', async ({
+    visit,
+    press,
+    dismissToast,
+  }) => {
     const page = await visit('/components/collapsible')
     await press(page.getByRole('button', { name: 'Create API token' }))
     const dialog = page.getByRole('dialog', { name: 'Create API token' })
@@ -148,8 +148,7 @@ test.describe('Collapsible page', () => {
     await press(dialog.getByRole('button', { name: 'Copy request' }))
     const toast = page.getByRole('dialog', { name: 'Request copied' })
     await expect(toast).toBeVisible()
-    await toast.hover()
-    await press(toast.getByRole('button', { name: 'Dismiss notification' }))
+    await dismissToast(toast)
     await expect(toast).toBeHidden()
     await expect(dialog).toBeVisible()
 
@@ -160,9 +159,9 @@ test.describe('Collapsible page', () => {
 
   test('examples show the CSS they use', async ({ visit, press }) => {
     const page = await visit('/components/collapsible')
-    const example = page.locator('section.example', { has: page.locator('#horizontal') })
-    await press(example.getByRole('tab', { name: 'CSS' }))
-    const css = example.getByRole('tabpanel')
+    const demo = example(page, 'horizontal')
+    await press(demo.getByRole('tab', { name: 'CSS' }))
+    const css = demo.getByRole('tabpanel')
     await expect(css).toContainText('.collapsible-sidebar {')
     await expect(css).toContainText('--collapsible-panel-width')
     await expect(css).not.toContainText('.collapsible-dialog')

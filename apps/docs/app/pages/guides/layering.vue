@@ -61,7 +61,7 @@ const modalDefaults = [
   <DocPage title="Layering" :description="description" :toc="toc">
     <template #links>
       <a
-        :href="`${site.github}/tree/main/packages/vue-base/src/internal/layer`"
+        :href="`${site.sourceRoot}/internal/layer`"
         class="doc-link"
         target="_blank"
         rel="noopener noreferrer"

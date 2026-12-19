@@ -131,7 +131,7 @@ test.describe('Menubar page', () => {
   test('menubar inside a dialog: escape order, nested dialog and toast', async ({
     visit,
     press,
-    hasTouch,
+    dismissToast,
   }) => {
     const page = await visit('/components/menubar')
     await press(page.getByRole('button', { name: 'Edit image' }))
@@ -154,8 +154,7 @@ test.describe('Menubar page', () => {
     const toast = page.getByText('cover.jpg is being saved as WebP.')
     await expect(toast).toBeVisible()
     await expect(dialog).toBeVisible()
-    await (hasTouch ? toast.tap() : toast.hover())
-    await press(page.getByRole('button', { name: 'Dismiss notification' }))
+    await dismissToast(toast)
     await expect(toast).toBeHidden()
     await expect(dialog).toBeVisible()
 

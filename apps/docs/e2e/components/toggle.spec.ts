@@ -136,6 +136,7 @@ test.describe('Toggle page', () => {
   test('dialog: toggles work and a toast shows while the modal is open', async ({
     visit,
     press,
+    dismissToast,
   }) => {
     const page = await visit('/components/toggle')
     await press(page.getByRole('button', { name: 'New post' }))
@@ -148,8 +149,7 @@ test.describe('Toggle page', () => {
     const toast = page.getByRole('dialog', { name: 'Draft saved' })
     await expect(toast).toContainText('You can finish it later.')
     await expect(dialog).toBeVisible()
-    await toast.hover()
-    await press(toast.getByRole('button', { name: 'Dismiss notification' }))
+    await dismissToast(toast)
     await expect(toast).toBeHidden()
     await expect(dialog).toBeVisible()
 

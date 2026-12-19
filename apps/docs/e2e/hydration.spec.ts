@@ -86,7 +86,11 @@ test.describe('interactions after hydration', () => {
     await expect(page.getByRole('dialog', { name: 'Popover' })).toBeVisible()
   })
 
-  test('Select inside Dialog and a toast while the dialog is open', async ({ visit, press }) => {
+  test('Select inside Dialog and a toast while the dialog is open', async ({
+    visit,
+    press,
+    dismissToast,
+  }) => {
     const page = await visit('/harness/scenarios')
     await press(page.getByRole('button', { name: 'Open select dialog' }))
     const dialog = page.getByRole('dialog', { name: 'Select dialog' })
@@ -100,8 +104,7 @@ test.describe('interactions after hydration', () => {
     await press(dialog.getByRole('button', { name: 'Show toast' }))
     const toast = page.getByText('From select dialog')
     await expect(toast).toBeVisible()
-    // Toast.Close is aria-hidden until the toast stack is expanded (hover or focus).
-    await press(page.locator('button[aria-label="Dismiss"]'))
+    await dismissToast(toast)
     await expect(toast).toBeHidden()
     await expect(dialog).toBeVisible()
 
@@ -207,7 +210,7 @@ test.describe('documentation site', () => {
     const dialog = page.getByRole('dialog', { name: 'Search documentation' })
     await expect(dialog).toBeVisible()
     await dialog.getByRole('combobox', { name: 'Search' }).fill('positioner')
-    const result = dialog.getByRole('option', { name: /^Positioner/ })
+    const result = dialog.getByRole('option', { name: /^Positioner\s*Select\b/ })
     await expect(result).toBeVisible()
     await press(result)
     await expect(dialog).toBeHidden()
@@ -235,10 +238,12 @@ test.describe('documentation site', () => {
   }) => {
     const page = await visit('/components/select')
     const sidebar = page.locator('.shell-sidebar')
-    const pending = sidebar.locator('[data-pending]', { hasText: 'Tooltip' })
-    await expect(pending).toHaveAttribute('role', 'link')
-    await expect(pending).toHaveAttribute('aria-disabled', 'true')
-    await expect(pending.getByText('Soon')).toHaveCount(1)
+    const pending = sidebar.locator('[data-pending]')
+    for (const entry of await pending.all()) {
+      await expect(entry).toHaveAttribute('role', 'link')
+      await expect(entry).toHaveAttribute('aria-disabled', 'true')
+      await expect(entry.getByText('Soon')).toHaveCount(1)
+    }
     if (await sidebar.isVisible()) {
       await expect(sidebar.getByRole('link', { name: 'Select', exact: true })).toBeInViewport()
     }
@@ -259,7 +264,10 @@ test.describe('documentation site', () => {
     if (isMobile) return
     await viewport.focus()
     await page.keyboard.press('End')
-    await expect.poll(() => viewport.evaluate((el) => el.scrollTop)).toBe(box.overflow)
+    // Firefox reports fractional scroll offsets.
+    await expect
+      .poll(() => viewport.evaluate((el) => el.scrollTop - (el.scrollHeight - el.clientHeight)))
+      .toBeGreaterThan(-1)
   })
 
   test('opening a modal dialog keeps the page scroll position', async ({ visit, press }) => {

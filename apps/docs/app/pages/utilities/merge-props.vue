@@ -31,13 +31,72 @@ const toc = [
   { id: 'components-with-use-render', label: 'Components with useRender', depth: 3 as const },
   { id: 'api-reference', label: 'API reference' },
 ]
+
+const mergePropsRows = [
+  {
+    name: '...props',
+    type: 'MergePropsInput[]',
+    description:
+      'Props objects, or functions that receive the props merged so far and return the next ones. `null` and `undefined` are skipped.',
+  },
+]
+const mergePropsReturns = {
+  type: 'Record<string, unknown>',
+  description: 'A new object with the merged props.',
+}
+
+const mergePropsNRows = [
+  { name: 'props', type: 'MergePropsInput[]', description: 'The props to merge, leftmost first.' },
+]
+const mergePropsNReturns = {
+  type: 'Record<string, unknown>',
+  description: 'A new object with the merged props.',
+}
+
+const makeEventPreventableRows = [
+  { name: 'event', type: 'Event', description: 'The DOM event to extend.' },
+]
+const makeEventPreventableReturns = {
+  type: 'BaseUIEvent<Event>',
+  description: 'The same event object.',
+}
+
+const mergeClassNamesRows = [
+  {
+    name: 'ours',
+    type: 'unknown',
+    description: 'The class merged to the left. Any Vue class value.',
+  },
+  {
+    name: 'theirs',
+    type: 'unknown',
+    description: 'The class merged to the right. It comes first in the result.',
+  },
+]
+const mergeClassNamesReturns = {
+  type: 'string | undefined',
+  description: 'The combined class string, `undefined` when it is empty.',
+}
+
+const baseUIEventRows = [
+  {
+    name: 'preventBaseUIHandler',
+    type: '() => void',
+    description: 'Skips the handlers merged to the left of the current one.',
+  },
+  {
+    name: 'baseUIHandlerPrevented',
+    type: 'boolean | undefined',
+    description: '`true` once `preventBaseUIHandler()` has been called.',
+  },
+]
 </script>
 
 <template>
   <DocPage title="mergeProps" :description="description" :toc="toc">
     <template #links>
       <a
-        :href="`${site.github}/blob/main/packages/vue-base/src/utils/mergeProps.ts`"
+        :href="`${site.sourceRoot}/utils/mergeProps.ts`"
         class="doc-link"
         target="_blank"
         rel="noopener noreferrer"
@@ -47,7 +106,7 @@ const toc = [
         <PhGithubLogo :size="22" weight="fill" />
       </a>
       <a
-        href="https://base-ui.com/react/utils/merge-props"
+        :href="`${site.baseUiUtils}/merge-props`"
         class="doc-link"
         target="_blank"
         rel="noopener noreferrer"
@@ -194,192 +253,62 @@ const toc = [
         <DocHeading id="api-reference">API reference</DocHeading>
       </div>
 
-      <section class="api-part" aria-labelledby="api-merge-props">
-        <DocHeading id="api-merge-props" :level="3">mergeProps</DocHeading>
-        <p class="api-part-description">
-          Merges props objects left to right and returns the result. Takes any number of arguments.
-        </p>
-        <div class="props-table">
-          <table>
-            <caption class="sr-only">
-              mergeProps parameters and return value
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col" data-col="name">Parameter</th>
-                <th scope="col" data-col="type">Type</th>
-                <th scope="col">Description</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><code class="props-name">...props</code></td>
-                <td><code class="props-type">MergePropsInput[]</code></td>
-                <td class="props-description">
-                  Props objects, or functions that receive the props merged so far and return the
-                  next ones. <code>null</code> and <code>undefined</code> are skipped.
-                </td>
-              </tr>
-              <tr>
-                <td><code class="props-name">returns</code></td>
-                <td><code class="props-type">Record&lt;string, unknown&gt;</code></td>
-                <td class="props-description">A new object with the merged props.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
+      <ApiSection
+        id="api-merge-props"
+        title="mergeProps"
+        kind="parameter"
+        :rows="mergePropsRows"
+        :returns="mergePropsReturns"
+        caption="mergeProps parameters and return value"
+      >
+        Merges props objects left to right and returns the result. Takes any number of arguments.
+      </ApiSection>
 
-      <section class="api-part" aria-labelledby="api-merge-props-n">
-        <DocHeading id="api-merge-props-n" :level="3">mergePropsN</DocHeading>
-        <p class="api-part-description">
-          Merges an array of props the same way as <code class="inline-code">mergeProps</code>.
-        </p>
-        <div class="props-table">
-          <table>
-            <caption class="sr-only">
-              mergePropsN parameters and return value
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col" data-col="name">Parameter</th>
-                <th scope="col" data-col="type">Type</th>
-                <th scope="col">Description</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><code class="props-name">props</code></td>
-                <td><code class="props-type">MergePropsInput[]</code></td>
-                <td class="props-description">The props to merge, leftmost first.</td>
-              </tr>
-              <tr>
-                <td><code class="props-name">returns</code></td>
-                <td><code class="props-type">Record&lt;string, unknown&gt;</code></td>
-                <td class="props-description">A new object with the merged props.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
+      <ApiSection
+        id="api-merge-props-n"
+        title="mergePropsN"
+        kind="parameter"
+        :rows="mergePropsNRows"
+        :returns="mergePropsNReturns"
+        caption="mergePropsN parameters and return value"
+      >
+        Merges an array of props the same way as <code class="inline-code">mergeProps</code>.
+      </ApiSection>
 
-      <section class="api-part" aria-labelledby="api-make-event-preventable">
-        <DocHeading id="api-make-event-preventable" :level="3">makeEventPreventable</DocHeading>
-        <p class="api-part-description">
-          Adds <code class="inline-code">preventBaseUIHandler()</code> to an event, for handlers you
-          chain yourself. Calling it more than once is safe.
-        </p>
-        <div class="props-table">
-          <table>
-            <caption class="sr-only">
-              makeEventPreventable parameters and return value
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col" data-col="name">Parameter</th>
-                <th scope="col" data-col="type">Type</th>
-                <th scope="col">Description</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><code class="props-name">event</code></td>
-                <td><code class="props-type">Event</code></td>
-                <td class="props-description">The DOM event to extend.</td>
-              </tr>
-              <tr>
-                <td><code class="props-name">returns</code></td>
-                <td><code class="props-type">BaseUIEvent&lt;Event&gt;</code></td>
-                <td class="props-description">The same event object.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
+      <ApiSection
+        id="api-make-event-preventable"
+        title="makeEventPreventable"
+        kind="parameter"
+        :rows="makeEventPreventableRows"
+        :returns="makeEventPreventableReturns"
+        caption="makeEventPreventable parameters and return value"
+      >
+        Adds <code class="inline-code">preventBaseUIHandler()</code> to an event, for handlers you
+        chain yourself. Calling it more than once is safe.
+      </ApiSection>
 
-      <section class="api-part" aria-labelledby="api-merge-class-names">
-        <DocHeading id="api-merge-class-names" :level="3">mergeClassNames</DocHeading>
-        <p class="api-part-description">
-          Concatenates two class values the way <code class="inline-code">mergeProps</code> does:
-          <code class="inline-code">mergeClassNames('a', 'b')</code> returns
-          <code class="inline-code">'b a'</code>.
-        </p>
-        <div class="props-table">
-          <table>
-            <caption class="sr-only">
-              mergeClassNames parameters and return value
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col" data-col="name">Parameter</th>
-                <th scope="col" data-col="type">Type</th>
-                <th scope="col">Description</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><code class="props-name">ours</code></td>
-                <td><code class="props-type">unknown</code></td>
-                <td class="props-description">
-                  The class merged to the left. Any Vue class value.
-                </td>
-              </tr>
-              <tr>
-                <td><code class="props-name">theirs</code></td>
-                <td><code class="props-type">unknown</code></td>
-                <td class="props-description">
-                  The class merged to the right. It comes first in the result.
-                </td>
-              </tr>
-              <tr>
-                <td><code class="props-name">returns</code></td>
-                <td><code class="props-type">string | undefined</code></td>
-                <td class="props-description">
-                  The combined class string, <code>undefined</code> when it is empty.
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
+      <ApiSection
+        id="api-merge-class-names"
+        title="mergeClassNames"
+        kind="parameter"
+        :rows="mergeClassNamesRows"
+        :returns="mergeClassNamesReturns"
+        caption="mergeClassNames parameters and return value"
+      >
+        Concatenates two class values the way <code class="inline-code">mergeProps</code> does:
+        <code class="inline-code">mergeClassNames('a', 'b')</code> returns
+        <code class="inline-code">'b a'</code>.
+      </ApiSection>
 
-      <section class="api-part" aria-labelledby="api-base-ui-event">
-        <DocHeading id="api-base-ui-event" :level="3">BaseUIEvent</DocHeading>
-        <p class="api-part-description">
-          The type of a DOM event passed to merged handlers:
-          <code class="inline-code">BaseUIEvent&lt;MouseEvent&gt;</code>.
-        </p>
-        <div class="props-table">
-          <table>
-            <caption class="sr-only">
-              BaseUIEvent members
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col" data-col="name">Member</th>
-                <th scope="col" data-col="type">Type</th>
-                <th scope="col">Description</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><code class="props-name">preventBaseUIHandler</code></td>
-                <td><code class="props-type">() =&gt; void</code></td>
-                <td class="props-description">
-                  Skips the handlers merged to the left of the current one.
-                </td>
-              </tr>
-              <tr>
-                <td><code class="props-name">baseUIHandlerPrevented</code></td>
-                <td><code class="props-type">boolean | undefined</code></td>
-                <td class="props-description">
-                  <code>true</code> once <code>preventBaseUIHandler()</code> has been called.
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
+      <ApiSection
+        id="api-base-ui-event"
+        title="BaseUIEvent"
+        :rows="baseUIEventRows"
+        caption="BaseUIEvent members"
+      >
+        The type of a DOM event passed to merged handlers:
+        <code class="inline-code">BaseUIEvent&lt;MouseEvent&gt;</code>.
+      </ApiSection>
     </section>
   </DocPage>
 </template>

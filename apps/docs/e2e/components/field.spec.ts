@@ -1,4 +1,4 @@
-import { expect, test } from '../fixtures'
+import { expect, test, example } from '../fixtures'
 
 test.describe('Field page', () => {
   test('server HTML has the page content and no portaled popups', async ({ request }) => {
@@ -14,7 +14,7 @@ test.describe('Field page', () => {
 
   test('the hero validates on blur and links its messages', async ({ visit }) => {
     const page = await visit('/components/field')
-    const hero = page.locator('.example-preview').first()
+    const hero = example(page)
     const email = hero.getByRole('textbox', { name: 'Email' })
     await expect(email).toHaveAccessibleDescription(/receipt/)
     await email.focus()
@@ -47,9 +47,7 @@ test.describe('Field page', () => {
 
   test('async validation reports taken and free handles', async ({ visit }) => {
     const page = await visit('/components/field')
-    const preview = page
-      .locator('section.example', { has: page.locator('#async-validation') })
-      .locator('.example-preview')
+    const preview = example(page, 'async-validation')
     const handle = preview.getByRole('textbox', { name: 'Handle' })
     await handle.fill('a')
     await expect(preview.getByText('Use at least 3 characters.')).toBeVisible()
@@ -72,24 +70,23 @@ test.describe('Field page', () => {
 
   test('radio items have their own labels and the group is required', async ({ visit, press }) => {
     const page = await visit('/components/field')
-    const example = page
-      .locator('section.example', { has: page.locator('#groups') })
-      .locator('.example-preview')
-    await press(example.getByRole('button', { name: 'Create project' }))
-    await expect(example.getByText('Pick a region to deploy to.')).toBeVisible()
-    await expect(example.getByRole('radio', { name: 'Singapore' })).toBeDisabled()
-    const frankfurt = example.getByRole('radio', { name: 'Frankfurt' })
+    const demo = example(page, 'groups')
+    await press(demo.getByRole('button', { name: 'Create project' }))
+    await expect(demo.getByText('Pick a region to deploy to.')).toBeVisible()
+    await expect(demo.getByRole('radio', { name: 'Singapore' })).toBeDisabled()
+    const frankfurt = demo.getByRole('radio', { name: 'Frankfurt' })
     await expect(frankfurt).toHaveAccessibleDescription(/lowest latency/)
-    await press(example.getByText('Frankfurt', { exact: true }))
+    await press(demo.getByText('Frankfurt', { exact: true }))
     await expect(frankfurt).toBeChecked()
-    await expect(example.getByText('Pick a region to deploy to.')).toHaveCount(0)
-    await press(example.getByRole('button', { name: 'Create project' }))
+    await expect(demo.getByText('Pick a region to deploy to.')).toHaveCount(0)
+    await press(demo.getByRole('button', { name: 'Create project' }))
     await expect(page.getByTestId('region')).toHaveText('fra')
   })
 
   test('dialog form shows server errors, nested select and toast stay usable', async ({
     visit,
     press,
+    dismissToast,
   }) => {
     const page = await visit('/components/field')
     await press(page.getByRole('button', { name: 'Invite teammates' }))
@@ -119,8 +116,7 @@ test.describe('Field page', () => {
     await expect(toast).toContainText('lin@acme.dev joins as admin.')
     await expect(email).toHaveValue('')
     await expect(dialog).toBeVisible()
-    await toast.hover()
-    await press(toast.getByRole('button', { name: 'Dismiss notification' }))
+    await dismissToast(toast)
     await expect(toast).toHaveCount(0)
     await expect(dialog).toBeVisible()
   })

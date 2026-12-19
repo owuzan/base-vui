@@ -108,15 +108,18 @@ test.describe('Popover page', () => {
     )
   })
 
-  test('a toast stays interactive above a modal popover', async ({ visit, press }) => {
+  test('a toast stays interactive above a modal popover', async ({
+    visit,
+    press,
+    dismissToast,
+  }) => {
     const page = await visit('/components/popover')
     await press(page.getByRole('button', { name: 'Share preview' }))
     const popover = page.getByRole('dialog', { name: 'Share preview' })
     await press(popover.getByRole('button', { name: 'Copy' }))
     const toast = page.getByRole('dialog', { name: 'Link copied' })
     await expect(toast).toBeVisible()
-    await toast.hover()
-    await press(toast.getByRole('button', { name: 'Dismiss notification' }))
+    await dismissToast(toast)
     await expect(toast).toBeHidden()
     await expect(popover).toBeVisible()
     await press(popover.getByRole('button', { name: 'Close' }))

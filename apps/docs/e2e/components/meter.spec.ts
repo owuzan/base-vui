@@ -1,4 +1,4 @@
-import { expect, test } from '../fixtures'
+import { expect, test, example } from '../fixtures'
 
 test.describe('Meter page', () => {
   test('server HTML has the page content and accessible meters', async ({ request }) => {
@@ -54,6 +54,7 @@ test.describe('Meter page', () => {
   test('clearing the cache in a dialog updates the meters and toasts above it', async ({
     visit,
     press,
+    dismissToast,
   }) => {
     const page = await visit('/components/meter')
     await press(page.getByRole('button', { name: 'Manage storage' }))
@@ -68,17 +69,16 @@ test.describe('Meter page', () => {
 
     const toast = page.getByRole('dialog', { name: 'Cache cleared' })
     await expect(toast).toContainText('Freed 9.6 GB of storage.')
-    await toast.hover()
-    await press(toast.getByRole('button', { name: 'Dismiss notification' }))
+    await dismissToast(toast)
     await expect(toast).toBeHidden()
     await expect(dialog).toBeVisible()
   })
 
   test('examples show the CSS they use', async ({ visit, press }) => {
     const page = await visit('/components/meter')
-    const example = page.locator('section.example', { has: page.locator('#thresholds') })
-    await press(example.getByRole('tab', { name: 'CSS' }))
-    const css = example.getByRole('tabpanel')
+    const demo = example(page, 'thresholds')
+    await press(demo.getByRole('tab', { name: 'CSS' }))
+    const css = demo.getByRole('tabpanel')
     await expect(css).toContainText(".meter-indicator[data-level='danger'] {")
     await expect(css).not.toContainText(".meter[data-size='sm']")
   })

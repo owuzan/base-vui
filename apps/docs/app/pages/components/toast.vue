@@ -270,47 +270,15 @@ const toastOptions = [
         <DocHeading id="api-reference">API reference</DocHeading>
       </div>
       <ApiReference namespace="Toast" :parts="toastApi" />
-      <div class="api toast-api">
-        <section class="api-part" aria-labelledby="toast-manager">
-          <DocHeading id="toast-manager" :level="3">Toast manager</DocHeading>
-          <p class="api-part-description">
-            Returned by <code class="inline-code">useToastManager()</code> inside a provider and by
-            <code class="inline-code">createToastManager()</code> anywhere.
-          </p>
-          <div class="props-table">
-            <table>
-              <caption class="sr-only">
-                Toast manager members
-              </caption>
-              <thead>
-                <tr>
-                  <th scope="col" data-col="name">Member</th>
-                  <th scope="col" data-col="type">Type</th>
-                  <th scope="col">Description</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="row in managerMethods" :key="row.name">
-                  <td>
-                    <code class="props-name">{{ row.name }}</code>
-                  </td>
-                  <td>
-                    <code class="props-type">{{ row.type }}</code>
-                  </td>
-                  <td class="props-description"><InlineMarkdown :text="row.description" /></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-        <section class="api-part" aria-labelledby="toast-options">
-          <DocHeading id="toast-options" :level="3">Toast options</DocHeading>
-          <p class="api-part-description">
-            Accepted by <code class="inline-code">add</code> and
-            <code class="inline-code">update</code>, and stored on each toast object.
-          </p>
-          <PropsTable :rows="toastOptions" caption="Toast options" />
-        </section>
+      <div class="api">
+        <ApiSection id="toast-manager" title="Toast manager" :rows="managerMethods">
+          Returned by <code class="inline-code">useToastManager()</code> inside a provider and by
+          <code class="inline-code">createToastManager()</code> anywhere.
+        </ApiSection>
+        <ApiSection id="toast-options" title="Toast options" kind="prop" :rows="toastOptions">
+          Accepted by <code class="inline-code">add</code> and
+          <code class="inline-code">update</code>, and stored on each toast object.
+        </ApiSection>
       </div>
     </section>
   </DocPage>

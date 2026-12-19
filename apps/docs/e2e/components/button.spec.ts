@@ -1,4 +1,4 @@
-import { expect, test } from '../fixtures'
+import { expect, test, example } from '../fixtures'
 
 test.describe('Button page', () => {
   test('server HTML has the page content and no portaled popups', async ({ request }) => {
@@ -13,35 +13,35 @@ test.describe('Button page', () => {
 
   test('a loading button keeps focus and blocks repeated submits', async ({ visit }) => {
     const page = await visit('/components/button')
-    const example = page.locator('section.example', { has: page.locator('#loading') })
-    const email = example.getByRole('textbox', { name: 'Email' })
-    await email.fill('ada@example.com')
-    const submit = example.getByRole('button', { name: 'Subscribe' })
+    const demo = example(page, 'loading')
+    const email = demo.getByRole('textbox', { name: 'Email' })
+    await email.fill('ada@demo.com')
+    const submit = demo.getByRole('button', { name: 'Subscribe' })
     await submit.focus()
     await page.keyboard.press('Enter')
-    const pending = example.getByRole('button', { name: 'Subscribing…' })
+    const pending = demo.getByRole('button', { name: 'Subscribing…' })
     await expect(pending).toHaveAttribute('aria-disabled', 'true')
     await expect(pending).toHaveAttribute('data-disabled', '')
     await expect(pending).toBeFocused()
     await page.keyboard.press('Enter')
     await email.press('Enter')
-    await expect(page.getByTestId('newsletter-status')).toHaveText('Subscribed ada@example.com')
-    await expect(example.getByRole('button', { name: 'Subscribe' })).toBeEnabled()
+    await expect(page.getByTestId('newsletter-status')).toHaveText('Subscribed ada@demo.com')
+    await expect(demo.getByRole('button', { name: 'Subscribe' })).toBeEnabled()
   })
 
   test('disabled buttons leave or keep the tab order', async ({ visit, press }) => {
     const page = await visit('/components/button')
-    const example = page.locator('section.example', { has: page.locator('#disabled') })
-    const deploy = example.getByRole('button', { name: 'Deploy' })
-    const rollback = example.getByRole('button', { name: 'Rollback locked' })
+    const demo = example(page, 'disabled')
+    const deploy = demo.getByRole('button', { name: 'Deploy' })
+    const rollback = demo.getByRole('button', { name: 'Rollback locked' })
     await expect(deploy).toBeDisabled()
     await expect(rollback).toHaveAttribute('aria-disabled', 'true')
     await expect(rollback).not.toHaveAttribute('disabled')
 
-    await press(example.getByRole('switch'))
-    await expect(example.getByRole('switch')).toHaveAttribute('aria-checked', 'false')
+    await press(demo.getByRole('switch'))
+    await expect(demo.getByRole('switch')).toHaveAttribute('aria-checked', 'false')
     await expect(deploy).toBeEnabled()
-    await expect(example.getByRole('button', { name: 'Roll back' })).not.toHaveAttribute(
+    await expect(demo.getByRole('button', { name: 'Roll back' })).not.toHaveAttribute(
       'aria-disabled',
     )
   })
@@ -62,6 +62,7 @@ test.describe('Button page', () => {
   test('toasts stay usable above the dialog and focus stays in it while deleting', async ({
     visit,
     press,
+    dismissToast,
   }) => {
     const page = await visit('/components/button')
     await press(page.getByRole('button', { name: 'Delete project' }))
@@ -71,8 +72,7 @@ test.describe('Button page', () => {
     await press(dialog.getByRole('button', { name: 'Copy ID' }))
     const copied = page.getByRole('dialog', { name: 'Project ID copied' })
     await expect(copied).toBeVisible()
-    await copied.hover()
-    await press(copied.getByRole('button', { name: 'Dismiss notification' }))
+    await dismissToast(copied)
     await expect(copied).toBeHidden()
     await expect(dialog).toBeVisible()
 

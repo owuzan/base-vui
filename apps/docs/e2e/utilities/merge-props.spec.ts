@@ -1,4 +1,4 @@
-import { expect, test } from '../fixtures'
+import { expect, test, example } from '../fixtures'
 
 test.describe('mergeProps page', () => {
   test('server HTML has the page content', async ({ request }) => {
@@ -30,13 +30,13 @@ test.describe('mergeProps page', () => {
 
   test('handlers run right to left and can be prevented', async ({ visit, press }) => {
     const page = await visit('/utilities/merge-props')
-    const example = page.locator('section.example', { has: page.locator('#handler-order') })
-    const log = example.getByTestId('handler-log')
-    await press(example.getByRole('button', { name: 'Run handlers' }))
+    const demo = example(page, 'handler-order')
+    const log = demo.getByTestId('handler-log')
+    await press(demo.getByRole('button', { name: 'Run handlers' }))
     await expect(log).toHaveText('user → wrapper → component')
 
-    await press(example.getByRole('switch', { name: 'Call preventBaseUIHandler()' }))
-    await press(example.getByRole('button', { name: 'Run handlers' }))
+    await press(demo.getByRole('switch', { name: 'Call preventBaseUIHandler()' }))
+    await press(demo.getByRole('button', { name: 'Run handlers' }))
     await expect(log).toHaveText('user')
   })
 

@@ -496,7 +496,3 @@
   font-size: var(--text-sm);
   color: var(--text-color-kumo-subtle);
 }
-
-.popover-api {
-  margin-top: 40px;
-}

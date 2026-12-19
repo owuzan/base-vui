@@ -1,4 +1,4 @@
-import { expect, test } from '../fixtures'
+import { expect, test, example } from '../fixtures'
 
 test.describe('Accordion page', () => {
   test('server HTML has the page content and no portaled popups', async ({ request }) => {
@@ -102,7 +102,11 @@ test.describe('Accordion page', () => {
     await expect(profile).toHaveAttribute('aria-expanded', 'false')
   })
 
-  test('select and toasts inside the dialog keep it open', async ({ visit, press }) => {
+  test('select and toasts inside the dialog keep it open', async ({
+    visit,
+    press,
+    dismissToast,
+  }) => {
     const page = await visit('/components/accordion')
     await press(page.getByRole('button', { name: 'Notification settings' }))
     const dialog = page.getByRole('dialog', { name: 'Notification settings', exact: true })
@@ -126,8 +130,7 @@ test.describe('Accordion page', () => {
     await press(dialog.getByRole('button', { name: 'Send test notification' }))
     const toast = page.getByRole('dialog', { name: 'Test notification sent' })
     await expect(toast).toBeVisible()
-    await toast.hover()
-    await press(toast.getByRole('button', { name: 'Dismiss notification' }))
+    await dismissToast(toast)
     await expect(toast).toBeHidden()
     await expect(dialog).toBeVisible()
 
@@ -138,9 +141,9 @@ test.describe('Accordion page', () => {
 
   test('examples show the CSS they use', async ({ visit, press }) => {
     const page = await visit('/components/accordion')
-    const example = page.locator('section.example', { has: page.locator('#disabled') })
-    await press(example.getByRole('tab', { name: 'CSS' }))
-    const css = example.getByRole('tabpanel')
+    const demo = example(page, 'disabled')
+    await press(demo.getByRole('tab', { name: 'CSS' }))
+    const css = demo.getByRole('tabpanel')
     await expect(css).toContainText('.accordion-panel {')
     await expect(css).toContainText('.badge {')
     await expect(css).not.toContainText('.accordion-dialog')

@@ -218,70 +218,14 @@ const handleMembers = [
         <DocHeading id="api-reference">API reference</DocHeading>
       </div>
       <ApiReference namespace="Dialog" :parts="dialogApi" />
-      <div class="api dialog-api">
-        <section class="api-part" aria-labelledby="root-actions">
-          <DocHeading id="root-actions" :level="3">Root actions</DocHeading>
-          <p class="api-part-description">
-            Exposed on a template ref of <code class="inline-code">Dialog.Root</code>.
-          </p>
-          <div class="props-table">
-            <table>
-              <caption class="sr-only">
-                Root actions
-              </caption>
-              <thead>
-                <tr>
-                  <th scope="col" data-col="name">Member</th>
-                  <th scope="col" data-col="type">Type</th>
-                  <th scope="col">Description</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="row in rootActions" :key="row.name">
-                  <td>
-                    <code class="props-name">{{ row.name }}</code>
-                  </td>
-                  <td>
-                    <code class="props-type">{{ row.type }}</code>
-                  </td>
-                  <td class="props-description"><InlineMarkdown :text="row.description" /></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-        <section class="api-part" aria-labelledby="handle">
-          <DocHeading id="handle" :level="3">Handle</DocHeading>
-          <p class="api-part-description">
-            Returned by <code class="inline-code">Dialog.createHandle&lt;Payload&gt;()</code>. Pass
-            it to the root and to detached triggers. Calls made while no root uses it are ignored.
-          </p>
-          <div class="props-table">
-            <table>
-              <caption class="sr-only">
-                Handle members
-              </caption>
-              <thead>
-                <tr>
-                  <th scope="col" data-col="name">Member</th>
-                  <th scope="col" data-col="type">Type</th>
-                  <th scope="col">Description</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="row in handleMembers" :key="row.name">
-                  <td>
-                    <code class="props-name">{{ row.name }}</code>
-                  </td>
-                  <td>
-                    <code class="props-type">{{ row.type }}</code>
-                  </td>
-                  <td class="props-description"><InlineMarkdown :text="row.description" /></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
+      <div class="api">
+        <ApiSection id="root-actions" title="Root actions" :rows="rootActions">
+          Exposed on a template ref of <code class="inline-code">Dialog.Root</code>.
+        </ApiSection>
+        <ApiSection id="handle" title="Handle" :rows="handleMembers">
+          Returned by <code class="inline-code">Dialog.createHandle&lt;Payload&gt;()</code>. Pass it
+          to the root and to detached triggers. Calls made while no root uses it are ignored.
+        </ApiSection>
       </div>
     </section>
   </DocPage>

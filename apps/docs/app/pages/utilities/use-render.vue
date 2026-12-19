@@ -120,7 +120,7 @@ const types = [
   <DocPage title="useRender" :description="description" :toc="toc">
     <template #links>
       <a
-        :href="`${site.github}/blob/main/packages/vue-base/src/internal/primitive/useRender.ts`"
+        :href="`${site.sourceRoot}/internal/primitive/useRender.ts`"
         class="doc-link"
         target="_blank"
         rel="noopener noreferrer"
@@ -130,7 +130,7 @@ const types = [
         <PhGithubLogo :size="22" weight="fill" />
       </a>
       <a
-        href="https://base-ui.com/react/utils/use-render"
+        :href="`${site.baseUiUtils}/use-render`"
         class="doc-link"
         target="_blank"
         rel="noopener noreferrer"
@@ -251,78 +251,26 @@ const types = [
         <DocHeading id="api-reference">API reference</DocHeading>
       </div>
 
-      <section class="api-part" aria-labelledby="api-parameters">
-        <DocHeading id="api-parameters" :level="3">Parameters</DocHeading>
-        <p class="api-part-description">
-          <code class="inline-code">useRender(parameters)</code> takes an object, a ref or a getter.
-          Prefer a getter so the values are read on every render.
-        </p>
-        <div class="props-table">
-          <table>
-            <caption class="sr-only">
-              useRender parameters
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col" data-col="name">Parameter</th>
-                <th scope="col" data-col="type">Type</th>
-                <th scope="col" data-col="default">Default</th>
-                <th scope="col">Description</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="row in parameters" :key="row.name">
-                <td>
-                  <code class="props-name">{{ row.name }}</code>
-                </td>
-                <td>
-                  <code class="props-type">{{ row.type }}</code>
-                </td>
-                <td>
-                  <code v-if="row.default" class="props-default">{{ row.default }}</code>
-                  <span v-else class="props-empty" aria-label="No default">-</span>
-                </td>
-                <td class="props-description"><InlineMarkdown :text="row.description" /></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
+      <ApiSection
+        id="api-parameters"
+        title="Parameters"
+        kind="parameter"
+        :rows="parameters"
+        caption="useRender parameters"
+      >
+        <code class="inline-code">useRender(parameters)</code> takes an object, a ref or a getter.
+        Prefer a getter so the values are read on every render.
+      </ApiSection>
 
-      <section class="api-part" aria-labelledby="api-return-value">
-        <DocHeading id="api-return-value" :level="3">Return value</DocHeading>
-        <p class="api-part-description">
-          A render function, <code class="inline-code">() =&gt; VNode | null</code>. Return it from
-          <code class="inline-code">setup</code>. It renders nothing when
-          <code class="inline-code">enabled</code> is <code class="inline-code">false</code>.
-        </p>
-      </section>
+      <ApiSection id="api-return-value" title="Return value">
+        A render function, <code class="inline-code">() =&gt; VNode | null</code>. Return it from
+        <code class="inline-code">setup</code>. It renders nothing when
+        <code class="inline-code">enabled</code> is <code class="inline-code">false</code>.
+      </ApiSection>
 
-      <section class="api-part" aria-labelledby="api-types">
-        <DocHeading id="api-types" :level="3">Types</DocHeading>
-        <p class="api-part-description">Exported from <code class="inline-code">base-vui</code>.</p>
-        <div class="props-table">
-          <table>
-            <caption class="sr-only">
-              useRender types
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col" data-col="type">Type</th>
-                <th scope="col">Description</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="row in types" :key="row.name">
-                <td>
-                  <code class="props-name">{{ row.name }}</code>
-                </td>
-                <td class="props-description"><InlineMarkdown :text="row.description" /></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
+      <ApiSection id="api-types" title="Types" kind="type" :rows="types" caption="useRender types">
+        Exported from <code class="inline-code">base-vui</code>.
+      </ApiSection>
     </section>
   </DocPage>
 </template>

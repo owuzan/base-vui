@@ -1,4 +1,4 @@
-import { expect, test } from '../fixtures'
+import { expect, test, example } from '../fixtures'
 
 test.describe('Slider page', () => {
   test('server HTML has the page content and no portaled popups', async ({ request }) => {
@@ -32,9 +32,7 @@ test.describe('Slider page', () => {
     await fan.focus()
     await page.keyboard.press('ArrowRight')
     await expect(fan).toHaveAttribute('aria-valuetext', 'High')
-    await expect(
-      page.locator('section.example', { has: page.locator('#steps') }).locator('.slider-value'),
-    ).toHaveText('High')
+    await expect(example(page, 'steps').locator('.slider-value')).toHaveText('High')
 
     const bass = page.getByRole('slider', { name: 'Bass' })
     await bass.focus()
@@ -98,9 +96,9 @@ test.describe('Slider page', () => {
 
   test('examples show the CSS they use', async ({ visit, press }) => {
     const page = await visit('/components/slider')
-    const example = page.locator('section.example', { has: page.locator('#steps') })
-    await press(example.getByRole('tab', { name: 'CSS' }))
-    const css = example.getByRole('tabpanel')
+    const demo = example(page, 'steps')
+    await press(demo.getByRole('tab', { name: 'CSS' }))
+    const css = demo.getByRole('tabpanel')
     await expect(css).toContainText('.slider-mark {')
     await expect(css).not.toContainText('.slider-popup')
   })

@@ -107,6 +107,7 @@ test.describe('Context Menu page', () => {
 
     test('context menus inside a dialog: escape order, submenu radio and toast', async ({
       visit,
+      dismissToast,
     }) => {
       const page = await visit(PATH)
       await page.getByRole('button', { name: 'Open sprint' }).click()
@@ -129,8 +130,7 @@ test.describe('Context Menu page', () => {
       const toast = page.getByText('Anyone in the team can open ENG-142.')
       await expect(toast).toBeVisible()
       await expect(dialog).toBeVisible()
-      await toast.hover()
-      await page.getByRole('button', { name: 'Dismiss notification' }).click()
+      await dismissToast(toast)
       await expect(toast).toBeHidden()
 
       await dialog.getByText('Ship dark mode').click({ button: 'right' })

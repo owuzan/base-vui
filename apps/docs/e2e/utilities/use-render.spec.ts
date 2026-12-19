@@ -1,4 +1,4 @@
-import { expect, test } from '../fixtures'
+import { expect, test, example } from '../fixtures'
 
 test.describe('useRender page', () => {
   test('server HTML has the page content and rendered demos', async ({ request }) => {
@@ -27,8 +27,8 @@ test.describe('useRender page', () => {
 
   test('a render function receives props, state and slot content', async ({ visit, press }) => {
     const page = await visit('/utilities/use-render')
-    const example = page.locator('section.example', { has: page.locator('#render-function') })
-    const button = example.getByRole('button', { name: /^Votes/ })
+    const demo = example(page, 'render-function')
+    const button = demo.getByRole('button', { name: /^Votes/ })
     await expect(button).toHaveAttribute('type', 'button')
     await expect(button).toHaveClass(/use-render-counter/)
     await press(button)
@@ -38,8 +38,7 @@ test.describe('useRender page', () => {
 
   test('as, render and as-child change the element', async ({ visit }) => {
     const page = await visit('/utilities/use-render')
-    const example = page.locator('section.example', { has: page.locator('#changing-the-element') })
-    const preview = example.locator('.example-preview')
+    const preview = example(page, 'changing-the-element')
     await expect(preview.locator('p.use-render-text')).toHaveText(/default element/)
     await expect(preview.locator('strong.use-render-text')).toHaveText(/set with as/)
     await expect(preview.locator('em.use-render-text')).toHaveText(/passed to render/)

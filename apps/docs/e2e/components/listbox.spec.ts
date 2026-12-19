@@ -1,4 +1,4 @@
-import { expect, test } from '../fixtures'
+import { expect, test, example } from '../fixtures'
 
 test.describe('Listbox page', () => {
   test('server HTML has the page content and the lists, but no dialog', async ({ request }) => {
@@ -152,9 +152,9 @@ test.describe('Listbox page', () => {
 
   test('examples show their template and the CSS they use', async ({ visit, press }) => {
     const page = await visit('/components/listbox')
-    const example = page.locator('section.example', { has: page.locator('#groups') })
-    await press(example.getByRole('tab', { name: 'CSS' }))
-    const css = example.getByRole('tabpanel')
+    const demo = example(page, 'groups')
+    await press(demo.getByRole('tab', { name: 'CSS' }))
+    const css = demo.getByRole('tabpanel')
     await expect(css).toContainText('.listbox-group-label {')
     await expect(css).not.toContainText('.listbox-segment')
   })

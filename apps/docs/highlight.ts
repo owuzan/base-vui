@@ -38,7 +38,8 @@ const VARIANT_ATTR = /\[(data-(?:variant|size|shape))='([^']+)'\]/g
 
 /**
  * The rules from the site stylesheets that style a demo: every selector must only use classes
- * the demo renders, and variant attributes such as `[data-variant='primary']` it sets.
+ * the demo renders, and variant attributes such as `[data-variant='primary']` it sets. The
+ * `@keyframes` those rules animate with are appended.
  */
 async function demoStyles(source: string, files: string[]) {
   const classes = new Set(
@@ -53,9 +54,12 @@ async function demoStyles(source: string, files: string[]) {
     )
   }
   const out = postcss.root()
+  const keyframes = new Map<string, AtRule>()
   for (const file of files) {
     const sheet = postcss.parse(await readFile(file, 'utf8'))
+    sheet.walkAtRules('keyframes', (rule) => void keyframes.set(rule.params, rule))
     sheet.walkRules((rule: Rule) => {
+      if (rule.parent?.type === 'atrule' && (rule.parent as AtRule).name === 'keyframes') return
       const selectors = rule.selectors.filter(matches)
       if (!selectors.length) return
       const copy = rule.clone({ selectors })
@@ -66,6 +70,11 @@ async function demoStyles(source: string, files: string[]) {
       else out.append(media.clone({ nodes: [copy] }))
     })
   }
+  const animations = new Set<string>()
+  out.walkDecls(/^animation(-name)?$/, (decl) => {
+    for (const token of decl.value.split(/[\s,]+/)) if (keyframes.has(token)) animations.add(token)
+  })
+  for (const name of animations) out.append(keyframes.get(name)!.clone())
   out.walkComments((comment) => void comment.remove())
   return out.nodes.length ? format(out.toString(), { parser: 'css', singleQuote: true }) : ''
 }

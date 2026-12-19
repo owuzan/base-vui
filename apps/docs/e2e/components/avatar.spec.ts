@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { expect, test } from '../fixtures'
+import { expect, test, example } from '../fixtures'
 
 const photo = readFileSync(fileURLToPath(new URL('../../public/avatars/lena.jpg', import.meta.url)))
 
@@ -22,14 +22,12 @@ test.describe('Avatar page', () => {
 
   test('images replace their fallbacks once loaded', async ({ visit }) => {
     const page = await visit('/components/avatar')
-    const hero = page.locator('.example-preview').first()
+    const hero = example(page)
     await expect(hero.getByRole('img', { name: 'Maya Collins' })).toBeVisible()
     await expect(hero.getByText('MC', { exact: true })).toHaveCount(0)
     await expect(hero.getByText('PS', { exact: true })).toBeVisible()
 
-    const fallback = page
-      .locator('section.example', { has: page.locator('#fallback') })
-      .locator('.example-preview')
+    const fallback = example(page, 'fallback')
     await expect(fallback.getByRole('img', { name: 'Sofia Marin' })).toBeVisible()
     await expect(fallback.getByRole('img', { name: 'Guest' })).toBeVisible()
   })

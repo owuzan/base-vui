@@ -1,4 +1,4 @@
-import { expect, test } from '../fixtures'
+import { expect, test, example } from '../fixtures'
 
 const NONCE = 'r4Nd0m-PeR-ReQuEsT'
 
@@ -31,14 +31,14 @@ test.describe('CSP Provider page', () => {
 
   test('the tab indicator follows the selected tab after hydration', async ({ visit, press }) => {
     const page = await visit('/utilities/csp-provider')
-    const example = page.locator('section.example', { has: page.locator('#inline-scripts') })
-    await expect(example.getByText('$120', { exact: true })).toBeVisible()
-    await press(example.getByRole('tab', { name: 'Monthly' }))
-    await expect(example.getByRole('tab', { name: 'Monthly' })).toHaveAttribute(
+    const demo = example(page, 'inline-scripts')
+    await expect(demo.getByText('$120', { exact: true })).toBeVisible()
+    await press(demo.getByRole('tab', { name: 'Monthly' }))
+    await expect(demo.getByRole('tab', { name: 'Monthly' })).toHaveAttribute(
       'aria-selected',
       'true',
     )
-    await expect(example.getByText('$12', { exact: true })).toBeVisible()
+    await expect(demo.getByText('$12', { exact: true })).toBeVisible()
   })
 
   test('the select works without injecting its style element', async ({ visit, press }) => {

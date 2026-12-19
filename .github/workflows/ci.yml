@@ -33,17 +33,18 @@ jobs:
       - name: Lint
         run: pnpm lint && pnpm format:check
 
+      # The docs typecheck reads the library's built types, so build first.
+      - name: Build library
+        run: pnpm build
+
       - name: Typecheck
-        run: pnpm typecheck
+        run: pnpm -r typecheck
 
       - name: Unit tests (Vitest browser mode, Chromium; includes hydration tests)
         run: pnpm --filter ./packages/vue-base exec vitest run --project unit
 
       - name: SSR tests (renderToString in Node)
         run: pnpm --filter ./packages/vue-base exec vitest run --project ssr
-
-      - name: Build library
-        run: pnpm build
 
       - name: Check package contents
         working-directory: packages/vue-base

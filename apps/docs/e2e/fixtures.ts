@@ -3,12 +3,26 @@ import { test as base, expect, type Locator, type Page } from '@playwright/test'
 export { expect }
 
 /**
+ * The live preview of the example whose heading has `id`, or of the first example (the hero).
+ * The Template tab repeats the demo's text, so scope queries to the preview.
+ */
+export function example(page: Page, id?: string) {
+  const section = id
+    ? page.locator('section.example', { has: page.locator(`#${id}`) })
+    : page.locator('section.example').first()
+  return section.locator('.example-preview')
+}
+
+/**
  * `visit(path)` opens a prerendered page, waits for hydration and fails the test on any console
  * error, Vue warning or page error. `press` taps on touch projects and clicks elsewhere.
+ * `dismissToast(toast)` presses the close button of the toast that contains `toast`: like in
+ * Base UI, Toast.Close is aria-hidden until the stack is expanded, so it hovers or taps first.
  */
 export const test = base.extend<{
   visit: (path: string) => Promise<Page>
   press: (l: Locator) => Promise<void>
+  dismissToast: (toast: Locator) => Promise<void>
 }>({
   visit: async ({ page }, use) => {
     const errors: string[] = []
@@ -27,5 +41,15 @@ export const test = base.extend<{
   },
   press: async ({ hasTouch }, use) => {
     await use((locator) => (hasTouch ? locator.tap() : locator.click()))
+  },
+  dismissToast: async ({ hasTouch }, use) => {
+    await use(async (toast) => {
+      await (hasTouch ? toast.tap() : toast.hover())
+      const root = toast.locator(
+        'xpath=ancestor-or-self::*[@role="dialog" or @role="alertdialog"][1]',
+      )
+      const close = root.getByRole('button', { name: /^(Dismiss|Close)/ })
+      await (hasTouch ? close.tap() : close.click())
+    })
   },
 })

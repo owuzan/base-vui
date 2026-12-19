@@ -197,7 +197,3 @@
 .dialog-notes-list:focus {
   box-shadow: 0 0 0 2px var(--color-kumo-brand);
 }
-
-.dialog-api {
-  margin-top: 40px;
-}

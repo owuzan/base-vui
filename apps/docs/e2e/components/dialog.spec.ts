@@ -1,4 +1,4 @@
-import { expect, test } from '../fixtures'
+import { expect, test, example } from '../fixtures'
 
 test.describe('Dialog page', () => {
   test('server HTML has the page content and no portaled popups', async ({ request }) => {
@@ -61,10 +61,10 @@ test.describe('Dialog page', () => {
     await expect(child).toHaveAttribute('data-nested', '')
     await expect(page.locator('.dialog-backdrop')).toHaveCount(1)
 
-    await child.getByRole('textbox', { name: 'Email' }).fill('linus@example.com')
+    await child.getByRole('textbox', { name: 'Email' }).fill('linus@demo.com')
     await press(child.getByRole('button', { name: 'Send invite' }))
     await expect(child).toBeHidden()
-    await expect(parent).toContainText('linus@example.com')
+    await expect(parent).toContainText('linus@demo.com')
     await expect(parent).not.toHaveAttribute('data-nested-dialog-open')
 
     if (hasTouch) return
@@ -151,9 +151,9 @@ test.describe('Dialog page', () => {
 
   test('examples show the CSS they use', async ({ visit, press }) => {
     const page = await visit('/components/dialog')
-    const example = page.locator('section.example', { has: page.locator('#scrolling') })
-    await press(example.getByRole('tab', { name: 'CSS' }))
-    const css = example.getByRole('tabpanel')
+    const demo = example(page, 'scrolling')
+    await press(demo.getByRole('tab', { name: 'CSS' }))
+    const css = demo.getByRole('tabpanel')
     await expect(css).toContainText('.dialog-viewport {')
     await expect(css).toContainText('.scrollbar-thumb {')
     await expect(css).not.toContainText('.dialog-file-list')

@@ -636,6 +636,8 @@ a.site-nav-link:hover {
 
 .prose :where(code):not(:where(pre code)),
 .inline-code {
+  /* Keeps names such as `--available-height` from breaking at their hyphens. */
+  white-space: nowrap;
   padding: 2px 6px;
   border: 1px solid var(--color-kumo-hairline);
   border-radius: var(--radius-sm);
@@ -654,6 +656,24 @@ a.site-nav-link:hover {
 
 .prose .doc-heading + * {
   margin-top: 0;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.prose :is(th, td) {
+  padding: 10px 16px 10px 0;
+  border-bottom: 1px solid var(--color-kumo-hairline);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose th {
+  font-weight: 600;
+  color: var(--text-color-kumo-strong);
 }
 
 .callout {
@@ -737,7 +757,8 @@ a.site-nav-link:hover {
   color: var(--text-color-kumo-success);
 }
 
-.example + .example {
+.example + .example,
+.prose:has(> :last-child:not(.doc-heading)) + .example {
   margin-top: 40px;
 }
 
@@ -881,7 +902,9 @@ a.site-nav-link:hover {
   text-wrap: pretty;
 }
 
-.api-part + .api-part {
+.api-part + .api-part,
+.api + .api,
+.api + .api-part {
   margin-top: 40px;
 }
 
@@ -924,6 +947,10 @@ a.site-nav-link:hover {
   justify-items: start;
   gap: 16px;
   width: min(100%, 280px);
+}
+
+.demo-form > .field {
+  justify-self: stretch;
 }
 
 .home {

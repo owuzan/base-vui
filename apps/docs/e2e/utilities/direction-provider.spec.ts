@@ -1,4 +1,4 @@
-import { expect, test } from '../fixtures'
+import { expect, test, example } from '../fixtures'
 
 test.describe('Direction Provider page', () => {
   test('server HTML has the page content and no portaled popups', async ({ request }) => {
@@ -27,26 +27,26 @@ test.describe('Direction Provider page', () => {
 
   test('switching the direction flips tabs and slider keys', async ({ visit, press }) => {
     const page = await visit('/utilities/direction-provider')
-    const example = page.locator('section.example', { has: page.locator('#switching-direction') })
-    const brightness = example.getByRole('slider', { name: 'Brightness' })
-    await expect(example.getByTestId('direction')).toHaveText('rtl')
+    const demo = example(page, 'switching-direction')
+    const brightness = demo.getByRole('slider', { name: 'Brightness' })
+    await expect(demo.getByTestId('direction')).toHaveText('rtl')
 
-    await example.getByRole('tab', { name: 'Overview' }).focus()
+    await demo.getByRole('tab', { name: 'Overview' }).focus()
     await page.keyboard.press('ArrowLeft')
-    await expect(example.getByRole('tab', { name: 'Deployments' })).toBeFocused()
+    await expect(demo.getByRole('tab', { name: 'Deployments' })).toBeFocused()
     await brightness.focus()
     await page.keyboard.press('ArrowLeft')
     await expect(brightness).toHaveAttribute('aria-valuenow', '61')
 
-    await press(example.getByRole('button', { name: 'Left to right' }))
-    await expect(example.getByTestId('direction')).toHaveText('ltr')
-    await expect(example.locator('[dir="ltr"]')).toHaveCount(1)
-    await press(example.getByRole('button', { name: 'Left to right' }))
-    await expect(example.getByTestId('direction')).toHaveText('ltr')
+    await press(demo.getByRole('button', { name: 'Left to right' }))
+    await expect(demo.getByTestId('direction')).toHaveText('ltr')
+    await expect(demo.locator('[dir="ltr"]')).toHaveCount(1)
+    await press(demo.getByRole('button', { name: 'Left to right' }))
+    await expect(demo.getByTestId('direction')).toHaveText('ltr')
 
-    await example.getByRole('tab', { name: 'Overview' }).focus()
+    await demo.getByRole('tab', { name: 'Overview' }).focus()
     await page.keyboard.press('ArrowRight')
-    await expect(example.getByRole('tab', { name: 'Deployments' })).toBeFocused()
+    await expect(demo.getByRole('tab', { name: 'Deployments' })).toBeFocused()
     await brightness.focus()
     await page.keyboard.press('ArrowLeft')
     await expect(brightness).toHaveAttribute('aria-valuenow', '60')

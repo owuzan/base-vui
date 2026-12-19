@@ -1,8 +1,5 @@
-import { expect, test } from '../fixtures'
+import { expect, test, example } from '../fixtures'
 import type { Page } from '@playwright/test'
-
-const example = (page: Page, id: string) =>
-  page.locator('section.example', { has: page.locator(`#${id}`) })
 
 const popupLink = (page: Page, name: string | RegExp) =>
   page.locator('.navigation-menu-popup').getByRole('link', { name })

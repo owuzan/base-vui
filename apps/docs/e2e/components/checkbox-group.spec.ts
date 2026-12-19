@@ -1,4 +1,4 @@
-import { expect, test } from '../fixtures'
+import { expect, test, example } from '../fixtures'
 
 test.describe('Checkbox Group page', () => {
   test('server HTML has the page content and no portaled popups', async ({ request }) => {
@@ -28,8 +28,8 @@ test.describe('Checkbox Group page', () => {
 
   test('the parent checkbox cycles mixed, all, none and back', async ({ visit, press }) => {
     const page = await visit('/components/checkbox-group')
-    const example = page.locator('section.example', { has: page.locator('#parent') })
-    const parent = example.getByRole('checkbox', { name: 'Apples' })
+    const demo = example(page, 'parent')
+    const parent = demo.getByRole('checkbox', { name: 'Apples' })
     const readout = page.getByTestId('apples')
     await expect(parent).toHaveAttribute('aria-checked', 'mixed')
     await press(parent)
@@ -48,20 +48,20 @@ test.describe('Checkbox Group page', () => {
 
   test('nested groups keep their parents in sync', async ({ visit, press }) => {
     const page = await visit('/components/checkbox-group')
-    const example = page.locator('section.example', { has: page.locator('#nested') })
-    const manage = example.getByRole('checkbox', { name: 'Manage users' })
-    const root = example.getByRole('checkbox', { name: 'User permissions' })
+    const demo = example(page, 'nested')
+    const manage = demo.getByRole('checkbox', { name: 'Manage users' })
+    const root = demo.getByRole('checkbox', { name: 'User permissions' })
     await expect(manage).toHaveAttribute('aria-checked', 'mixed')
     await expect(root).toHaveAttribute('aria-checked', 'mixed')
     for (const name of ['Create users', 'Delete users', 'Assign roles']) {
-      await press(example.getByRole('checkbox', { name }))
+      await press(demo.getByRole('checkbox', { name }))
     }
     await expect(manage).toHaveAttribute('aria-checked', 'true')
-    await press(example.getByRole('checkbox', { name: 'Access reports' }))
+    await press(demo.getByRole('checkbox', { name: 'Access reports' }))
     await expect(root).toHaveAttribute('aria-checked', 'true')
     await press(root)
     await expect(manage).toHaveAttribute('aria-checked', 'false')
-    await expect(example.getByRole('checkbox', { name: 'Edit users' })).toHaveAttribute(
+    await expect(demo.getByRole('checkbox', { name: 'Edit users' })).toHaveAttribute(
       'aria-checked',
       'false',
     )
@@ -69,9 +69,9 @@ test.describe('Checkbox Group page', () => {
 
   test('the parent checkbox leaves disabled items alone', async ({ visit, press }) => {
     const page = await visit('/components/checkbox-group')
-    const example = page.locator('section.example', { has: page.locator('#disabled') })
-    const parent = example.getByRole('checkbox', { name: 'Accept all cookies' })
-    const necessary = example.getByRole('checkbox', { name: /Strictly necessary/ })
+    const demo = example(page, 'disabled')
+    const parent = demo.getByRole('checkbox', { name: 'Accept all cookies' })
+    const necessary = demo.getByRole('checkbox', { name: /Strictly necessary/ })
     await expect(necessary).toHaveAttribute('aria-disabled', 'true')
     await press(parent)
     await expect(page.getByTestId('consent')).toHaveText(
@@ -106,7 +106,7 @@ test.describe('Checkbox Group page', () => {
     await expect(page.getByTestId('topics')).toHaveText('security, events')
   })
 
-  test('a toast inside the dialog does not close it', async ({ visit, press }) => {
+  test('a toast inside the dialog does not close it', async ({ visit, press, dismissToast }) => {
     const page = await visit('/components/checkbox-group')
     await press(page.getByRole('button', { name: 'Email alerts' }))
     const dialog = page.getByRole('dialog', { name: 'Email alerts' })
@@ -118,8 +118,7 @@ test.describe('Checkbox Group page', () => {
     await press(dialog.getByRole('button', { name: 'Send test' }))
     const toast = page.getByRole('dialog', { name: 'Test email sent' })
     await expect(toast).toContainText('4 of 4 alerts are on.')
-    await toast.hover()
-    await press(toast.getByRole('button', { name: 'Dismiss notification' }))
+    await dismissToast(toast)
     await expect(toast).toBeHidden()
     await expect(dialog).toBeVisible()
 
@@ -135,9 +134,9 @@ test.describe('Checkbox Group page', () => {
 
   test('examples show their template and the CSS they use', async ({ visit, press }) => {
     const page = await visit('/components/checkbox-group')
-    const example = page.locator('section.example', { has: page.locator('#disabled') })
-    await press(example.getByRole('tab', { name: 'CSS' }))
-    const css = example.getByRole('tabpanel')
+    const demo = example(page, 'disabled')
+    await press(demo.getByRole('tab', { name: 'CSS' }))
+    const css = demo.getByRole('tabpanel')
     await expect(css).toContainText('.checkbox-group-card {')
     await expect(css).not.toContainText('.dialog-popup')
   })

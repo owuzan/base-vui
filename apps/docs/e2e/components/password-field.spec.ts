@@ -93,7 +93,7 @@ test.describe('Password Field page', () => {
     await expect(input).not.toHaveAttribute('aria-invalid')
   })
 
-  test('a toast over the dialog stays interactive', async ({ visit, press }) => {
+  test('a toast over the dialog stays interactive', async ({ visit, press, dismissToast }) => {
     const page = await visit('/components/password-field')
     await press(page.getByRole('button', { name: 'Change password' }))
     const dialog = page.getByRole('dialog', { name: 'Change password' })
@@ -107,8 +107,7 @@ test.describe('Password Field page', () => {
     await expect(toast).toBeVisible()
     await press(toast.getByRole('button', { name: 'Copy' }))
     await expect(dialog).toBeVisible()
-    await toast.hover()
-    await press(toast.getByRole('button', { name: 'Dismiss notification' }))
+    await dismissToast(toast)
     await expect(toast).toHaveCount(0)
     await expect(dialog).toBeVisible()
 

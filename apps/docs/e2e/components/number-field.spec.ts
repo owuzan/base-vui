@@ -1,8 +1,4 @@
-import type { Page } from '@playwright/test'
-import { expect, test } from '../fixtures'
-
-const example = (page: Page, id: string) =>
-  page.locator('section.example', { has: page.locator(`#${id}`) })
+import { expect, test, example } from '../fixtures'
 
 test.describe('Number Field page', () => {
   test('server HTML has the page content and no portaled cursor', async ({ request }) => {

@@ -11,7 +11,7 @@
     "test": "pnpm --filter ./packages/vue-base test",
     "test:ssr": "pnpm --filter ./packages/vue-base test:ssr",
     "test:e2e": "pnpm build && pnpm --filter ./apps/docs generate && pnpm -r --workspace-concurrency=1 test:e2e",
-    "typecheck": "pnpm -r typecheck",
+    "typecheck": "pnpm build && pnpm -r typecheck",
     "lint": "eslint .",
     "format": "prettier --write .",
     "dev": "pnpm --filter ./packages/vue-base dev",

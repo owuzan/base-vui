@@ -66,10 +66,6 @@
   transition: height 200ms var(--ease-out);
 }
 
-.collapsible-panel[hidden]:not([hidden='until-found']) {
-  display: none;
-}
-
 .collapsible-panel[data-starting-style],
 .collapsible-panel[data-ending-style] {
   height: 0;

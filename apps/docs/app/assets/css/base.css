@@ -66,6 +66,13 @@ code,
 kbd {
   font-family: var(--font-mono);
   letter-spacing: normal;
+  font-feature-settings: normal;
+  font-variant-ligatures: none;
+}
+
+/* Author `display` rules (flex rows, grid panels) would otherwise override the attribute. */
+[hidden]:not([hidden='until-found']) {
+  display: none !important;
 }
 
 svg {
@@ -98,6 +105,7 @@ svg {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

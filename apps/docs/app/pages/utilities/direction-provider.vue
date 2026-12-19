@@ -25,6 +25,11 @@ const toc = [
   { id: 'portaled-popups', label: 'Portaled popups', depth: 3 as const },
   { id: 'api-reference', label: 'API reference' },
 ]
+const useDirectionReturns = {
+  type: "ComputedRef<'ltr' | 'rtl'>",
+  description:
+    "The direction from the nearest provider, `'ltr'` without one. Updates when the provider's `direction` changes.",
+}
 </script>
 
 <template>
@@ -41,7 +46,7 @@ const toc = [
         <PhGithubLogo :size="22" weight="fill" />
       </a>
       <a
-        href="https://base-ui.com/react/utils/direction-provider"
+        :href="`${site.baseUiUtils}/direction-provider`"
         class="doc-link"
         target="_blank"
         rel="noopener noreferrer"
@@ -131,37 +136,17 @@ const toc = [
       </div>
       <ApiReference namespace="DirectionProvider" :parts="directionProviderApi" />
 
-      <section class="api-part" aria-labelledby="api-use-direction">
-        <DocHeading id="api-use-direction" :level="3">useDirection</DocHeading>
-        <p class="api-part-description">
-          Returns the text direction of the nearest
-          <code class="inline-code">DirectionProvider</code>. Takes no arguments.
-        </p>
-        <div class="props-table">
-          <table>
-            <caption class="sr-only">
-              useDirection return value
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col" data-col="name">Returns</th>
-                <th scope="col" data-col="type">Type</th>
-                <th scope="col">Description</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><code class="props-name">direction</code></td>
-                <td><code class="props-type">ComputedRef&lt;'ltr' | 'rtl'&gt;</code></td>
-                <td class="props-description">
-                  The direction from the nearest provider, <code>'ltr'</code> without one. Updates
-                  when the provider's <code>direction</code> changes.
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
+      <ApiSection
+        id="api-use-direction"
+        title="useDirection"
+        kind="parameter"
+        :rows="[]"
+        :returns="useDirectionReturns"
+        caption="useDirection return value"
+      >
+        Returns the text direction of the nearest
+        <code class="inline-code">DirectionProvider</code>. Takes no arguments.
+      </ApiSection>
     </section>
   </DocPage>
 </template>

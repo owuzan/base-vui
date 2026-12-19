@@ -115,7 +115,7 @@ test.describe('Menu page', () => {
   test('menus inside a dialog: escape order, submenu radio and toast above the modal', async ({
     visit,
     press,
-    hasTouch,
+    dismissToast,
   }) => {
     const page = await visit('/components/menu')
     await press(page.getByRole('button', { name: 'Manage members' }))
@@ -138,8 +138,7 @@ test.describe('Menu page', () => {
     const toast = page.getByText('Share it with Alan Turing to rejoin.')
     await expect(toast).toBeVisible()
     await expect(dialog).toBeVisible()
-    await (hasTouch ? toast.tap() : toast.hover())
-    await press(page.getByRole('button', { name: 'Dismiss notification' }))
+    await dismissToast(toast)
     await expect(toast).toBeHidden()
     await expect(dialog).toBeVisible()
 

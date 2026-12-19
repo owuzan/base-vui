@@ -1,4 +1,4 @@
-import { expect, test } from '../fixtures'
+import { expect, test, example } from '../fixtures'
 
 test.describe('Progress page', () => {
   test('server HTML has the page content and no portaled popups', async ({ request }) => {
@@ -81,6 +81,7 @@ test.describe('Progress page', () => {
     visit,
     press,
     hasTouch,
+    dismissToast,
   }) => {
     const page = await visit('/components/progress')
     await press(page.getByRole('button', { name: 'Restore backup' }))
@@ -98,7 +99,7 @@ test.describe('Progress page', () => {
     await expect(dialog).toBeVisible()
     if (!hasTouch) await expect(dialog.getByRole('button', { name: 'Done' })).toBeFocused()
 
-    await press(toast.getByLabel('Dismiss notification'))
+    await dismissToast(toast)
     await expect(toast).toHaveCount(0)
     await expect(dialog).toBeVisible()
 
@@ -127,9 +128,9 @@ test.describe('Progress page', () => {
 
   test('examples show the CSS they use', async ({ visit, press }) => {
     const page = await visit('/components/progress')
-    const example = page.locator('section.example', { has: page.locator('#format') })
-    await press(example.getByRole('tab', { name: 'CSS' }))
-    const css = example.getByRole('tabpanel')
+    const demo = example(page, 'format')
+    await press(demo.getByRole('tab', { name: 'CSS' }))
+    const css = demo.getByRole('tabpanel')
     await expect(css).toContainText('.progress-track-steps {')
     await expect(css).not.toContainText('.progress-card')
   })

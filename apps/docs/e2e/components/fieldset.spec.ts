@@ -1,11 +1,4 @@
-import type { Page } from '@playwright/test'
-import { expect, test } from '../fixtures'
-
-function example(page: Page, id: string) {
-  return page
-    .locator('section.example', { has: page.locator(`#${id}`) })
-    .locator('.example-preview')
-}
+import { expect, test, example } from '../fixtures'
 
 test.describe('Fieldset page', () => {
   test('server HTML has the page content and no portaled popups', async ({ request }) => {
@@ -22,7 +15,7 @@ test.describe('Fieldset page', () => {
 
   test('the hero is a group named by its legend', async ({ visit }) => {
     const page = await visit('/components/fieldset')
-    const hero = page.locator('.example-preview').first()
+    const hero = example(page)
     const group = hero.getByRole('group', { name: 'Billing details' })
     await expect(group).toBeVisible()
     await group.getByRole('textbox', { name: 'Company' }).fill('Acme Inc.')
@@ -114,7 +107,11 @@ test.describe('Fieldset page', () => {
     await expect(page.getByTestId('storage')).toHaveText('nvme')
   })
 
-  test('saving locks the dialog form and a toast confirms it', async ({ visit, press }) => {
+  test('saving locks the dialog form and a toast confirms it', async ({
+    visit,
+    press,
+    dismissToast,
+  }) => {
     const page = await visit('/components/fieldset')
     await press(page.getByRole('button', { name: 'Project settings' }))
     const dialog = page.getByRole('dialog', { name: 'Project settings' })
@@ -144,8 +141,7 @@ test.describe('Fieldset page', () => {
     await expect(name).toBeEnabled()
     await expect(dialog.getByRole('button', { name: 'Save changes' })).toBeFocused()
     await expect(dialog).toBeVisible()
-    await toast.hover()
-    await press(toast.getByRole('button', { name: 'Dismiss notification' }))
+    await dismissToast(toast)
     await expect(toast).toHaveCount(0)
     await expect(dialog).toBeVisible()
     await press(dialog.getByRole('button', { name: 'Close' }))

@@ -19,7 +19,7 @@ docs/DEPLOY.md              Cloudflare Pages, npm token and release steps (Turki
 scripts/rename-package.mjs  renames the npm package everywhere
 ```
 
-Run everything from the root: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:ssr`, `pnpm build`, `pnpm test:e2e`, `pnpm docs:dev`, `pnpm docs:build`. ESLint and Prettier configs live at the root and cover both projects. The docs app imports the built package (`dist`), so `docs:dev` / `docs:build` build the library first.
+Run everything from the root: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:ssr`, `pnpm build`, `pnpm test:e2e`, `pnpm docs:dev`, `pnpm docs:build`. ESLint and Prettier configs live at the root and cover both projects. The docs app imports the built package (`dist`), so `docs:dev`, `docs:build` and `typecheck` build the library first.
 
 ## Library layout (`packages/vue-base/`)
 
