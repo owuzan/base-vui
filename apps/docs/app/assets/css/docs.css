@@ -36,6 +36,22 @@
   display: block;
 }
 
+.theme-toggle[data-popup-open] {
+  background: var(--color-kumo-tint);
+}
+
+.theme-menu {
+  min-width: 160px;
+}
+
+.theme-menu-item[data-checked] .popup-item-icon {
+  color: var(--text-color-kumo-strong);
+}
+
+.theme-menu-label {
+  flex: 1;
+}
+
 .skip-link {
   position: fixed;
   top: 8px;

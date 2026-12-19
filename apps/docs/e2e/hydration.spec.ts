@@ -170,27 +170,67 @@ test.describe('documentation site', () => {
     await expect(page.getByText('release-2.4 is live in Frankfurt.')).toBeVisible()
   })
 
-  test('theme toggle cycles light, dark and system and persists the choice', async ({
+  test('theme menu picks light, dark and system and persists the choice', async ({
     visit,
     press,
   }) => {
     const page = await visit('/guides/installation')
     const html = page.locator('html')
-    const toggle = page.getByRole('button', { name: /^Color theme/ })
-    await expect(toggle).toHaveAccessibleName('Color theme: system. Switch to light')
-    await press(toggle)
+    const trigger = page.getByRole('button', { name: /^Color theme/ })
+    const menu = page.getByRole('menu')
+    const option = (name: string) => menu.getByRole('menuitemradio', { name })
+
+    await expect(trigger).toHaveAccessibleName('Color theme: system')
+    await press(trigger)
+    await expect(menu).toBeVisible()
+    await expect(option('System')).toHaveAttribute('aria-checked', 'true')
+    await expect(option('Light')).toHaveAttribute('aria-checked', 'false')
+
+    await press(option('Light'))
+    await expect(menu).toBeHidden()
+    await expect(html).toHaveAttribute('data-theme', 'light')
     await expect(html).toHaveAttribute('data-mode', 'light')
-    await expect(toggle).toHaveAccessibleName('Color theme: light. Switch to dark')
-    await press(toggle)
+    await expect(trigger).toHaveAccessibleName('Color theme: light')
+
+    await press(trigger)
+    await press(option('Dark'))
     await expect(html).toHaveAttribute('data-mode', 'dark')
+    expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe('dark')
+
     await page.reload()
     await expect(html).toHaveAttribute('data-theme', 'dark')
     await expect(html).toHaveAttribute('data-mode', 'dark')
     await expect(page.locator('html[data-hydrated]')).toHaveCount(1)
-    await expect(toggle).toHaveAccessibleName('Color theme: dark. Switch to system')
-    await press(toggle)
+    await expect(trigger).toHaveAccessibleName('Color theme: dark')
+    await press(trigger)
+    await expect(option('Dark')).toHaveAttribute('aria-checked', 'true')
+    await press(option('System'))
+    await expect(menu).toBeHidden()
     await expect(html).toHaveAttribute('data-theme', 'system')
     expect(await page.evaluate(() => localStorage.getItem('theme'))).toBeNull()
+  })
+
+  test('theme menu works from the keyboard', async ({ visit, hasTouch }) => {
+    test.skip(hasTouch, 'keyboard only')
+    const page = await visit('/guides/installation')
+    const trigger = page.getByRole('button', { name: /^Color theme/ })
+    await trigger.focus()
+    await page.keyboard.press('Enter')
+    const menu = page.getByRole('menu')
+    await expect(menu).toBeVisible()
+    await expect(menu.getByRole('menuitemradio', { name: 'Light' })).toBeFocused()
+    await page.keyboard.press('ArrowDown')
+    await expect(menu.getByRole('menuitemradio', { name: 'Dark' })).toBeFocused()
+    await page.keyboard.press('Enter')
+    await expect(menu).toBeHidden()
+    await expect(page.locator('html')).toHaveAttribute('data-mode', 'dark')
+    await expect(trigger).toBeFocused()
+
+    await page.keyboard.press('Enter')
+    await expect(menu).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(menu).toBeHidden()
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
   })
 
   test('skip link moves focus to the main content', async ({ visit, browserName }) => {
