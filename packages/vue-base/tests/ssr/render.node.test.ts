@@ -1,4 +1,7 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
+import { createSSRApp, h } from 'vue'
+import { renderToString } from 'vue/server-renderer'
+import { Toast, createToastManager } from 'base-vui'
 import { renderFixture } from './entry-server'
 import { fixtureNames } from './fixtures'
 
@@ -47,5 +50,15 @@ describe('server rendering', () => {
     expect(html).toContain('Panel A')
     expect(html).toContain('Panel B')
     expect(html).toMatch(/role="tab" aria-selected="true"/)
+  })
+
+  it('does not subscribe a Toast.Provider to a module-level manager on the server', async () => {
+    const manager = createToastManager()
+    const subscribe = vi.spyOn(manager, ' subscribe')
+    const app = createSSRApp({
+      render: () => h(Toast.Provider, { toastManager: manager }, () => 'content'),
+    })
+    expect(await renderToString(app)).toContain('content')
+    expect(subscribe).not.toHaveBeenCalled()
   })
 })

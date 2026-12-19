@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onScopeDispose, watch } from 'vue'
-import { useEventListener } from '../../utils'
+import { isClient, useEventListener } from '../../utils'
 import { provideToastProviderContext, type ToastLayout } from './context'
 import { connectToastManager, ToastStore, type ToastManager } from './store'
 
@@ -61,13 +61,17 @@ useEventListener(
   () => (store.windowFocused.value = true),
 )
 
-watch(
-  () => props.toastManager,
-  (manager, _, onCleanup) => {
-    if (manager) onCleanup(connectToastManager(manager, store))
-  },
-  { immediate: true },
-)
+// Not on the server: the subscription would never be cleaned up and a module-level manager would
+// keep every request's store alive.
+if (isClient) {
+  watch(
+    () => props.toastManager,
+    (manager, _, onCleanup) => {
+      if (manager) onCleanup(connectToastManager(manager, store))
+    },
+    { immediate: true },
+  )
+}
 
 onScopeDispose(() => store.dispose())
 
