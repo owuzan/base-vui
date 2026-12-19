@@ -116,6 +116,7 @@ export interface ComboboxRootContext {
   focusInput: () => void
   inputEl: ShallowRef<HTMLInputElement | null>
   inputInsidePopup: Ref<boolean>
+  externalInputs: Ref<number>
   hasExternalInput: ComputedRef<boolean>
   triggerEl: ShallowRef<HTMLElement | null>
   inputGroupEl: ShallowRef<HTMLElement | null>

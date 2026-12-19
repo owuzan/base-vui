@@ -41,7 +41,9 @@ watch(
   },
   { immediate: true },
 )
+if (!insidePopup) ctx.externalInputs.value++
 onScopeDispose(() => {
+  if (!insidePopup) ctx.externalInputs.value--
   if (ctx.inputEl.value === element.value) ctx.inputEl.value = null
 })
 

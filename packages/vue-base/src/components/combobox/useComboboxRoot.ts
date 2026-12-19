@@ -131,6 +131,7 @@ export function useComboboxRoot(
   const listEl = shallowRef<HTMLElement | null>(null)
   const hiddenInputEl = shallowRef<HTMLInputElement | null>(null)
   const inputInsidePopup = ref(false)
+  const externalInputs = ref(0)
   const labelId = ref<string>()
   const popupSide = ref<Side | null>(null)
   const listId = useId(undefined, 'combobox-list')
@@ -140,7 +141,8 @@ export function useComboboxRoot(
   const inline = computed(() => !!props.inline)
   const virtualized = computed(() => !!props.virtualized)
   const direction = useDirection()
-  const hasExternalInput = computed(() => !!inputEl.value && !inputInsidePopup.value)
+  // Counted from setup so the server and the hydrating client agree before the input mounts.
+  const hasExternalInput = computed(() => externalInputs.value > 0)
 
   const itemSource = computed(() => getItemCollection(props.items))
   const sourceItems = computed(
@@ -791,6 +793,7 @@ export function useComboboxRoot(
     focusInput,
     inputEl,
     inputInsidePopup,
+    externalInputs,
     hasExternalInput,
     triggerEl,
     inputGroupEl,
