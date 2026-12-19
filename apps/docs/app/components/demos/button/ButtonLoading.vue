@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button } from 'base-vui'
+import { Button } from 'base-vui-core'
 import { PhSpinnerGap } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 

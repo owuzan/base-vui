@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { createToastManager, Dialog, Menu, Toast } from 'base-vui'
+import { createToastManager, Dialog, Menu, Toast } from 'base-vui-core'
 import { PhDotsThree, PhX } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 import ToastList from './ToastList.vue'

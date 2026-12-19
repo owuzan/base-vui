@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { OTPField } from 'base-vui'
+import { OTPField } from 'base-vui-core'
 import { ref, useId, useTemplateRef } from 'vue'
 
 type Status = 'idle' | 'checking' | 'verified' | 'wrong'

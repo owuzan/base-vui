@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { createToastManager, Progress, Toast } from 'base-vui'
+import { createToastManager, Progress, Toast } from 'base-vui-core'
 import { PhCheckCircle, PhX } from '@phosphor-icons/vue'
 import { onBeforeUnmount } from 'vue'
 import ToastList from '../toast/ToastList.vue'

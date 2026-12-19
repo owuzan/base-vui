@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { PhBookOpenText, PhGithubLogo } from '@phosphor-icons/vue'
-import { ScrollArea } from 'base-vui'
+import { ScrollArea } from 'base-vui-core'
 import LayeringModal from '~/components/demos/layering/LayeringModal.vue'
 import layeringModal from '~/components/demos/layering/LayeringModal.vue?highlight'
 import LayeringNestedDialogs from '~/components/demos/layering/LayeringNestedDialogs.vue'

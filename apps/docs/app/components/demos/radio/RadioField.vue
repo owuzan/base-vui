@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Field, Fieldset, Form, Radio, RadioGroup } from 'base-vui'
+import { Field, Fieldset, Form, Radio, RadioGroup } from 'base-vui-core'
 import { ref } from 'vue'
 
 const methods = [

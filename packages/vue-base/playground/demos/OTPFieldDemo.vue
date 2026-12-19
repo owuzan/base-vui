@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Field, OTPField } from 'base-vui'
+import { Field, OTPField } from 'base-vui-core'
 
 const code = ref('')
 const completed = ref('')

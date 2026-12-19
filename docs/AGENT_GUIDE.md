@@ -147,7 +147,7 @@ Every part is server-rendered and hydrated by `tests/ssr` through the playground
 
 ## Playground demo
 
-Create `playground/demos/<Name>Demo.vue` (for example `AlertDialogDemo.vue`). It is discovered automatically through `import.meta.glob` and shows up in the nav as `#alert-dialog`. Import from `'base-vui'` (aliased to `src/index.ts`). Until the orchestrator adds your export there, import from `'../../src/components/<name>'`. Keep the styles scoped to the demo and style through data attributes.
+Create `playground/demos/<Name>Demo.vue` (for example `AlertDialogDemo.vue`). It is discovered automatically through `import.meta.glob` and shows up in the nav as `#alert-dialog`. Import from `'base-vui-core'` (aliased to `src/index.ts`). Until the orchestrator adds your export there, import from `'../../src/components/<name>'`. Keep the styles scoped to the demo and style through data attributes.
 
 ## Integrating with Field
 

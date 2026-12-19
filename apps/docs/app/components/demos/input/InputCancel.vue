@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Input, type InputChangeEventDetails } from 'base-vui'
+import { Input, type InputChangeEventDetails } from 'base-vui-core'
 import { ref } from 'vue'
 
 const port = ref('3000')

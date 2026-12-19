@@ -1,18 +1,18 @@
 ```sh pnpm
-pnpm add base-vui
+pnpm add base-vui-core
 ```
 
 ```sh npm
-npm install base-vui
+npm install base-vui-core
 ```
 
 ```ts import
-import { Dialog, Select, Toast } from 'base-vui'
+import { Dialog, Select, Toast } from 'base-vui-core'
 ```
 
 ```vue first
 <script setup lang="ts">
-import { Dialog } from 'base-vui'
+import { Dialog } from 'base-vui-core'
 </script>
 
 <template>

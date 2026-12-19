@@ -1,5 +1,5 @@
 ```ts import
-import { CSPProvider } from 'base-vui'
+import { CSPProvider } from 'base-vui-core'
 ```
 
 ```vue anatomy
@@ -28,7 +28,7 @@ response.setHeader(
 
 ```vue nonce
 <script setup lang="ts">
-import { CSPProvider } from 'base-vui'
+import { CSPProvider } from 'base-vui-core'
 
 defineProps<{ nonce: string }>()
 </script>

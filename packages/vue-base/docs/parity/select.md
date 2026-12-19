@@ -9,32 +9,32 @@ Summary: 121 done, 106 implemented now, 0 N/A.
 
 ## Parts and helpers
 
-| item                   | Base UI | base-vui                                                      | status          |
-| ---------------------- | ------- | ------------------------------------------------------------- | --------------- |
-| Select.Root            | part    | `Select.Root`                                                 | done            |
-| Select.Label           | part    | `Select.Label`                                                | done            |
-| Select.Trigger         | part    | `Select.Trigger`                                              | done            |
-| Select.Value           | part    | `Select.Value`                                                | done            |
-| Select.Icon            | part    | `Select.Icon`                                                 | done            |
-| Select.Portal          | part    | `Select.Portal`                                               | done            |
-| Select.Backdrop        | part    | `Select.Backdrop`                                             | done            |
-| Select.Positioner      | part    | `Select.Positioner`                                           | done            |
-| Select.Popup           | part    | `Select.Popup`                                                | done            |
-| Select.List            | part    | `Select.List`                                                 | done            |
-| Select.Arrow           | part    | `Select.Arrow`                                                | done            |
-| Select.Item            | part    | `Select.Item`                                                 | done            |
-| Select.ItemText        | part    | `Select.ItemText`                                             | done            |
-| Select.ItemIndicator   | part    | `Select.ItemIndicator`                                        | done            |
-| Select.Group           | part    | `Select.Group`                                                | done            |
-| Select.GroupLabel      | part    | `Select.GroupLabel`                                           | done            |
-| Select.Separator       | part    | `Select.Separator`                                            | done            |
-| Select.ScrollUpArrow   | part    | `Select.ScrollUpArrow`                                        | done            |
-| Select.ScrollDownArrow | part    | `Select.ScrollDownArrow`                                      | done            |
-| Select.FilterProvider  | part    | `Select.FilterProvider`                                       | implemented now |
-| Select.Input           | part    | `Select.Input`                                                | implemented now |
-| Select.Clear           | part    | `Select.Clear`                                                | implemented now |
-| Select.Empty           | part    | `Select.Empty`                                                | implemented now |
-| Select.useFilter       | hook    | `Select.useFilter` / `useSelectFilter` (also from `base-vui`) | implemented now |
+| item                   | Base UI | base-vui                                                           | status          |
+| ---------------------- | ------- | ------------------------------------------------------------------ | --------------- |
+| Select.Root            | part    | `Select.Root`                                                      | done            |
+| Select.Label           | part    | `Select.Label`                                                     | done            |
+| Select.Trigger         | part    | `Select.Trigger`                                                   | done            |
+| Select.Value           | part    | `Select.Value`                                                     | done            |
+| Select.Icon            | part    | `Select.Icon`                                                      | done            |
+| Select.Portal          | part    | `Select.Portal`                                                    | done            |
+| Select.Backdrop        | part    | `Select.Backdrop`                                                  | done            |
+| Select.Positioner      | part    | `Select.Positioner`                                                | done            |
+| Select.Popup           | part    | `Select.Popup`                                                     | done            |
+| Select.List            | part    | `Select.List`                                                      | done            |
+| Select.Arrow           | part    | `Select.Arrow`                                                     | done            |
+| Select.Item            | part    | `Select.Item`                                                      | done            |
+| Select.ItemText        | part    | `Select.ItemText`                                                  | done            |
+| Select.ItemIndicator   | part    | `Select.ItemIndicator`                                             | done            |
+| Select.Group           | part    | `Select.Group`                                                     | done            |
+| Select.GroupLabel      | part    | `Select.GroupLabel`                                                | done            |
+| Select.Separator       | part    | `Select.Separator`                                                 | done            |
+| Select.ScrollUpArrow   | part    | `Select.ScrollUpArrow`                                             | done            |
+| Select.ScrollDownArrow | part    | `Select.ScrollDownArrow`                                           | done            |
+| Select.FilterProvider  | part    | `Select.FilterProvider`                                            | implemented now |
+| Select.Input           | part    | `Select.Input`                                                     | implemented now |
+| Select.Clear           | part    | `Select.Clear`                                                     | implemented now |
+| Select.Empty           | part    | `Select.Empty`                                                     | implemented now |
+| Select.useFilter       | hook    | `Select.useFilter` / `useSelectFilter` (also from `base-vui-core`) | implemented now |
 
 ## Exported enums
 

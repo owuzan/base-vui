@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ScrollArea, Select } from 'base-vui'
+import { ScrollArea, Select } from 'base-vui-core'
 import { PhCaretUpDown, PhCheck } from '@phosphor-icons/vue'
 
 const groups = [

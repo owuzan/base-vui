@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Combobox, Dialog } from 'base-vui'
+import { Combobox, Dialog } from 'base-vui-core'
 import { PhCheck, PhX } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 

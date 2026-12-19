@@ -9,7 +9,7 @@ import {
   Select,
   Toast,
   useToastManager,
-} from 'base-vui'
+} from 'base-vui-core'
 
 const toastManager = createToastManager()
 const fruits = ['Apple', 'Banana', 'Cherry', 'Grape', 'Mango']

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Dialog } from 'base-vui'
+import { Dialog } from 'base-vui-core'
 import { PhX } from '@phosphor-icons/vue'
 import { ref, useTemplateRef } from 'vue'
 

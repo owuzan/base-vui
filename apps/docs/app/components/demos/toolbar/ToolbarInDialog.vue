@@ -9,7 +9,7 @@ import {
   ToggleGroup,
   Toolbar,
   Tooltip,
-} from 'base-vui'
+} from 'base-vui-core'
 import {
   PhCaretDown,
   PhImage,

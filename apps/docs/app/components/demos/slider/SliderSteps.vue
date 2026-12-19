@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Slider } from 'base-vui'
+import { Slider } from 'base-vui-core'
 
 const speeds = ['Off', 'Low', 'Medium', 'High', 'Max']
 </script>

@@ -1,5 +1,5 @@
 ```ts import
-import { Avatar } from 'base-vui'
+import { Avatar } from 'base-vui-core'
 ```
 
 ```vue anatomy

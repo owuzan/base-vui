@@ -6,10 +6,12 @@ Unstyled, accessible Vue 3 components: an unofficial Vue port of [Base UI](https
 
 ## Install
 
+The library is called base-vui and is installed as `base-vui-core`.
+
 ```sh
-npm install base-vui
-# pnpm add base-vui
-# yarn add base-vui
+npm install base-vui-core
+# pnpm add base-vui-core
+# yarn add base-vui-core
 ```
 
 `vue` 3.5 or newer is a peer dependency.
@@ -18,7 +20,7 @@ npm install base-vui
 
 ```vue
 <script setup lang="ts">
-import { Dialog } from 'base-vui'
+import { Dialog } from 'base-vui-core'
 </script>
 
 <template>

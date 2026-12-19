@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Menu, Toolbar } from 'base-vui'
+import { Menu, Toolbar } from 'base-vui-core'
 import {
   PhArchive,
   PhCaretDown,

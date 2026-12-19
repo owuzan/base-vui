@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Dialog } from 'base-vui'
+import { Dialog } from 'base-vui-core'
 import { ref } from 'vue'
 
 const settled = ref('closed')

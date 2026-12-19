@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Dialog, Menu, ScrollArea, Toast, createToastManager } from 'base-vui'
+import { Dialog, Menu, ScrollArea, Toast, createToastManager } from 'base-vui-core'
 import { PhCaretRight, PhCheck, PhDotsThree, PhLink, PhUserMinus } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 

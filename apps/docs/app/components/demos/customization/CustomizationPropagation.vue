@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Combobox, Dialog, Switch, type ComboboxChangeEventDetails } from 'base-vui'
+import { Combobox, Dialog, Switch, type ComboboxChangeEventDetails } from 'base-vui-core'
 import { PhCheck } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 

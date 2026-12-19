@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Toggle, ToggleGroup } from 'base-vui'
+import { Toggle, ToggleGroup } from 'base-vui-core'
 import { computed, ref } from 'vue'
 
 const statuses = [

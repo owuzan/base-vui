@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Menu, Menubar, ScrollArea } from 'base-vui'
+import { Menu, Menubar, ScrollArea } from 'base-vui-core'
 import { PhCaretRight } from '@phosphor-icons/vue'
 </script>
 

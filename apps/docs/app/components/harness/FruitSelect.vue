@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Select } from 'base-vui'
+import { Select } from 'base-vui-core'
 
 defineProps<{ label: string }>()
 const model = defineModel<string | null>({ default: null })

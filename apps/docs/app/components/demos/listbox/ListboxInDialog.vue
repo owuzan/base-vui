@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Dialog, Listbox } from 'base-vui'
+import { Dialog, Listbox } from 'base-vui-core'
 import { PhCheck, PhFolderSimple } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 

@@ -1,10 +1,10 @@
 ```ts import
-import { mergeProps, useRender } from 'base-vui'
-import type { UseRenderComponentProps } from 'base-vui'
+import { mergeProps, useRender } from 'base-vui-core'
+import type { UseRenderComponentProps } from 'base-vui-core'
 ```
 
 ```ts anatomy
-import { mergeProps, useRender, type UseRenderComponentProps } from 'base-vui'
+import { mergeProps, useRender, type UseRenderComponentProps } from 'base-vui-core'
 import { defineComponent, type PropType } from 'vue'
 
 export const Badge = defineComponent({
@@ -44,7 +44,7 @@ useRender(() => ({
 ```
 
 ```ts types
-import type { UseRenderComponentProps } from 'base-vui'
+import type { UseRenderComponentProps } from 'base-vui-core'
 
 interface CounterState {
   count: number

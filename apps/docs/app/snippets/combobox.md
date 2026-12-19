@@ -1,5 +1,5 @@
 ```ts import
-import { Combobox } from 'base-vui'
+import { Combobox } from 'base-vui-core'
 ```
 
 ```vue anatomy

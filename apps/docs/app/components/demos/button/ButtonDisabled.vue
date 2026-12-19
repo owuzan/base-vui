@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, Switch } from 'base-vui'
+import { Button, Switch } from 'base-vui-core'
 import { PhArrowCounterClockwise, PhLock, PhRocketLaunch } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 

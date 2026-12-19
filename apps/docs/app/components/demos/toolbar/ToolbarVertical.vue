@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Toggle, ToggleGroup, Toolbar } from 'base-vui'
+import { Toggle, ToggleGroup, Toolbar } from 'base-vui-core'
 import {
   PhArrowCounterClockwise,
   PhCursor,

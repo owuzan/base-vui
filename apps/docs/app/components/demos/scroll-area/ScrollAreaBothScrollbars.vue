@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ScrollArea } from 'base-vui'
+import { ScrollArea } from 'base-vui-core'
 
 const columns = ['Service', 'Region', 'Requests', 'p50', 'p95', 'Errors', 'CPU', 'Memory', 'Owner']
 const services = [

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Dialog, ScrollArea } from 'base-vui'
+import { Dialog, ScrollArea } from 'base-vui-core'
 
 const releases = [
   {

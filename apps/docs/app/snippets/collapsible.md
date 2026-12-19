@@ -1,5 +1,5 @@
 ```ts import
-import { Collapsible } from 'base-vui'
+import { Collapsible } from 'base-vui-core'
 ```
 
 ```vue anatomy

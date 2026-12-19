@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { DirectionProvider, Slider } from 'base-vui'
+import { DirectionProvider, Slider } from 'base-vui-core'
 </script>
 
 <template>

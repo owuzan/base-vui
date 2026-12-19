@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Drawer, ScrollArea, type DrawerSnapPoint } from 'base-vui'
+import { Drawer, ScrollArea, type DrawerSnapPoint } from 'base-vui-core'
 import { ref } from 'vue'
 
 const snapPoints: DrawerSnapPoint[] = ['16rem', 1]

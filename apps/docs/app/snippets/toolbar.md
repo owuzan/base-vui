@@ -1,5 +1,5 @@
 ```ts import
-import { Toolbar } from 'base-vui'
+import { Toolbar } from 'base-vui-core'
 ```
 
 ```vue anatomy

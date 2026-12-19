@@ -6,7 +6,7 @@ import {
   Toggle,
   ToggleGroup,
   type ToggleGroupChangeEventDetails,
-} from 'base-vui'
+} from 'base-vui-core'
 import { PhX } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 import ToastList from '../toast/ToastList.vue'

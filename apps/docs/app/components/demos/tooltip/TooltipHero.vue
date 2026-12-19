@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Toggle, Tooltip } from 'base-vui'
+import { Toggle, Tooltip } from 'base-vui-core'
 import { PhTextB, PhTextItalic, PhTextUnderline } from '@phosphor-icons/vue'
 
 const formats = [

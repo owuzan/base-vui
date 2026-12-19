@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { PhFloppyDisk } from '@phosphor-icons/vue'
-import { mergeProps } from 'base-vui'
+import { mergeProps } from 'base-vui-core'
 import { computed, ref } from 'vue'
 
 const saves = ref(0)

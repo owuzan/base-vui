@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Popover, Separator } from 'base-vui'
+import { Popover, Separator } from 'base-vui-core'
 import { PhShoppingCart } from '@phosphor-icons/vue'
 import { computed } from 'vue'
 

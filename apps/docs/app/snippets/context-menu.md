@@ -1,5 +1,5 @@
 ```ts import
-import { ContextMenu } from 'base-vui'
+import { ContextMenu } from 'base-vui-core'
 ```
 
 ```vue anatomy

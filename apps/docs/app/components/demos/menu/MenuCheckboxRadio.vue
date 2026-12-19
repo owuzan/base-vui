@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Menu, ScrollArea } from 'base-vui'
+import { Menu, ScrollArea } from 'base-vui-core'
 import { PhCaretDown, PhCheck } from '@phosphor-icons/vue'
 import { computed, ref } from 'vue'
 

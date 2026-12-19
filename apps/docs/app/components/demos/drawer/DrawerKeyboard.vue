@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Drawer } from 'base-vui'
+import { Drawer } from 'base-vui-core'
 import { PhPaperPlaneRight } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 

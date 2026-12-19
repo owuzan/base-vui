@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { definePageMeta } from '#imports'
-import { Combobox, createToastManager, Dialog, Menu, Toast } from 'base-vui'
+import { Combobox, createToastManager, Dialog, Menu, Toast } from 'base-vui-core'
 import { ref } from 'vue'
 import FruitSelect from '~/components/harness/FruitSelect.vue'
 import ScenarioToasts from '~/components/harness/ScenarioToasts.vue'

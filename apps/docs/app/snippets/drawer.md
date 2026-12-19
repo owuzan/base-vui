@@ -1,5 +1,5 @@
 ```ts import
-import { Drawer } from 'base-vui'
+import { Drawer } from 'base-vui-core'
 ```
 
 ```vue anatomy

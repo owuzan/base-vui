@@ -41,7 +41,7 @@
 ```
 
 ```ts attribute-names
-import { MenuItemDataAttributes, PopoverPositionerCssVariables } from 'base-vui'
+import { MenuItemDataAttributes, PopoverPositionerCssVariables } from 'base-vui-core'
 
 MenuItemDataAttributes.highlighted // 'data-highlighted'
 PopoverPositionerCssVariables.anchorWidth // '--anchor-width'
@@ -117,7 +117,7 @@ PopoverPositionerCssVariables.anchorWidth // '--anchor-width'
 
 ```vue as
 <script setup lang="ts">
-import { Dialog, Menu } from 'base-vui'
+import { Dialog, Menu } from 'base-vui-core'
 import { RouterLink } from 'vue-router'
 </script>
 

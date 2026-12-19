@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Combobox } from 'base-vui'
+import { Combobox } from 'base-vui-core'
 
 const fruits = ['Apple', 'Banana', 'Cherry']
 </script>

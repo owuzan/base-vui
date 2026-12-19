@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { NavigationMenu, type NavigationMenuRootActions } from 'base-vui'
+import { NavigationMenu, type NavigationMenuRootActions } from 'base-vui-core'
 
 const value = ref<unknown>(null)
 const heldMenu = ref<NavigationMenuRootActions | null>(null)

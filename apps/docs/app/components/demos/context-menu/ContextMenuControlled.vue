@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ContextMenu, ScrollArea, Switch, type ContextMenuOpenChangeDetails } from 'base-vui'
+import { ContextMenu, ScrollArea, Switch, type ContextMenuOpenChangeDetails } from 'base-vui-core'
 import { PhClipboardText, PhCopy, PhScissors } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 

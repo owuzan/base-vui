@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Slider } from 'base-vui'
+import { Slider } from 'base-vui-core'
 </script>
 
 <template>

@@ -1,5 +1,5 @@
 ```ts import
-import { DirectionProvider, useDirection } from 'base-vui'
+import { DirectionProvider, useDirection } from 'base-vui-core'
 ```
 
 ```vue anatomy
@@ -14,7 +14,7 @@ import { DirectionProvider, useDirection } from 'base-vui'
 
 ```vue use-direction
 <script setup lang="ts">
-import { Popover, useDirection } from 'base-vui'
+import { Popover, useDirection } from 'base-vui-core'
 
 const direction = useDirection()
 </script>

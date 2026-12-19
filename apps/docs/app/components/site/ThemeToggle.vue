@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { PhCheck, PhDesktop, PhMoon, PhSun } from '@phosphor-icons/vue'
-import { Menu } from 'base-vui'
+import { Menu } from 'base-vui-core'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { THEME_KEY, type ThemePreference } from '~/utils/theme'
 

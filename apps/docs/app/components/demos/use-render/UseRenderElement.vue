@@ -1,5 +1,5 @@
 <script lang="ts">
-import { useRender, type UseRenderComponentProps } from 'base-vui'
+import { useRender, type UseRenderComponentProps } from 'base-vui-core'
 import { defineComponent, type PropType } from 'vue'
 
 const Text = defineComponent({

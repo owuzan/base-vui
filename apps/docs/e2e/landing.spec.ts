@@ -79,6 +79,6 @@ test.describe('landing page', () => {
     await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
     await press(page.getByRole('button', { name: 'Copy install command' }))
     await expect(page.getByRole('button', { name: 'Copied' })).toBeVisible()
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('pnpm add base-vui')
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('pnpm add base-vui-core')
   })
 })

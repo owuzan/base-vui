@@ -1,5 +1,5 @@
 ```ts import
-import { PasswordField } from 'base-vui'
+import { PasswordField } from 'base-vui-core'
 ```
 
 ```vue anatomy

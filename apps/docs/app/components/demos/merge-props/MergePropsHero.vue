@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { PhHeart, PhLock, PhLockOpen } from '@phosphor-icons/vue'
-import { mergeProps, Toggle, type BaseUIEvent } from 'base-vui'
+import { mergeProps, Toggle, type BaseUIEvent } from 'base-vui-core'
 import { defineComponent, h, ref } from 'vue'
 
 const locked = ref(true)

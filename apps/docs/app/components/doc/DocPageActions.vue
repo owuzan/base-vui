@@ -8,7 +8,7 @@ import {
   PhSparkle,
   PhWarningCircle,
 } from '@phosphor-icons/vue'
-import { Menu } from 'base-vui'
+import { Menu } from 'base-vui-core'
 import { computed, onBeforeUnmount, ref } from 'vue'
 import { useSiteUrl } from '~/composables/usePageSeo'
 

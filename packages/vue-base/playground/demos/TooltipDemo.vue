@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Tooltip } from 'base-vui'
+import { Tooltip } from 'base-vui-core'
 
 const disabled = ref(false)
 const tools = ['Bold', 'Italic', 'Underline']

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useRoute } from '#imports'
-import { Drawer } from 'base-vui'
+import { Drawer } from 'base-vui-core'
 import { PhArrowUpRight, PhGithubLogo, PhList, PhPackage, PhX } from '@phosphor-icons/vue'
 import { ref, watch } from 'vue'
 import { site } from '~/site'

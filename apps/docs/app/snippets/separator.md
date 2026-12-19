@@ -1,5 +1,5 @@
 ```ts import
-import { Separator } from 'base-vui'
+import { Separator } from 'base-vui-core'
 ```
 
 ```vue anatomy

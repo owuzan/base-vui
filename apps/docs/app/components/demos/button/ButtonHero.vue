@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button } from 'base-vui'
+import { Button } from 'base-vui-core'
 import { PhDotsThree, PhEye, PhRocketLaunch } from '@phosphor-icons/vue'
 </script>
 

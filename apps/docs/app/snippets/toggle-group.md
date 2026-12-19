@@ -1,5 +1,5 @@
 ```ts import
-import { Toggle, ToggleGroup } from 'base-vui'
+import { Toggle, ToggleGroup } from 'base-vui-core'
 ```
 
 ```vue anatomy

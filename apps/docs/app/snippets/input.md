@@ -1,5 +1,5 @@
 ```ts import
-import { Input } from 'base-vui'
+import { Input } from 'base-vui-core'
 ```
 
 ```vue anatomy

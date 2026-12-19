@@ -256,7 +256,7 @@ const toc = [
     <section class="prose">
       <DocHeading id="checklist">Checklist</DocHeading>
       <ul>
-        <li>Import parts from <code>base-vui</code>; no module or plugin is needed.</li>
+        <li>Import parts from <code>base-vui-core</code>; no module or plugin is needed.</li>
         <li>Pass <code>items</code> to Select so its value renders as a label.</li>
         <li>
           Set <code>locale</code> on components that format numbers when the server and the browser

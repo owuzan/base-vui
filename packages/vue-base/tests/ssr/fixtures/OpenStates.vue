@@ -17,7 +17,7 @@ import {
   Toast,
   Tooltip,
   useToastManager,
-} from 'base-vui'
+} from 'base-vui-core'
 import { defineComponent, h } from 'vue'
 
 const toastManager = createToastManager()

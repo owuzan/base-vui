@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { navigateTo } from '#imports'
-import { Autocomplete, Dialog } from 'base-vui'
+import { Autocomplete, Dialog } from 'base-vui-core'
 import { PhMagnifyingGlass } from '@phosphor-icons/vue'
 import type { SearchResult } from './SearchResultItem.vue'
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'

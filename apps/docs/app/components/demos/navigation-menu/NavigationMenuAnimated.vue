@@ -3,7 +3,7 @@ import {
   NavigationMenu,
   type NavigationMenuChangeEventDetails,
   type NavigationMenuRootActions,
-} from 'base-vui'
+} from 'base-vui-core'
 import { PhCaretDown } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 

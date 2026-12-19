@@ -1,5 +1,5 @@
 <script lang="ts">
-import { mergeProps, useRender } from 'base-vui'
+import { mergeProps, useRender } from 'base-vui-core'
 import { defineComponent, shallowRef } from 'vue'
 
 const AutoGrowTextarea = defineComponent({

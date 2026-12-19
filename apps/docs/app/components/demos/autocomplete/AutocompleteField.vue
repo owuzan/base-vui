@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Autocomplete, Field, Form } from 'base-vui'
+import { Autocomplete, Field, Form } from 'base-vui-core'
 import { ref } from 'vue'
 
 const cities = ['Amsterdam', 'Barcelona', 'Berlin', 'Lisbon', 'London', 'Paris', 'Prague', 'Vienna']

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Tabs } from 'base-vui'
+import { Tabs } from 'base-vui-core'
 
 const value = ref<unknown>('overview')
 const tabs = [

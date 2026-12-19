@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AlertDialog } from 'base-vui'
+import { AlertDialog } from 'base-vui-core'
 import { computed, ref, useTemplateRef } from 'vue'
 
 const repository = 'acme/storefront'

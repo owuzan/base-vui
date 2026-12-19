@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { PhLockSimple, PhX } from '@phosphor-icons/vue'
-import { mergeProps, useRender, type BaseUIEvent } from 'base-vui'
+import { mergeProps, useRender, type BaseUIEvent } from 'base-vui-core'
 import { defineComponent, ref } from 'vue'
 
 const RemovableTag = defineComponent({

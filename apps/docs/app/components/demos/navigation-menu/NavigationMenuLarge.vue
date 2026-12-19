@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { NavigationMenu, ScrollArea } from 'base-vui'
+import { NavigationMenu, ScrollArea } from 'base-vui-core'
 import { PhCaretDown } from '@phosphor-icons/vue'
 
 const groups = [

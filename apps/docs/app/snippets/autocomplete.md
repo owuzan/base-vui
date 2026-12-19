@@ -1,5 +1,5 @@
 ```ts import
-import { Autocomplete } from 'base-vui'
+import { Autocomplete } from 'base-vui-core'
 ```
 
 ```vue anatomy
@@ -38,7 +38,7 @@ import { Autocomplete } from 'base-vui'
 
 ```vue items
 <script setup lang="ts">
-import { Autocomplete } from 'base-vui'
+import { Autocomplete } from 'base-vui-core'
 
 const tags = [
   { id: 't1', value: 'feature' },

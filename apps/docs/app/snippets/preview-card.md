@@ -1,5 +1,5 @@
 ```ts import
-import { PreviewCard } from 'base-vui'
+import { PreviewCard } from 'base-vui-core'
 ```
 
 ```vue anatomy

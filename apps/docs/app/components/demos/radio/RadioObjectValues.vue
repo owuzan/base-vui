@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Radio, RadioGroup } from 'base-vui'
+import { Radio, RadioGroup } from 'base-vui-core'
 import { shallowRef } from 'vue'
 
 interface Plan {

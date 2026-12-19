@@ -2,7 +2,7 @@
 
 Repo: [github.com/owuzan/base-vui](https://github.com/owuzan/base-vui) (public). İki çıktı üretir:
 
-- `packages/vue-base`: npm'e yayınlanan kütüphane ([`base-vui`](https://www.npmjs.com/package/base-vui)).
+- `packages/vue-base`: npm'e yayınlanan kütüphane ([`base-vui-core`](https://www.npmjs.com/package/base-vui-core); kütüphanenin adı base-vui, npm paket adı base-vui-core).
 - `apps/docs`: Nuxt 4 dokümantasyon sitesi. `nuxt generate` ile tamamen statik üretilir (`nitro.preset: 'static'`) ve Cloudflare Pages'te [base-vui.dev](https://base-vui.dev) adresinde yayınlanır.
 
 Hepsi ücretsiz katmanlarda çalışır: Cloudflare Pages (ayda 500 build, sınırsız istek ve bant genişliği), GitHub Actions (public repolarda ücretsiz) ve npm (public paketler ücretsiz).
@@ -87,4 +87,4 @@ Paket npm'de oluştuktan sonra token'a gerek kalmaz:
    - paketi derleyip npm'e provenance ile yayınlar (`-` içeren sürümler, ör. `v0.2.0-beta.1`, `next` dist-tag'i ile),
    - changelog bölümünü not olarak kullanıp GitHub Release oluşturur.
 
-Paket adını değiştirmek için: `node scripts/rename-package.mjs @yeni/ad` ve ardından `pnpm install`.
+Paket adını değiştirmek için: `node scripts/rename-package.mjs @yeni/ad` ve ardından `pnpm install`. Betik yalnızca paket kimliğini (import'lar, kurulum komutları, npm URL'leri, workspace bağımlılığı, alias'lar) değiştirir; site adı, base-vui.dev alan adı ve GitHub repo adresi olduğu gibi kalır. Paketi kasteden düz metinleri (ör. "published to npm as") sonra `git grep` ile elle kontrol edin.

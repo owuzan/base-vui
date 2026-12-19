@@ -2,7 +2,7 @@
 
 Source: https://base-ui.com/react/utils/use-render (fetched 2026-12-18).
 
-`useRender(params)` (`src/internal/primitive/useRender.ts`, exported from `base-vui`) returns a render function to return from `setup`. Pass `params` as a getter so props, state and attrs are read reactively on every render:
+`useRender(params)` (`src/internal/primitive/useRender.ts`, exported from `base-vui-core`) returns a render function to return from `setup`. Pass `params` as a getter so props, state and attrs are read reactively on every render:
 
 ```ts
 const Counter = defineComponent({

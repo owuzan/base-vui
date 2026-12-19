@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Dialog, NumberField } from 'base-vui'
+import { Dialog, NumberField } from 'base-vui-core'
 import { PhArrowsHorizontal, PhMinus, PhPlus } from '@phosphor-icons/vue'
 import { ref, useId } from 'vue'
 

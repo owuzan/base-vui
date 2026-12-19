@@ -1,5 +1,5 @@
 ```ts import
-import { AlertDialog } from 'base-vui'
+import { AlertDialog } from 'base-vui-core'
 ```
 
 ```vue anatomy

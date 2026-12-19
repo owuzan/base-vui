@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Collapsible } from 'base-vui'
+import { Collapsible } from 'base-vui-core'
 import { PhChartBar, PhGear, PhHouse, PhSidebarSimple, PhUsers } from '@phosphor-icons/vue'
 
 const links = [

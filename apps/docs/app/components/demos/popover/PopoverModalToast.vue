@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { createToastManager, Popover, Toast } from 'base-vui'
+import { createToastManager, Popover, Toast } from 'base-vui-core'
 import { PhCopy, PhShareFat, PhX } from '@phosphor-icons/vue'
 import ToastList from '../toast/ToastList.vue'
 

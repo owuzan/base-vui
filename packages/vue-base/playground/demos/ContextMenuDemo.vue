@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { ContextMenu } from 'base-vui'
+import { ContextMenu } from 'base-vui-core'
 
 const log = ref('')
 const wrap = ref(false)

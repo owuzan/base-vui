@@ -50,7 +50,7 @@ const og = `<style>${base}
   <div class="brand">${mark(40)} base-vui</div>
   <h1>Headless Vue&nbsp;3 components</h1>
   <p>Unstyled, accessible and server-rendered.<br />Base UI's API, in Vue.</p>
-  <div class="install"><span>$</span> npm i base-vui</div>
+  <div class="install"><span>$</span> npm i base-vui-core</div>
 </div>
 <div class="trigger">Dialog <i class="chev"></i></div>
 <div class="popup">

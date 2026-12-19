@@ -10,7 +10,7 @@
 
 ```vue dialog
 <script setup lang="ts">
-import { Dialog } from 'base-vui'
+import { Dialog } from 'base-vui-core'
 import { useTemplateRef } from 'vue'
 
 const nameInput = useTemplateRef<HTMLInputElement>('name-input')

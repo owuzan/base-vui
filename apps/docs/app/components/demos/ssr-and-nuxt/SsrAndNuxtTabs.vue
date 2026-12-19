@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Tabs } from 'base-vui'
+import { Tabs } from 'base-vui-core'
 
 const tabs = [
   {

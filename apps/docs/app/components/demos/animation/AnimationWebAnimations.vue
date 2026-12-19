@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Popover } from 'base-vui'
+import { Popover } from 'base-vui-core'
 import { PhBell } from '@phosphor-icons/vue'
 import { ref, useTemplateRef, watch, type ComponentPublicInstance } from 'vue'
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AlertDialog, Toggle, type ToggleChangeEventDetails } from 'base-vui'
+import { AlertDialog, Toggle, type ToggleChangeEventDetails } from 'base-vui-core'
 import { PhGlobeHemisphereWest } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 

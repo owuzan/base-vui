@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Slider } from 'base-vui'
+import { Slider } from 'base-vui-core'
 import { ref } from 'vue'
 
 const price = ref([120, 360])

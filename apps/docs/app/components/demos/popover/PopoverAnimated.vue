@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Meter, Popover } from 'base-vui'
+import { Meter, Popover } from 'base-vui-core'
 import { PhCloud, PhKeyboard, PhUser } from '@phosphor-icons/vue'
 
 type Panel = 'account' | 'storage' | 'shortcuts'

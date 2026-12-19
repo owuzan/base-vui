@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Switch } from 'base-vui'
+import { Switch } from 'base-vui-core'
 import { PhMoon, PhSun } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Switch, Toolbar } from 'base-vui'
+import { Switch, Toolbar } from 'base-vui-core'
 import { PhCopy, PhLink, PhPaperclip, PhTextB, PhTextItalic } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 

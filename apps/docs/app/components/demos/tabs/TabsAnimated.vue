@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Tabs } from 'base-vui'
+import { Tabs } from 'base-vui-core'
 
 const plans = [
   { value: 'hobby', label: 'Hobby', price: '$0', features: ['1 project', 'Community support'] },

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { OTPField } from 'base-vui'
+import { OTPField } from 'base-vui-core'
 import { PhMinus } from '@phosphor-icons/vue'
 import { useId } from 'vue'
 

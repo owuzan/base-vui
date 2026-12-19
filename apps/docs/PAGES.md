@@ -36,7 +36,7 @@ Use `<code>` inside `.prose` text and `<code class="inline-code">` in example ca
 
 ## Demos
 
-- One self-contained SFC per demo, `<script setup lang="ts">`, importing parts from `base-vui` and icons from `@phosphor-icons/vue`. The file is shown verbatim in the Template tab, so write it as code a reader would copy: no docs-only wrappers, no comments explaining the docs site, realistic labels and data.
+- One self-contained SFC per demo, `<script setup lang="ts">`, importing parts from `base-vui-core` and icons from `@phosphor-icons/vue`. The file is shown verbatim in the Template tab, so write it as code a reader would copy: no docs-only wrappers, no comments explaining the docs site, realistic labels and data.
 - Style only with classes from the site stylesheets; never `<style>` blocks or inline styles. The CSS tab is extracted from the stylesheets: a rule is shown when every class in its selector appears in the demo's `class="..."` attributes (static attributes only, so avoid `:class` for styling hooks). `[data-variant|size|shape='x']` rules need the literal attribute in the template.
 - Reuse the shared primitives from `ui.css` before writing your own: `.button` (neutral by default; `data-variant`: primary, ghost, outline, destructive; `data-size`: sm, lg; `data-shape="square"`; tinted while `data-popup-open`), `.input` (also on a `textarea`), `.input-group` with `.input-group-icon`, `.input-group-control` and `.input-group-action`, `.field`, `.field-label`, `.field-description`, `.field-error`, `.checkbox` / `.checkbox-indicator`, `.radio` / `.radio-indicator`, `.positioner`, `.popup`, `.popup-arrow`, `.popup-item` (with `.popup-item-icon`, `.popup-shortcut`, `data-variant="danger"`), `.popup-item-indicator`, `.popup-group-label`, `.popup-separator`, `.tooltip-popup` / `.tooltip-arrow` / `.tooltip-shortcut`, `.dialog-*` (nested dialogs dim themselves; `.dialog-scroll` with `.dialog-scroll-area`, `.dialog-scroll-viewport` and `.dialog-scroll-content` scrolls the body between a fixed header and footer), `.drawer-*`, `.tabs-list` / `.tab` / `.tabs-indicator`, `.switch`, `.scroll-area`, `.scrollbar`, `.scrollbar-thumb`, `.badge`, `.kbd`, plus `.demo-form` and `.demo-readout` from `docs.css`.
 - Component-specific rules go in `components/<slug>.css`, every class prefixed with the slug (`.number-field-input`, `.tooltip-popup`), keyed on the data attributes and CSS variables the parts expose. Use the Kumo tokens from `tokens.css` (`--color-kumo-*`, `--text-color-kumo-*`, `--radius-*`, `--shadow-*`, `--duration`, `--ease-out`); both themes must work, so never hard-code colors.
@@ -53,7 +53,7 @@ A good example set covers, in this order when they apply: the default (hero), co
 
 ````md
 ```ts import
-import { NumberField } from 'base-vui'
+import { NumberField } from 'base-vui-core'
 ```
 
 ```vue anatomy

@@ -3,16 +3,16 @@
 Unstyled, accessible Vue 3 components: an unofficial Vue port of [Base UI](https://base-ui.com) with the same parts, data attributes and CSS variables. Server rendering and hydration work in Nuxt and Vite SSR.
 
 - Documentation: [base-vui.dev](https://base-vui.dev)
-- npm: [base-vui](https://www.npmjs.com/package/base-vui)
+- npm: [base-vui-core](https://www.npmjs.com/package/base-vui-core)
 - Changelog: [CHANGELOG.md](CHANGELOG.md)
 
 ```sh
-npm install base-vui
+npm install base-vui-core
 ```
 
 ```vue
 <script setup lang="ts">
-import { Popover } from 'base-vui'
+import { Popover } from 'base-vui-core'
 </script>
 
 <template>
@@ -31,7 +31,7 @@ import { Popover } from 'base-vui'
 
 | Path                | Contents                                                   |
 | ------------------- | ---------------------------------------------------------- |
-| `packages/vue-base` | the library, published to npm as `base-vui`                |
+| `packages/vue-base` | the library, published to npm as `base-vui-core`           |
 | `apps/docs`         | the documentation site (Nuxt 4, prerendered, base-vui.dev) |
 | `docs/DEPLOY.md`    | Cloudflare Pages, npm and release setup (Turkish)          |
 | `CONVENTIONS.md`    | architecture, component API rules and testing conventions  |

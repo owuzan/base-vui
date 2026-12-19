@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Avatar, ScrollArea } from 'base-vui'
+import { Avatar, ScrollArea } from 'base-vui-core'
 
 const people = [
   { name: 'Maya Collins', role: 'Engineering lead', initials: 'MC', photo: '/avatars/maya.jpg' },

@@ -1,5 +1,5 @@
 ```ts import
-import { OTPField } from 'base-vui'
+import { OTPField } from 'base-vui-core'
 ```
 
 ```vue anatomy

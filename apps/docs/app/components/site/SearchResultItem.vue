@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Autocomplete } from 'base-vui'
+import { Autocomplete } from 'base-vui-core'
 import { PhFileText, PhHash } from '@phosphor-icons/vue'
 
 export interface SearchResult {

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CSPProvider, Tabs } from 'base-vui'
+import { CSPProvider, Tabs } from 'base-vui-core'
 
 const nonce = 'r4Nd0m-PeR-ReQuEsT'
 

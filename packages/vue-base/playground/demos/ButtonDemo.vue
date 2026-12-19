@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Button } from 'base-vui'
+import { Button } from 'base-vui-core'
 
 const count = ref(0)
 </script>

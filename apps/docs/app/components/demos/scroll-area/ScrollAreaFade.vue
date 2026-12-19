@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ScrollArea } from 'base-vui'
+import { ScrollArea } from 'base-vui-core'
 
 const activity = [
   { who: 'Maya', what: 'deployed checkout to production', when: '2 min ago' },

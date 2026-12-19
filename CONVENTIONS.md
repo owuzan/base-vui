@@ -12,7 +12,7 @@ Headless Vue 3 port of [Base UI](https://base-ui.com). Same component set, same 
 ## Repository
 
 ```
-packages/vue-base/          the library, published to npm as base-vui
+packages/vue-base/          the library, published to npm as base-vui-core
 apps/docs/                  Nuxt 4 docs site consuming the package via workspace:*; SSR harness under /harness
 docs/DEPLOY.md              Cloudflare Pages, npm token and release steps (Turkish)
 .github/workflows/          ci.yml (push/PR) and release.yml (tag v*)
@@ -39,7 +39,7 @@ src/
 tests/setup.ts              global setup: parks the pointer before every test
 tests/integration/          cross-component scenarios (nesting, layering, toast + dialog...)
   setup.ts                  shared harness (not a test file): renderScenario() registers every
-                            public part from 'base-vui' as <NamespacePart>, e.g. <DialogPopup>
+                            public part from 'base-vui-core' as <NamespacePart>, e.g. <DialogPopup>
 tests/ssr/                  render.node.test.ts (renderToString in Node, `ssr` project) and
                             hydration.test.ts (server HTML hydrated in Chromium); fixtures are every
                             playground demo plus tests/ssr/fixtures/*.vue

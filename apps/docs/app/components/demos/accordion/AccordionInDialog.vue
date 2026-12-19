@@ -1,5 +1,13 @@
 <script setup lang="ts">
-import { Accordion, createToastManager, Dialog, ScrollArea, Select, Switch, Toast } from 'base-vui'
+import {
+  Accordion,
+  createToastManager,
+  Dialog,
+  ScrollArea,
+  Select,
+  Switch,
+  Toast,
+} from 'base-vui-core'
 import { PhCaretDown, PhCaretUpDown, PhCheck, PhX } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 import ToastList from '../toast/ToastList.vue'

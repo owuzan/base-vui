@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Avatar } from 'base-vui'
+import { Avatar } from 'base-vui-core'
 import { PhUser } from '@phosphor-icons/vue'
 </script>
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Radio, RadioGroup } from 'base-vui'
+import { Radio, RadioGroup } from 'base-vui-core'
 import { PhDesktop, PhMoon, PhSun } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 

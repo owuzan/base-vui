@@ -263,7 +263,7 @@ const types = [
       </ApiSection>
 
       <ApiSection id="api-types" title="Types" kind="type" :rows="types" caption="useRender types">
-        Exported from <code class="inline-code">base-vui</code>.
+        Exported from <code class="inline-code">base-vui-core</code>.
       </ApiSection>
     </section>
   </DocPage>

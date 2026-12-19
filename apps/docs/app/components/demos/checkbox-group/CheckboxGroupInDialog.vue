@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Checkbox, CheckboxGroup, createToastManager, Dialog, Toast } from 'base-vui'
+import { Checkbox, CheckboxGroup, createToastManager, Dialog, Toast } from 'base-vui-core'
 import { PhCheck, PhMinus, PhX } from '@phosphor-icons/vue'
 import { ref, useId } from 'vue'
 import ToastList from '../toast/ToastList.vue'

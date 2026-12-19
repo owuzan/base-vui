@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Accordion, type AccordionRootChangeEventDetails } from 'base-vui'
+import { Accordion, type AccordionRootChangeEventDetails } from 'base-vui-core'
 import { PhCaretDown } from '@phosphor-icons/vue'
 import { computed, ref } from 'vue'
 

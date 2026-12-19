@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { CSPProvider, Field, Form, PasswordField } from 'base-vui'
+import { CSPProvider, Field, Form, PasswordField } from 'base-vui-core'
 
 const password = ref('')
 const revealed = ref(false)

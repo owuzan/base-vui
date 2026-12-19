@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Field, Form, OTPField, type FormErrors } from 'base-vui'
+import { Field, Form, OTPField, type FormErrors } from 'base-vui-core'
 import { ref } from 'vue'
 
 const errors = ref<FormErrors>({})

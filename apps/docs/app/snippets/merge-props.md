@@ -1,10 +1,10 @@
 ```ts import
-import { mergeProps, mergePropsN, type BaseUIEvent } from 'base-vui'
+import { mergeProps, mergePropsN, type BaseUIEvent } from 'base-vui-core'
 ```
 
 ```vue usage
 <script setup lang="ts">
-import { mergeProps, Toggle, type BaseUIEvent } from 'base-vui'
+import { mergeProps, Toggle, type BaseUIEvent } from 'base-vui-core'
 import { defineComponent, h, ref } from 'vue'
 
 const readOnly = ref(false)

@@ -82,7 +82,7 @@
 
 ```vue manual-unmount
 <script setup lang="ts">
-import { Dialog, type DialogOpenChangeDetails, type DialogRootActions } from 'base-vui'
+import { Dialog, type DialogOpenChangeDetails, type DialogRootActions } from 'base-vui-core'
 import { useTemplateRef } from 'vue'
 
 const dialog = useTemplateRef<DialogRootActions>('dialog')

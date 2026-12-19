@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Autocomplete, ScrollArea } from 'base-vui'
+import { Autocomplete, ScrollArea } from 'base-vui-core'
 import { PhMagnifyingGlass, PhSpinnerGap, PhX } from '@phosphor-icons/vue'
 import { computed, onWatcherCleanup, ref, shallowRef, watch } from 'vue'
 

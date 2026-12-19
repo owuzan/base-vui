@@ -2,7 +2,7 @@
 
 Source: https://base-ui.com/react/utils/merge-props (fetched 2026-12-18).
 
-Public `mergeProps` (exported from `base-vui`) is `mergeBaseUIProps` in `src/utils/mergeProps.ts`. Components keep using the internal `mergeProps` from `src/utils` (Vue order: handlers run left to right, `undefined` never overrides).
+Public `mergeProps` (exported from `base-vui-core`) is `mergeBaseUIProps` in `src/utils/mergeProps.ts`. Components keep using the internal `mergeProps` from `src/utils` (Vue order: handlers run left to right, `undefined` never overrides).
 
 | item                                          | Base UI                                       | base-vui                                                                                      | status          |
 | --------------------------------------------- | --------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------- |

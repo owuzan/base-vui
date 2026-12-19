@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Toggle, ToggleGroup, Tooltip } from 'base-vui'
+import { Toggle, ToggleGroup, Tooltip } from 'base-vui-core'
 import { PhChatCircle, PhCursor, PhHand, PhPencilSimple } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 

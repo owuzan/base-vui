@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CSPProvider, PasswordField, ScrollArea } from 'base-vui'
+import { CSPProvider, PasswordField, ScrollArea } from 'base-vui-core'
 import { PhDesktop, PhDeviceMobile, PhEye, PhEyeSlash } from '@phosphor-icons/vue'
 import { useId } from 'vue'
 

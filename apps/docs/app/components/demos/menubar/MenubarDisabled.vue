@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Menu, Menubar, ScrollArea, Switch } from 'base-vui'
+import { Menu, Menubar, ScrollArea, Switch } from 'base-vui-core'
 import { ref } from 'vue'
 
 const locked = ref(false)

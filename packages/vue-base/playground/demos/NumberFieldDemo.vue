@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Field, NumberField } from 'base-vui'
+import { Field, NumberField } from 'base-vui-core'
 
 const amount = ref<number | null>(100)
 const committed = ref<number | null>(100)

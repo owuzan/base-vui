@@ -1,5 +1,14 @@
 <script setup lang="ts">
-import { Field, Fieldset, Form, Radio, RadioGroup, Select, Switch, type FormErrors } from 'base-vui'
+import {
+  Field,
+  Fieldset,
+  Form,
+  Radio,
+  RadioGroup,
+  Select,
+  Switch,
+  type FormErrors,
+} from 'base-vui-core'
 import { PhCaretUpDown, PhCheck } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 

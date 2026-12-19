@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Dialog } from 'base-vui'
+import { Dialog } from 'base-vui-core'
 
 const controlledOpen = ref(false)
 const lastReason = ref('')

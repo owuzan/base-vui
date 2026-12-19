@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AlertDialog, Switch, type SwitchRootChangeEventDetails } from 'base-vui'
+import { AlertDialog, Switch, type SwitchRootChangeEventDetails } from 'base-vui-core'
 import { ref } from 'vue'
 
 const publicAccess = ref(true)

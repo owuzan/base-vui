@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { createSSRApp, defineComponent, h, renderSlot } from 'vue'
 import { renderToString } from 'vue/server-renderer'
-import { Checkbox, Switch, Toast, createToastManager, useRender } from 'base-vui'
+import { Checkbox, Switch, Toast, createToastManager, useRender } from 'base-vui-core'
 import { Primitive } from '../../src/internal/primitive'
 import { renderFixture } from './entry-server'
 import { fixtureNames } from './fixtures'

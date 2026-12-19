@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Progress } from 'base-vui'
+import { Progress } from 'base-vui-core'
 
 const totalSteps = 5
 </script>

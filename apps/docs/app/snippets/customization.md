@@ -1,6 +1,6 @@
 ```vue events
 <script setup lang="ts">
-import { Popover, type PopoverOpenChangeDetails } from 'base-vui'
+import { Popover, type PopoverOpenChangeDetails } from 'base-vui-core'
 
 function onOpenChange(open: boolean, details: PopoverOpenChangeDetails) {
   console.log(open, details.reason, details.event, details.trigger)
@@ -80,7 +80,7 @@ function onKeydown(event: KeyboardEvent) {
 
 ```vue prevent-handler
 <script setup lang="ts">
-import { mergeProps, NumberField, type BaseUIEvent } from 'base-vui'
+import { mergeProps, NumberField, type BaseUIEvent } from 'base-vui-core'
 import { defineComponent, h } from 'vue'
 
 // Runs before the input's own paste handler and skips it for long pastes.

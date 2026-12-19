@@ -1,6 +1,6 @@
 <script lang="ts">
 import { defineComponent, h, ref, type PropType } from 'vue'
-import { mergeProps, useRender, type BaseUIEvent, type UseRenderRenderProp } from 'base-vui'
+import { mergeProps, useRender, type BaseUIEvent, type UseRenderRenderProp } from 'base-vui-core'
 
 interface CounterState {
   odd: boolean

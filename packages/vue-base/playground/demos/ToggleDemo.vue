@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Toggle } from 'base-vui'
+import { Toggle } from 'base-vui-core'
 
 const starred = ref(false)
 </script>

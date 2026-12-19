@@ -1,5 +1,5 @@
 ```ts import
-import { Radio, RadioGroup } from 'base-vui'
+import { Radio, RadioGroup } from 'base-vui-core'
 ```
 
 ```vue anatomy

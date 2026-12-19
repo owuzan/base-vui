@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Field, Form, type FormErrors, type FormValues } from 'base-vui'
+import { Field, Form, type FormErrors, type FormValues } from 'base-vui-core'
 
 interface SignupValues extends FormValues {
   username: string

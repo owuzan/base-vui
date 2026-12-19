@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Meter, Select } from 'base-vui'
+import { Meter, Select } from 'base-vui-core'
 import { PhCaretUpDown, PhCheck } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 

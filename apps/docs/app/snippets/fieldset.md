@@ -1,5 +1,5 @@
 ```ts import
-import { Fieldset } from 'base-vui'
+import { Fieldset } from 'base-vui-core'
 ```
 
 ```vue anatomy

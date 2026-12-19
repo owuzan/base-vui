@@ -1,5 +1,5 @@
 {
-  "name": "base-vui",
+  "name": "base-vui-core",
   "version": "0.1.0",
   "type": "module",
   "description": "Unofficial Vue port of Base UI: unstyled, accessible Vue 3 components",

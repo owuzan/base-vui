@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Autocomplete, Combobox } from 'base-vui'
+import { Autocomplete, Combobox } from 'base-vui-core'
 
 const fruits = ['Apple', 'Banana']
 </script>

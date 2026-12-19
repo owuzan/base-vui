@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Tooltip } from 'base-vui'
+import { Tooltip } from 'base-vui-core'
 
 interface Member {
   id: string

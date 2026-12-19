@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Accordion } from 'base-vui'
+import { Accordion } from 'base-vui-core'
 import { PhCaretDown } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 

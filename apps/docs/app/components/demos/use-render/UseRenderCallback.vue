@@ -1,5 +1,5 @@
 <script lang="ts">
-import { mergeProps, useRender, type UseRenderComponentProps } from 'base-vui'
+import { mergeProps, useRender, type UseRenderComponentProps } from 'base-vui-core'
 import { defineComponent, ref, type PropType, type SlotsType } from 'vue'
 
 interface CounterState {
@@ -27,7 +27,7 @@ const Counter = defineComponent({
 </script>
 
 <script setup lang="ts">
-import type { UseRenderRenderProp } from 'base-vui'
+import type { UseRenderRenderProp } from 'base-vui-core'
 import { PhThumbsDown, PhThumbsUp } from '@phosphor-icons/vue'
 import { h } from 'vue'
 

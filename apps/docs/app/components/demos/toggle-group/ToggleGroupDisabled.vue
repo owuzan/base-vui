@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Switch, Toggle, ToggleGroup } from 'base-vui'
+import { Switch, Toggle, ToggleGroup } from 'base-vui-core'
 import { ref } from 'vue'
 
 const automatic = ref(false)

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Drawer } from 'base-vui'
+import { Drawer } from 'base-vui-core'
 
 const people = [
   { initials: 'AK', name: 'Ada Kaya', role: 'Owner' },

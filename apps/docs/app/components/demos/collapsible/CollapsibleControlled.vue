@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Collapsible } from 'base-vui'
+import { Collapsible } from 'base-vui-core'
 import { PhCaretRight } from '@phosphor-icons/vue'
 import { nextTick, ref, useTemplateRef } from 'vue'
 

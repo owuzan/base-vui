@@ -1,6 +1,6 @@
 ```vue as
 <script setup lang="ts">
-import { Accordion, Menu } from 'base-vui'
+import { Accordion, Menu } from 'base-vui-core'
 import { RouterLink } from 'vue-router'
 </script>
 
@@ -68,7 +68,7 @@ defineProps<{ variant?: 'primary' | 'ghost' }>()
 ```vue wrapper
 <!-- AppTooltip.vue -->
 <script setup lang="ts">
-import { Tooltip, type TooltipRootProps } from 'base-vui'
+import { Tooltip, type TooltipRootProps } from 'base-vui-core'
 
 // `@vue-ignore` keeps the part's props out of the runtime props, so they fall through.
 interface Props extends /* @vue-ignore */ TooltipRootProps {
@@ -104,7 +104,7 @@ defineProps<Props>()
 ```vue wrapper-model
 <!-- AppDialog.vue -->
 <script setup lang="ts">
-import { Dialog } from 'base-vui'
+import { Dialog } from 'base-vui-core'
 
 defineProps<{ title: string }>()
 // No default: while the parent passes no v-model, the dialog stays uncontrolled.
@@ -137,7 +137,7 @@ const props = withDefaults(defineProps<{ open?: boolean; disabled?: boolean }>()
 
 ```vue template-ref
 <script setup lang="ts">
-import { Dialog, type DialogRootActions } from 'base-vui'
+import { Dialog, type DialogRootActions } from 'base-vui-core'
 import { useTemplateRef } from 'vue'
 
 const dialog = useTemplateRef<DialogRootActions>('dialog')
@@ -155,7 +155,7 @@ async function save() {
 
 ```vue actions-ref
 <script setup lang="ts">
-import { Popover, type PopoverRootActions } from 'base-vui'
+import { Popover, type PopoverRootActions } from 'base-vui-core'
 import { shallowRef } from 'vue'
 
 const actions = shallowRef<PopoverRootActions | null>(null)
@@ -170,7 +170,7 @@ const actions = shallowRef<PopoverRootActions | null>(null)
 
 ```vue handle
 <script setup lang="ts">
-import { Dialog } from 'base-vui'
+import { Dialog } from 'base-vui-core'
 
 const editDialog = Dialog.createHandle<{ id: string }>()
 </script>

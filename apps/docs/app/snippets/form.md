@@ -1,5 +1,5 @@
 ```ts import
-import { Field, Form } from 'base-vui'
+import { Field, Form } from 'base-vui-core'
 ```
 
 ```vue anatomy
@@ -32,7 +32,7 @@ import { Field, Form } from 'base-vui'
 
 ```vue errors
 <script setup lang="ts">
-import { Field, Form, type FormErrors } from 'base-vui'
+import { Field, Form, type FormErrors } from 'base-vui-core'
 import { ref } from 'vue'
 
 const errors = ref<FormErrors>({})

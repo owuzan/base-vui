@@ -1,5 +1,5 @@
 ```ts import
-import { NumberField } from 'base-vui'
+import { NumberField } from 'base-vui-core'
 ```
 
 ```vue anatomy

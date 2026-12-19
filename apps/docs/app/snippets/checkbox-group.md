@@ -1,5 +1,5 @@
 ```ts import
-import { Checkbox, CheckboxGroup } from 'base-vui'
+import { Checkbox, CheckboxGroup } from 'base-vui-core'
 ```
 
 ```vue anatomy

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Radio, RadioGroup, ScrollArea } from 'base-vui'
+import { Radio, RadioGroup, ScrollArea } from 'base-vui-core'
 import { computed, ref } from 'vue'
 
 const timezones = [

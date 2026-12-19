@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Field, Form, type FormActions } from 'base-vui'
+import { Field, Form, type FormActions } from 'base-vui-core'
 import { ref, useTemplateRef } from 'vue'
 
 const form = useTemplateRef<FormActions>('form')

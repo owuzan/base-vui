@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Field } from 'base-vui'
+import { Field } from 'base-vui-core'
 import { PhCheckCircle, PhCircleNotch } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 

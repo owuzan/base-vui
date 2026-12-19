@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { AlertDialog } from 'base-vui'
+import { AlertDialog } from 'base-vui-core'
 
 const deleted = ref(false)
 const fileHandle = AlertDialog.createHandle<string>()

@@ -46,7 +46,7 @@ const isComponent = (value: unknown): value is { __name?: string } =>
  * package itself for single-part components such as `Button` or `CSPProvider`.
  */
 async function resolveScope(component: string) {
-  const library: Library = await import('base-vui')
+  const library: Library = await import('base-vui-core')
   const pascal = component.replace(/(^|-)(\w)/g, (_, __, char: string) => char.toUpperCase())
   const key = Object.keys(library).find((name) => name.toLowerCase() === pascal.toLowerCase())
   const value = key ? library[key] : undefined

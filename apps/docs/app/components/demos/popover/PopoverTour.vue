@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Popover } from 'base-vui'
+import { Popover } from 'base-vui-core'
 import { PhGearSix, PhRocketLaunch, PhTerminalWindow } from '@phosphor-icons/vue'
 import { computed, ref } from 'vue'
 

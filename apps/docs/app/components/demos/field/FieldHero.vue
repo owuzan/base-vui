@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Field } from 'base-vui'
+import { Field } from 'base-vui-core'
 </script>
 
 <template>

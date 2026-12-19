@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Dialog } from 'base-vui'
+import { Dialog } from 'base-vui-core'
 import { PhShareNetwork } from '@phosphor-icons/vue'
 
 interface SharedFile {

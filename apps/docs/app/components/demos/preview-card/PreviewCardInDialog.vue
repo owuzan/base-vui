@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Dialog, PreviewCard } from 'base-vui'
+import { Dialog, PreviewCard } from 'base-vui-core'
 import { PhX } from '@phosphor-icons/vue'
 
 interface Author {

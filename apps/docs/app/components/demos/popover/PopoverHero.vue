@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Popover, ScrollArea } from 'base-vui'
+import { Popover, ScrollArea } from 'base-vui-core'
 import { PhBell } from '@phosphor-icons/vue'
 import { computed, ref } from 'vue'
 

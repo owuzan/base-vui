@@ -1,5 +1,5 @@
 ```ts import
-import { Menu } from 'base-vui'
+import { Menu } from 'base-vui-core'
 ```
 
 ```vue anatomy

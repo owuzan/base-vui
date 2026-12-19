@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Combobox, ScrollArea, type ComboboxChangeEventDetails } from 'base-vui'
+import { Combobox, ScrollArea, type ComboboxChangeEventDetails } from 'base-vui-core'
 import { PhCheck, PhCircleNotch, PhX } from '@phosphor-icons/vue'
 import { computed, ref } from 'vue'
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Popover, type PopoverOpenChangeDetails } from 'base-vui'
+import { Popover, type PopoverOpenChangeDetails } from 'base-vui-core'
 import { computed, ref } from 'vue'
 
 const draft = ref('')

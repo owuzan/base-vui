@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Popover } from 'base-vui'
+import { Popover } from 'base-vui-core'
 import { PhKeyboard } from '@phosphor-icons/vue'
 import { useTemplateRef } from 'vue'
 

@@ -1,5 +1,5 @@
 ```ts import
-import { Dialog } from 'base-vui'
+import { Dialog } from 'base-vui-core'
 ```
 
 ```vue anatomy

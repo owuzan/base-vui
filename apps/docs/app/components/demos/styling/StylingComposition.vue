@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Menu, Tooltip } from 'base-vui'
+import { Menu, Tooltip } from 'base-vui-core'
 import { PhCopy, PhDotsThree, PhPencilSimple, PhTrash } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 

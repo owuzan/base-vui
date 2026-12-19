@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Progress } from 'base-vui'
+import { Progress } from 'base-vui-core'
 import { PhCheck, PhFileZip } from '@phosphor-icons/vue'
 import { computed, onBeforeUnmount, ref } from 'vue'
 

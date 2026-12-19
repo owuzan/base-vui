@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Tooltip } from 'base-vui'
+import { Tooltip } from 'base-vui-core'
 
 const triggers = [
   { label: 'Instant', delay: 0, closeDelay: 0 },

@@ -7,7 +7,7 @@ import {
   ToggleGroup,
   type TextDirection,
   type ToggleGroupChangeEventDetails,
-} from 'base-vui'
+} from 'base-vui-core'
 import { computed, ref } from 'vue'
 
 const selected = ref<TextDirection[]>(['rtl'])

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Field, PasswordField } from 'base-vui'
+import { Field, PasswordField } from 'base-vui-core'
 import { PhCheck, PhEye, PhEyeSlash, PhX } from '@phosphor-icons/vue'
 
 const rules = [

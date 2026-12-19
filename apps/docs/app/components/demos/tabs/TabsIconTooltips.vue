@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Tabs, Tooltip } from 'base-vui'
+import { Tabs, Tooltip } from 'base-vui-core'
 import { PhCalendarBlank, PhKanban, PhListBullets, PhSquaresFour } from '@phosphor-icons/vue'
 
 const views = [

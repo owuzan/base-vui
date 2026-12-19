@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Checkbox, Field, Form, Select } from 'base-vui'
+import { Checkbox, Field, Form, Select } from 'base-vui-core'
 import { PhCaretUpDown, PhCheck } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 

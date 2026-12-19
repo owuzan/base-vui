@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Dialog, Popover, Select, Tooltip, type DialogOpenChangeDetails } from 'base-vui'
+import { Dialog, Popover, Select, Tooltip, type DialogOpenChangeDetails } from 'base-vui-core'
 import { PhCaretUpDown, PhCheck, PhCopy, PhQuestion } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 

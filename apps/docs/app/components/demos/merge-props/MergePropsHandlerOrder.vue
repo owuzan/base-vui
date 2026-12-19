@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { mergeProps, Switch, type BaseUIEvent } from 'base-vui'
+import { mergeProps, Switch, type BaseUIEvent } from 'base-vui-core'
 import { computed, ref } from 'vue'
 
 const log = ref<string[]>([])

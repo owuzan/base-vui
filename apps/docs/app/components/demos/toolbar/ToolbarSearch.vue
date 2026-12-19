@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ToggleGroup, Toggle, Toolbar } from 'base-vui'
+import { ToggleGroup, Toggle, Toolbar } from 'base-vui-core'
 import {
   PhFileImage,
   PhFilePdf,

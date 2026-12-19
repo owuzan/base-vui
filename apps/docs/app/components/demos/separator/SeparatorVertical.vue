@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Separator } from 'base-vui'
+import { Separator } from 'base-vui-core'
 
 const stats = [
   { label: 'Requests', value: '1.2M', change: '+8%' },

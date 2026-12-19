@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Popover, Switch } from 'base-vui'
+import { Popover, Switch } from 'base-vui-core'
 import { PhFunnel, PhPlus } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AlertDialog, type AlertDialogOpenChangeDetails } from 'base-vui'
+import { AlertDialog, type AlertDialogOpenChangeDetails } from 'base-vui-core'
 import { ref } from 'vue'
 
 const open = ref(false)

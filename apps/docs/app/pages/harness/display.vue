@@ -12,7 +12,7 @@ import {
   Separator,
   Tabs,
   Toolbar,
-} from 'base-vui'
+} from 'base-vui-core'
 
 definePageMeta({ layout: 'harness' })
 

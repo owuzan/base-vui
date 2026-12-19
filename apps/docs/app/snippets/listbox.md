@@ -1,5 +1,5 @@
 ```ts import
-import { Listbox } from 'base-vui'
+import { Listbox } from 'base-vui-core'
 ```
 
 ```vue anatomy
@@ -40,7 +40,7 @@ import { Listbox } from 'base-vui'
 
 ```vue value
 <script setup lang="ts">
-import { Listbox } from 'base-vui'
+import { Listbox } from 'base-vui-core'
 import { ref } from 'vue'
 
 interface Member {

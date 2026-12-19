@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Toggle, ToggleGroup, Toolbar } from 'base-vui'
+import { Toggle, ToggleGroup, Toolbar } from 'base-vui-core'
 
 const align = ref(['left'])
 const search = ref('')

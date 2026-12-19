@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AlertDialog } from 'base-vui'
+import { AlertDialog } from 'base-vui-core'
 import { PhKey, PhTrash } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 

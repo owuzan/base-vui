@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ScrollArea } from 'base-vui'
+import { ScrollArea } from 'base-vui-core'
 import parity from 'virtual:parity'
 import { site } from '~/site'
 import { componentNav, slugify, utilityNav } from '~/utils/navigation'

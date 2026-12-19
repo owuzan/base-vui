@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Autocomplete, Dialog } from 'base-vui'
+import { Autocomplete, Dialog } from 'base-vui-core'
 import { PhUser } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 

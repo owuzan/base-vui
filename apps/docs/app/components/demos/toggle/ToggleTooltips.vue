@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Toggle, Tooltip } from 'base-vui'
+import { Toggle, Tooltip } from 'base-vui-core'
 import { PhArrowUDownLeft, PhListNumbers, PhParagraph } from '@phosphor-icons/vue'
 import { computed, reactive } from 'vue'
 

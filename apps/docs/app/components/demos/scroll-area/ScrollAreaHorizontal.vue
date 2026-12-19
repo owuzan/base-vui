@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ScrollArea } from 'base-vui'
+import { ScrollArea } from 'base-vui-core'
 import { PhCaretLeft, PhCaretRight } from '@phosphor-icons/vue'
 import { useTemplateRef } from 'vue'
 

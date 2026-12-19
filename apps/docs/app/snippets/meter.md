@@ -1,5 +1,5 @@
 ```ts import
-import { Meter } from 'base-vui'
+import { Meter } from 'base-vui-core'
 ```
 
 ```vue anatomy

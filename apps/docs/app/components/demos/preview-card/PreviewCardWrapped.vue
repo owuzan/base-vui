@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PreviewCard } from 'base-vui'
+import { PreviewCard } from 'base-vui-core'
 import { PhBookOpenText } from '@phosphor-icons/vue'
 </script>
 

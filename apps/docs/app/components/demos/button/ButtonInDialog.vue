@@ -1,5 +1,11 @@
 <script setup lang="ts">
-import { Button, createToastManager, Dialog, Toast, type DialogOpenChangeDetails } from 'base-vui'
+import {
+  Button,
+  createToastManager,
+  Dialog,
+  Toast,
+  type DialogOpenChangeDetails,
+} from 'base-vui-core'
 import { PhCopy, PhSpinnerGap, PhX } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 import ToastList from '../toast/ToastList.vue'

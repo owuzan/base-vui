@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Select, Toggle, ToggleGroup, Toolbar } from 'base-vui'
+import { Select, Toggle, ToggleGroup, Toolbar } from 'base-vui-core'
 import {
   PhCaretDown,
   PhCheck,

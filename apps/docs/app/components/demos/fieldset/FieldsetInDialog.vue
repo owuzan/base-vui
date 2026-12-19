@@ -8,7 +8,7 @@ import {
   Form,
   Select,
   Toast,
-} from 'base-vui'
+} from 'base-vui-core'
 import { PhCaretUpDown, PhCheck, PhX } from '@phosphor-icons/vue'
 import { nextTick, ref, useTemplateRef } from 'vue'
 import ToastList from '../toast/ToastList.vue'

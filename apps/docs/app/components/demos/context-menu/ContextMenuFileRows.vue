@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ContextMenu, Dialog, Menu, ScrollArea } from 'base-vui'
+import { ContextMenu, Dialog, Menu, ScrollArea } from 'base-vui-core'
 import {
   PhArrowSquareOut,
   PhCopy,

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Combobox, Field, Form } from 'base-vui'
+import { Combobox, Field, Form } from 'base-vui-core'
 import { PhCaretUpDown, PhCheck } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 

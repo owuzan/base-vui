@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { NumberField, Toolbar } from 'base-vui'
+import { NumberField, Toolbar } from 'base-vui-core'
 import { PhCornersOut, PhImage, PhMinus, PhPlus } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 

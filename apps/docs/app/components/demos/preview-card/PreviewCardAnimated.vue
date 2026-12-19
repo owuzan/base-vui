@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Meter, PreviewCard } from 'base-vui'
+import { Meter, PreviewCard } from 'base-vui-core'
 
 const regions = [
   { code: 'fra1', city: 'Frankfurt', latency: '12 ms' },

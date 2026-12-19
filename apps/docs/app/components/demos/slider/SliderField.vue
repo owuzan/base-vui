@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Field, Form, Slider } from 'base-vui'
+import { Field, Form, Slider } from 'base-vui-core'
 import { ref } from 'vue'
 
 const submitted = ref('')

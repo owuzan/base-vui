@@ -37,7 +37,7 @@ test.describe('Markdown for LLMs', () => {
     expect(md).toContain('\n## Installation\n')
     expect(md).toContain('\n### Multiple selection\n\nWith `multiple`, the model is an array')
     expect(md).toContain('```vue\n<script setup lang="ts">')
-    expect(md).toContain('```sh\npnpm add base-vui\n```')
+    expect(md).toContain('```sh\npnpm add base-vui-core\n```')
     expect(md).toContain('\n## API reference\n')
     expect(md).toContain('| Prop | Type | Default | Description |')
     expect(md).toMatch(/\| `multiple` \| `boolean` \| `false` \| .+ \|/)

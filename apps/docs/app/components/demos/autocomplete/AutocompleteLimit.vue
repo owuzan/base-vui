@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Autocomplete } from 'base-vui'
+import { Autocomplete } from 'base-vui-core'
 import { computed, ref } from 'vue'
 
 const countries = [

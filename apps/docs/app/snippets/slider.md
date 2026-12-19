@@ -1,5 +1,5 @@
 ```ts import
-import { Slider } from 'base-vui'
+import { Slider } from 'base-vui-core'
 ```
 
 ```vue anatomy

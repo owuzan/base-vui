@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Collapsible } from 'base-vui'
+import { Collapsible } from 'base-vui-core'
 
 const open = ref(false)
 </script>

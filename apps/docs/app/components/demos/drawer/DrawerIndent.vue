@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Drawer } from 'base-vui'
+import { Drawer } from 'base-vui-core'
 import { ref } from 'vue'
 
 const frame = ref<HTMLElement | null>(null)

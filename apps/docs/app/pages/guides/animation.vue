@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { PhBookOpenText, PhGithubLogo } from '@phosphor-icons/vue'
-import { ScrollArea } from 'base-vui'
+import { ScrollArea } from 'base-vui-core'
 import AnimationKeyframes from '~/components/demos/animation/AnimationKeyframes.vue'
 import animationKeyframes from '~/components/demos/animation/AnimationKeyframes.vue?highlight'
 import AnimationWebAnimations from '~/components/demos/animation/AnimationWebAnimations.vue'

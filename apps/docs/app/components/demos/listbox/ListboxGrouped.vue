@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Listbox } from 'base-vui'
+import { Listbox } from 'base-vui-core'
 import { PhCheck } from '@phosphor-icons/vue'
 
 const teams = [

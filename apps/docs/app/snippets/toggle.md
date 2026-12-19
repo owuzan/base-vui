@@ -1,5 +1,5 @@
 ```ts import
-import { Toggle } from 'base-vui'
+import { Toggle } from 'base-vui-core'
 ```
 
 ```vue anatomy

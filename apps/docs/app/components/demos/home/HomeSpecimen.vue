@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Menu, Slider, Switch } from 'base-vui'
+import { Menu, Slider, Switch } from 'base-vui-core'
 import { PhCaretDown } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 

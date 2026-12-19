@@ -1,5 +1,5 @@
 ```ts import
-import { Field } from 'base-vui'
+import { Field } from 'base-vui-core'
 ```
 
 ```vue anatomy
@@ -42,7 +42,7 @@ import { Field } from 'base-vui'
 
 ```vue actions
 <script setup lang="ts">
-import { Field, type FieldRootActions } from 'base-vui'
+import { Field, type FieldRootActions } from 'base-vui-core'
 import { useTemplateRef } from 'vue'
 
 const field = useTemplateRef<FieldRootActions>('field')

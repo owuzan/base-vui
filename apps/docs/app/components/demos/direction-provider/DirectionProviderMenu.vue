@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { DirectionProvider, Menu } from 'base-vui'
+import { DirectionProvider, Menu } from 'base-vui-core'
 import { PhCaretDown, PhCaretLeft, PhCopy, PhFolderSimple, PhTrash } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 

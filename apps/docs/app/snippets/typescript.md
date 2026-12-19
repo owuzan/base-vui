@@ -5,7 +5,7 @@ import type {
   SelectValueChangeDetails,
   AccordionRootChangeEventDetails,
   PopoverRootChangeEventReason,
-} from 'base-vui'
+} from 'base-vui-core'
 ```
 
 ```ts names
@@ -21,7 +21,7 @@ import type {
 ```vue wrapper
 <!-- AppPopover.vue -->
 <script setup lang="ts">
-import { Popover, type PopoverOpenChangeDetails, type PopoverRootProps } from 'base-vui'
+import { Popover, type PopoverOpenChangeDetails, type PopoverRootProps } from 'base-vui-core'
 
 interface Props extends /* @vue-ignore */ PopoverRootProps {
   title: string
@@ -62,7 +62,7 @@ function onOpenChange(open: boolean, details: PopoverOpenChangeDetails) {
 ```
 
 ```ts state
-import type { PopoverPositionerState } from 'base-vui'
+import type { PopoverPositionerState } from 'base-vui-core'
 
 function placement(state: PopoverPositionerState) {
   return `${state.side}-${state.align}`
@@ -71,7 +71,7 @@ function placement(state: PopoverPositionerState) {
 
 ```vue radio-group
 <script setup lang="ts">
-import { Radio, RadioGroup, type RadioGroupChangeEventDetails } from 'base-vui'
+import { Radio, RadioGroup, type RadioGroupChangeEventDetails } from 'base-vui-core'
 import { ref } from 'vue'
 
 type Plan = 'hobby' | 'pro' | 'team'
@@ -95,7 +95,7 @@ function onValueChange(value: Plan, details: RadioGroupChangeEventDetails) {
 
 ```vue listbox
 <script setup lang="ts">
-import { Listbox } from 'base-vui'
+import { Listbox } from 'base-vui-core'
 import { ref } from 'vue'
 
 interface Member {
@@ -114,7 +114,7 @@ const reviewers = ref<Member[]>([])
 
 ```vue handle
 <script setup lang="ts">
-import { Dialog } from 'base-vui'
+import { Dialog } from 'base-vui-core'
 
 interface Invoice {
   id: string
@@ -140,7 +140,7 @@ const invoiceDialog = Dialog.createHandle<Invoice>()
 
 ```vue select
 <script setup lang="ts">
-import { Select, type SelectValueChangeDetails } from 'base-vui'
+import { Select, type SelectValueChangeDetails } from 'base-vui-core'
 import { ref } from 'vue'
 
 type Region = 'eu-west' | 'us-east'
@@ -159,7 +159,7 @@ function onValueChange(value: unknown, details: SelectValueChangeDetails) {
 ```
 
 ```ts change-handler
-import type { PopoverOpenChangeDetails, PopoverOpenChangeReason } from 'base-vui'
+import type { PopoverOpenChangeDetails, PopoverOpenChangeReason } from 'base-vui-core'
 
 const dismissals: PopoverOpenChangeReason[] = ['outside-press', 'escape-key', 'focus-out']
 
@@ -177,7 +177,7 @@ function onOpenChange(open: boolean, details: PopoverOpenChangeDetails) {
 ```
 
 ```ts data-attributes
-import { SelectPositionerCssVariables, SelectTriggerDataAttributes } from 'base-vui'
+import { SelectPositionerCssVariables, SelectTriggerDataAttributes } from 'base-vui-core'
 
 SelectTriggerDataAttributes.popupOpen // 'data-popup-open'
 SelectPositionerCssVariables.anchorWidth // '--anchor-width'
@@ -190,14 +190,14 @@ const popup = css({ minWidth: `var(${SelectPositionerCssVariables.anchorWidth})`
 ```
 
 ```ts data-attributes-test
-import { SelectTriggerDataAttributes } from 'base-vui'
+import { SelectTriggerDataAttributes } from 'base-vui-core'
 
 await userEvent.click(trigger)
 expect(trigger).toHaveAttribute(SelectTriggerDataAttributes.popupOpen)
 ```
 
 ```ts attribute-type
-import type { SelectTriggerDataAttributes } from 'base-vui'
+import type { SelectTriggerDataAttributes } from 'base-vui-core'
 
 type TriggerAttribute =
   (typeof SelectTriggerDataAttributes)[keyof typeof SelectTriggerDataAttributes]

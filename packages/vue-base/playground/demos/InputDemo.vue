@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Field, Input } from 'base-vui'
+import { Field, Input } from 'base-vui-core'
 
 const name = ref('')
 </script>

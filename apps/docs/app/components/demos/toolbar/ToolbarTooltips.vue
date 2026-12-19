@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Toolbar, Tooltip } from 'base-vui'
+import { Toolbar, Tooltip } from 'base-vui-core'
 import {
   PhArrowClockwise,
   PhArrowCounterClockwise,

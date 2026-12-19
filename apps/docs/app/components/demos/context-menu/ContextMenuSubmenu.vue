@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ContextMenu, ScrollArea } from 'base-vui'
+import { ContextMenu, ScrollArea } from 'base-vui-core'
 import {
   PhCaretRight,
   PhHeart,

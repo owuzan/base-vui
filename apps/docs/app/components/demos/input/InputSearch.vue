@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Input } from 'base-vui'
+import { Input } from 'base-vui-core'
 import { PhMagnifyingGlass, PhX } from '@phosphor-icons/vue'
 import { computed, ref, useTemplateRef, type ComponentPublicInstance } from 'vue'
 

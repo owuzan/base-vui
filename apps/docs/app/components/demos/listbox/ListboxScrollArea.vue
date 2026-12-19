@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Listbox, ScrollArea } from 'base-vui'
+import { Listbox, ScrollArea } from 'base-vui-core'
 import { PhCheck } from '@phosphor-icons/vue'
 
 const timezones = [

@@ -80,7 +80,7 @@
 
 ```vue form-submit
 <script setup lang="ts">
-import { Field, Form } from 'base-vui'
+import { Field, Form } from 'base-vui-core'
 
 type Values = { name: string; region: string; backups: boolean }
 
@@ -158,7 +158,7 @@ async function checkUsername(value: unknown) {
 
 ```vue server-errors
 <script setup lang="ts">
-import { Form, type FormErrors } from 'base-vui'
+import { Form, type FormErrors } from 'base-vui-core'
 import { ref } from 'vue'
 
 const errors = ref<FormErrors>({})

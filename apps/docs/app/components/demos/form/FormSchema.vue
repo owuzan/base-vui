@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Field, Form, type FormErrors, type FormValues } from 'base-vui'
+import { Field, Form, type FormErrors, type FormValues } from 'base-vui-core'
 import { ref } from 'vue'
 
 type Rule = (value: string) => string | null

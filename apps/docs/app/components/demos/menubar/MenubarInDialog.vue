@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Dialog, Menu, Menubar, ScrollArea, Toast, createToastManager } from 'base-vui'
+import { Dialog, Menu, Menubar, ScrollArea, Toast, createToastManager } from 'base-vui-core'
 import {
   PhArrowClockwise,
   PhArrowCounterClockwise,

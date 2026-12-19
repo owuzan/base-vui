@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Dialog, Popover, Select } from 'base-vui'
+import { Dialog, Popover, Select } from 'base-vui-core'
 import { PhCaretUpDown, PhCheck, PhSlidersHorizontal } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 

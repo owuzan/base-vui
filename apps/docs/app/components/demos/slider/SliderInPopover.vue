@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Popover, Slider } from 'base-vui'
+import { Popover, Slider } from 'base-vui-core'
 import { PhSun } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 

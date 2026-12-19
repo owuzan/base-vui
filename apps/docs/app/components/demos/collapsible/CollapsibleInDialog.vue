@@ -7,7 +7,7 @@ import {
   Select,
   Switch,
   Toast,
-} from 'base-vui'
+} from 'base-vui-core'
 import { PhCaretRight, PhCaretUpDown, PhCheck, PhCopy, PhX } from '@phosphor-icons/vue'
 import { computed, ref } from 'vue'
 import ToastList from '../toast/ToastList.vue'

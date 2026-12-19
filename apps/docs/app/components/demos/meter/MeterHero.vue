@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Meter } from 'base-vui'
+import { Meter } from 'base-vui-core'
 </script>
 
 <template>

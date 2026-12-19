@@ -1,5 +1,5 @@
 ```ts import
-import { Tabs } from 'base-vui'
+import { Tabs } from 'base-vui-core'
 ```
 
 ```vue anatomy

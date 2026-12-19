@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { createToastManager, Dialog, Radio, RadioGroup, Toast } from 'base-vui'
+import { createToastManager, Dialog, Radio, RadioGroup, Toast } from 'base-vui-core'
 import { PhX } from '@phosphor-icons/vue'
 import { ref, useId } from 'vue'
 import ToastList from '../toast/ToastList.vue'

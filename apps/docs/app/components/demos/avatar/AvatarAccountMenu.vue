@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Avatar, Menu } from 'base-vui'
+import { Avatar, Menu } from 'base-vui-core'
 import { PhCaretRight, PhCheck, PhGear, PhSignOut, PhUserCircle } from '@phosphor-icons/vue'
 import { computed, ref } from 'vue'
 

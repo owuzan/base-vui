@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { HighlightedSnippet } from '~/types/snippet'
-import { Tabs } from 'base-vui'
+import { Tabs } from 'base-vui-core'
 
 defineProps<{ snippet: HighlightedSnippet; id?: string; title?: string }>()
 </script>

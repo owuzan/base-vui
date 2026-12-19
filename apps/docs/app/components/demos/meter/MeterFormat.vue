@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Meter } from 'base-vui'
+import { Meter } from 'base-vui-core'
 
 const currency = { style: 'currency', currency: 'USD', maximumFractionDigits: 0 } as const
 const gigabytes = { style: 'unit', unit: 'gigabyte', maximumFractionDigits: 1 } as const

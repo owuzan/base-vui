@@ -1,5 +1,5 @@
 ```ts import
-import { Tooltip } from 'base-vui'
+import { Tooltip } from 'base-vui-core'
 ```
 
 ```vue anatomy

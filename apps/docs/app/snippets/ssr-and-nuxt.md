@@ -9,7 +9,7 @@ export default defineNuxtConfig({
 ```vue component
 <!-- app/components/ProjectMenu.vue -->
 <script setup lang="ts">
-import { Menu } from 'base-vui'
+import { Menu } from 'base-vui-core'
 </script>
 
 <template>
@@ -67,7 +67,7 @@ export default defineNuxtPlugin((nuxtApp) => {
 
 ```vue mismatch
 <script setup lang="ts">
-import { Collapsible } from 'base-vui'
+import { Collapsible } from 'base-vui-core'
 import { onMounted, ref } from 'vue'
 
 // Wrong: localStorage does not exist on the server, and the stored value would make the
@@ -91,7 +91,7 @@ onMounted(() => {
 
 ```vue cookie
 <script setup lang="ts">
-import { Collapsible } from 'base-vui'
+import { Collapsible } from 'base-vui-core'
 
 // The server reads the same cookie as the browser, so both render the same state.
 const open = useCookie('filters-open', { default: () => false })
@@ -107,7 +107,7 @@ const open = useCookie('filters-open', { default: () => false })
 
 ```ts toastManager
 // app/utils/toast.ts
-import { createToastManager } from 'base-vui'
+import { createToastManager } from 'base-vui-core'
 
 export const toastManager = createToastManager()
 ```
@@ -115,7 +115,7 @@ export const toastManager = createToastManager()
 ```vue toastApp
 <!-- app/app.vue -->
 <script setup lang="ts">
-import { Toast } from 'base-vui'
+import { Toast } from 'base-vui-core'
 </script>
 
 <template>
@@ -131,7 +131,7 @@ import { Toast } from 'base-vui'
 ```vue toaster
 <!-- app/components/AppToaster.vue -->
 <script setup lang="ts">
-import { Toast, useToastManager } from 'base-vui'
+import { Toast, useToastManager } from 'base-vui-core'
 
 const { toasts } = useToastManager()
 </script>

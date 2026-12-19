@@ -11,7 +11,7 @@ Summary: 57 done, 8 done (mapped).
 
 | item                                         | Base UI                                     | base-vui                                                                      | status        |
 | -------------------------------------------- | ------------------------------------------- | ----------------------------------------------------------------------------- | ------------- |
-| Namespace                                    | `ListboxPreview` (`@base-ui/react/listbox`) | `Listbox` (`import { Listbox } from 'base-vui'`)                              | done (mapped) |
+| Namespace                                    | `ListboxPreview` (`@base-ui/react/listbox`) | `Listbox` (`import { Listbox } from 'base-vui-core'`)                         | done (mapped) |
 | `Root`                                       | no element                                  | no element (renders its slot)                                                 | done          |
 | `Label`                                      | `<div>`                                     | `<div>`                                                                       | done          |
 | `List`                                       | `<div role=listbox>`                        | `<div role=listbox>`                                                          | done          |

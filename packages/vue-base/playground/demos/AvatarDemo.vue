@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Avatar, type ImageLoadingStatus } from 'base-vui'
+import { Avatar, type ImageLoadingStatus } from 'base-vui-core'
 
 const GOOD =
   'data:image/svg+xml,' +

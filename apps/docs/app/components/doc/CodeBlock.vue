@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { HighlightedSnippet } from '~/types/snippet'
 import { PhCheck, PhCopy } from '@phosphor-icons/vue'
-import { ScrollArea } from 'base-vui'
+import { ScrollArea } from 'base-vui-core'
 import { onBeforeUnmount, ref } from 'vue'
 
 defineProps<{ snippet: HighlightedSnippet }>()

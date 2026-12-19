@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Avatar, type ImageLoadingStatus } from 'base-vui'
+import { Avatar, type ImageLoadingStatus } from 'base-vui-core'
 import { PhUploadSimple } from '@phosphor-icons/vue'
 import { onBeforeUnmount, ref } from 'vue'
 

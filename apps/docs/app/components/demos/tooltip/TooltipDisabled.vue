@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, Tooltip } from 'base-vui'
+import { Button, Tooltip } from 'base-vui-core'
 import { ref } from 'vue'
 
 const title = ref('')

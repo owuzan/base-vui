@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Field, Fieldset, Form, Radio, RadioGroup } from 'base-vui'
+import { Field, Fieldset, Form, Radio, RadioGroup } from 'base-vui-core'
 
 const submitted = ref<Record<string, unknown>>()
 </script>

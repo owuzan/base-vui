@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Field, Form, Input } from 'base-vui'
+import { Field, Form, Input } from 'base-vui-core'
 import { ref } from 'vue'
 
 const taken = ['admin', 'root', 'support']

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Avatar, Toggle, ToggleGroup, Tooltip } from 'base-vui'
+import { Avatar, Toggle, ToggleGroup, Tooltip } from 'base-vui-core'
 import { computed, ref } from 'vue'
 
 const people = [

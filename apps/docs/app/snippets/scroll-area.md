@@ -1,5 +1,5 @@
 ```ts import
-import { ScrollArea } from 'base-vui'
+import { ScrollArea } from 'base-vui-core'
 ```
 
 ```vue anatomy

@@ -29,7 +29,10 @@ const toc = [
       </ul>
 
       <DocHeading id="install-the-package">Install the package</DocHeading>
-      <p>Install from npm with the package manager you already use.</p>
+      <p>
+        Install from npm with the package manager you already use. The library is called
+        {{ site.name }} and is installed as <code>{{ site.packageName }}</code>.
+      </p>
       <CodeBlock :snippet="snippets.pnpm!" />
       <CodeBlock :snippet="snippets.npm!" />
 

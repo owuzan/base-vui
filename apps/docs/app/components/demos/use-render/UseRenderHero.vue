@@ -1,5 +1,5 @@
 <script lang="ts">
-import { mergeProps, useRender, type UseRenderComponentProps } from 'base-vui'
+import { mergeProps, useRender, type UseRenderComponentProps } from 'base-vui-core'
 import { defineComponent, ref, type PropType, type SlotsType } from 'vue'
 
 interface CounterState {

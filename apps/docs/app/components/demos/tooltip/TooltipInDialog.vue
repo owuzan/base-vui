@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, Dialog, Menu, Tooltip } from 'base-vui'
+import { Button, Dialog, Menu, Tooltip } from 'base-vui-core'
 import { PhCopy, PhGearSix } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 

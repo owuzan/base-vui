@@ -24,7 +24,7 @@ export default defineConfig({
           // The full build includes the template compiler so tests can use inline `template` strings.
           alias: [
             { find: /^vue$/, replacement: 'vue/dist/vue.esm-bundler.js' },
-            { find: /^base-vui$/, replacement: src },
+            { find: /^base-vui-core$/, replacement: src },
           ],
         },
         optimizeDeps: {
@@ -57,7 +57,7 @@ export default defineConfig({
       },
       {
         extends: true,
-        resolve: { alias: [{ find: /^base-vui$/, replacement: src }] },
+        resolve: { alias: [{ find: /^base-vui-core$/, replacement: src }] },
         test: {
           name: 'ssr',
           environment: 'node',

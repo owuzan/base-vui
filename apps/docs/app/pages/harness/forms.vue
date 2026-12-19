@@ -17,7 +17,7 @@ import {
   Switch,
   Toggle,
   ToggleGroup,
-} from 'base-vui'
+} from 'base-vui-core'
 import { ref } from 'vue'
 
 definePageMeta({ layout: 'harness' })

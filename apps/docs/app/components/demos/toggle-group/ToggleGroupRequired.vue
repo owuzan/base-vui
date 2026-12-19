@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Toggle, ToggleGroup, type ToggleGroupChangeEventDetails } from 'base-vui'
+import { Toggle, ToggleGroup, type ToggleGroupChangeEventDetails } from 'base-vui-core'
 import { PhFileText, PhGridFour, PhListBullets } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 

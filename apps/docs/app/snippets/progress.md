@@ -1,5 +1,5 @@
 ```ts import
-import { Progress } from 'base-vui'
+import { Progress } from 'base-vui-core'
 ```
 
 ```vue anatomy

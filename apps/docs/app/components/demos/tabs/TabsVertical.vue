@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Tabs } from 'base-vui'
+import { Tabs } from 'base-vui-core'
 import { PhBell, PhCreditCard, PhShieldCheck, PhUser } from '@phosphor-icons/vue'
 
 const sections = [

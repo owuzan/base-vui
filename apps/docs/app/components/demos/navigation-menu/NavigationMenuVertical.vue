@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { NavigationMenu, type NavigationMenuChangeEventDetails } from 'base-vui'
+import { NavigationMenu, type NavigationMenuChangeEventDetails } from 'base-vui-core'
 import { PhCaretRight } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 

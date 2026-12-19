@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { NavigationMenu } from 'base-vui'
+import { NavigationMenu } from 'base-vui-core'
 import { PhCaretDown, PhChartLine, PhLightning, PhPlugs, PhShieldCheck } from '@phosphor-icons/vue'
 
 const products = [

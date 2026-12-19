@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Field, Meter } from 'base-vui'
+import { Field, Meter } from 'base-vui-core'
 import { computed, ref } from 'vue'
 
 const labels = ['Too short', 'Weak', 'Fair', 'Good', 'Strong']

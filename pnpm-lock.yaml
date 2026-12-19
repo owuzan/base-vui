@@ -50,7 +50,7 @@ importers:
       '@phosphor-icons/vue':
         specifier: ^2.2.1
         version: 2.2.1(vue@3.5.48(typescript@6.0.3))
-      base-vui:
+      base-vui-core:
         specifier: workspace:*
         version: link:../../packages/vue-base
       nuxt:

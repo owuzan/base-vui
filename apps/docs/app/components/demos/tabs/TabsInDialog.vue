@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Dialog, Field, Select, Tabs } from 'base-vui'
+import { Dialog, Field, Select, Tabs } from 'base-vui-core'
 import { PhCaretUpDown, PhCheck } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 

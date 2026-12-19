@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Meter } from 'base-vui'
+import { Meter } from 'base-vui-core'
 
 const value = ref(24)
 const gb = { style: 'unit', unit: 'gigabyte' } as const

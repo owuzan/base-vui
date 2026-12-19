@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Field, PasswordField, Switch } from 'base-vui'
+import { Field, PasswordField, Switch } from 'base-vui-core'
 import { PhEye, PhEyeSlash } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 

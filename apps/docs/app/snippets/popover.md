@@ -1,5 +1,5 @@
 ```ts import
-import { Popover } from 'base-vui'
+import { Popover } from 'base-vui-core'
 ```
 
 ```vue anatomy

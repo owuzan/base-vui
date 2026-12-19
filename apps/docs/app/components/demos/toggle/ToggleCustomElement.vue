@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Toggle } from 'base-vui'
+import { Toggle } from 'base-vui-core'
 import { PhChartLine, PhCheck, PhCloudArrowUp, PhShieldCheck } from '@phosphor-icons/vue'
 import { computed, ref } from 'vue'
 

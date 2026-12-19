@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ScrollArea, Tabs } from 'base-vui'
+import { ScrollArea, Tabs } from 'base-vui-core'
 
 const categories = [
   { name: 'Compute', count: 14 },

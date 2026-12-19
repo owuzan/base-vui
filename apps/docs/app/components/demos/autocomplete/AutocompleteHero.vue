@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Autocomplete, ScrollArea } from 'base-vui'
+import { Autocomplete, ScrollArea } from 'base-vui-core'
 
 const tags = [
   'feature',

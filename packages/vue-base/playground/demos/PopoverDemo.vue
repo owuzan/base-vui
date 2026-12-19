@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Popover } from 'base-vui'
+import { Popover } from 'base-vui-core'
 
 const open = ref(false)
 const reason = ref('')

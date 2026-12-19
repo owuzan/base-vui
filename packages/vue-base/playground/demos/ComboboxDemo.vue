@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import { defineComponent, h, ref, shallowRef } from 'vue'
-import { Combobox, type ComboboxHighlightEventDetails, type ComboboxRootActions } from 'base-vui'
+import {
+  Combobox,
+  type ComboboxHighlightEventDetails,
+  type ComboboxRootActions,
+} from 'base-vui-core'
 
 const fruits = ['Apple', 'Banana', 'Cherry', 'Grape', 'Lemon', 'Mango', 'Orange', 'Peach']
 const groups = [

@@ -1,5 +1,5 @@
 ```ts import
-import { Accordion } from 'base-vui'
+import { Accordion } from 'base-vui-core'
 ```
 
 ```vue anatomy

@@ -1,5 +1,5 @@
 ```ts import
-import { Toast, createToastManager, useToastManager } from 'base-vui'
+import { Toast, createToastManager, useToastManager } from 'base-vui-core'
 ```
 
 ```vue anatomy
@@ -32,7 +32,7 @@ import { Toast, createToastManager, useToastManager } from 'base-vui'
 
 ```ts manager
 // toasts.ts
-import { createToastManager } from 'base-vui'
+import { createToastManager } from 'base-vui-core'
 
 export const toastManager = createToastManager()
 
@@ -43,7 +43,7 @@ toastManager.add({ title: 'Signed out', description: 'Your session expired.' })
 ```vue app
 <!-- App.vue -->
 <script setup lang="ts">
-import { Toast } from 'base-vui'
+import { Toast } from 'base-vui-core'
 import { toastManager } from './toasts'
 import Toaster from './Toaster.vue'
 </script>
@@ -59,7 +59,7 @@ import Toaster from './Toaster.vue'
 ```vue toaster
 <!-- Toaster.vue -->
 <script setup lang="ts">
-import { Toast, useToastManager } from 'base-vui'
+import { Toast, useToastManager } from 'base-vui-core'
 
 const { toasts } = useToastManager()
 </script>

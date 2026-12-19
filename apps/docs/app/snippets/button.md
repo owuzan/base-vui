@@ -1,5 +1,5 @@
 ```ts import
-import { Button } from 'base-vui'
+import { Button } from 'base-vui-core'
 ```
 
 ```vue anatomy

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Slider } from 'base-vui'
+import { Slider } from 'base-vui-core'
 import { reactive } from 'vue'
 
 const bands = reactive({ Bass: 4, Mid: 0, Treble: -2 })

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ScrollArea, Tabs } from 'base-vui'
+import { ScrollArea, Tabs } from 'base-vui-core'
 
 const build = [
   'Cloning github.com/acme/marketing-site (main, 4f2c9e1)',

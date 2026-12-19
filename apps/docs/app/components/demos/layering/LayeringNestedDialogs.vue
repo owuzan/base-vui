@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AlertDialog, Dialog } from 'base-vui'
+import { AlertDialog, Dialog } from 'base-vui-core'
 import { computed, ref } from 'vue'
 
 const plans = [

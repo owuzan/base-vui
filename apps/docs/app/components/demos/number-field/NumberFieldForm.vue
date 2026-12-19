@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Field, Form, NumberField } from 'base-vui'
+import { Field, Form, NumberField } from 'base-vui-core'
 import { PhMinus, PhPlus } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 

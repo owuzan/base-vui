@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Dialog, NavigationMenu } from 'base-vui'
+import { Dialog, NavigationMenu } from 'base-vui-core'
 import { PhCaretDown } from '@phosphor-icons/vue'
 
 const sections = [
