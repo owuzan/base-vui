@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { createToastManager, Dialog, Select, Switch, Toast } from '@owuzan/vue-base'
+import { createToastManager, Dialog, Select, Switch, Toast } from 'base-vui'
 import { PhCaretUpDown, PhCheck } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 

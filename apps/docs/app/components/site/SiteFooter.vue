@@ -5,15 +5,16 @@ import { site } from '~/site'
 <template>
   <footer class="site-footer">
     <p>
-      {{ site.name }} is MIT licensed. Component behavior follows
-      <a href="https://base-ui.com" target="_blank" rel="noopener noreferrer">Base UI</a>.
+      {{ site.name }} is an unofficial, MIT licensed Vue port of
+      <a href="https://base-ui.com" target="_blank" rel="noopener noreferrer">Base UI</a>. It is not
+      affiliated with or endorsed by MUI or the Base UI team.
     </p>
     <p>
       This site's visual design is adapted from
       <a href="https://github.com/cloudflare/kumo" target="_blank" rel="noopener noreferrer"
         >Kumo</a
       >
-      by Cloudflare (MIT). It is not affiliated with Cloudflare or Base UI.
+      by Cloudflare (MIT), and is not affiliated with Cloudflare.
     </p>
   </footer>
 </template>

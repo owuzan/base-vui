@@ -9,7 +9,7 @@ Summary: 121 done, 106 implemented now, 0 N/A.
 
 ## Parts and helpers
 
-| item                   | Base UI | vue-base                                                      | status          |
+| item                   | Base UI | base-vui                                                      | status          |
 | ---------------------- | ------- | ------------------------------------------------------------- | --------------- |
 | Select.Root            | part    | `Select.Root`                                                 | done            |
 | Select.Label           | part    | `Select.Label`                                                | done            |
@@ -34,11 +34,11 @@ Summary: 121 done, 106 implemented now, 0 N/A.
 | Select.Input           | part    | `Select.Input`                                                | implemented now |
 | Select.Clear           | part    | `Select.Clear`                                                | implemented now |
 | Select.Empty           | part    | `Select.Empty`                                                | implemented now |
-| Select.useFilter       | hook    | `Select.useFilter` / `useSelectFilter` (also from `vue-base`) | implemented now |
+| Select.useFilter       | hook    | `Select.useFilter` / `useSelectFilter` (also from `base-vui`) | implemented now |
 
 ## Exported enums
 
-| item                                | Base UI | vue-base                                                   | status          |
+| item                                | Base UI | base-vui                                                   | status          |
 | ----------------------------------- | ------- | ---------------------------------------------------------- | --------------- |
 | SelectTriggerDataAttributes         | enum    | `SelectTriggerDataAttributes` (also from `Select`)         | implemented now |
 | SelectValueDataAttributes           | enum    | `SelectValueDataAttributes` (also from `Select`)           | implemented now |
@@ -58,7 +58,7 @@ Summary: 121 done, 106 implemented now, 0 N/A.
 
 ## Shared (every part)
 
-| item      | Base UI                     | vue-base                                               | status |
+| item      | Base UI                     | base-vui                                               | status |
 | --------- | --------------------------- | ------------------------------------------------------ | ------ |
 | className | string \| fn(state)         | `class` + data attributes                              | done   |
 | style     | object \| fn(state)         | `style` + data attributes / CSS variables              | done   |
@@ -67,7 +67,7 @@ Summary: 121 done, 106 implemented now, 0 N/A.
 
 ## Root
 
-| item                 | Base UI                                  | vue-base                                                                               | status          |
+| item                 | Base UI                                  | base-vui                                                                               | status          |
 | -------------------- | ---------------------------------------- | -------------------------------------------------------------------------------------- | --------------- |
 | name                 | string                                   | `name`                                                                                 | done            |
 | defaultValue         | Value \| Value[] \| null                 | `defaultValue`                                                                         | done            |
@@ -100,7 +100,7 @@ Summary: 121 done, 106 implemented now, 0 N/A.
 
 ## Root types and change details
 
-| item                                                                  | Base UI                                                                                                   | vue-base                                                                               | status          |
+| item                                                                  | Base UI                                                                                                   | base-vui                                                                               | status          |
 | --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | --------------- |
 | Root.State                                                            | {}                                                                                                        | `SelectRootState` (`open`, `value`, slot props)                                        | done            |
 | Root.Actions                                                          | { unmount, close }                                                                                        | `SelectRootActions`                                                                    | implemented now |
@@ -114,14 +114,14 @@ Summary: 121 done, 106 implemented now, 0 N/A.
 
 ## Label
 
-| item        | Base UI                                          | vue-base                                                              | status          |
+| item        | Base UI                                          | base-vui                                                              | status          |
 | ----------- | ------------------------------------------------ | --------------------------------------------------------------------- | --------------- |
 | part        | `<div>` labelling the trigger                    | `Select.Label` (`div`, click focuses trigger)                         | done            |
 | Label.State | disabled, touched, dirty, valid, filled, focused | scoped slot = field state (`SelectLabelState`), field data attributes | implemented now |
 
 ## Trigger
 
-| item                                                 | Base UI                                                                                         | vue-base                                                                                          | status          |
+| item                                                 | Base UI                                                                                         | base-vui                                                                                          | status          |
 | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | --------------- |
 | nativeButton                                         | boolean = true                                                                                  | `nativeButton`                                                                                    | done            |
 | disabled                                             | boolean                                                                                         | `disabled`                                                                                        | done            |
@@ -145,7 +145,7 @@ Summary: 121 done, 106 implemented now, 0 N/A.
 
 ## Value
 
-| item                                  | Base UI                    | vue-base                                                                              | status |
+| item                                  | Base UI                    | base-vui                                                                              | status |
 | ------------------------------------- | -------------------------- | ------------------------------------------------------------------------------------- | ------ |
 | placeholder                           | ReactNode                  | `placeholder` (string); rich content via the default scoped slot (`placeholder` flag) | done   |
 | children(value)                       | formatter function         | default scoped slot `{ value, label, placeholder }`                                   | done   |
@@ -155,7 +155,7 @@ Summary: 121 done, 106 implemented now, 0 N/A.
 
 ## Input (filterable)
 
-| item                                                   | Base UI                                              | vue-base                                                       | status          |
+| item                                                   | Base UI                                              | base-vui                                                       | status          |
 | ------------------------------------------------------ | ---------------------------------------------------- | -------------------------------------------------------------- | --------------- |
 | part                                                   | `<input>` searchbox                                  | `Select.Input` (`as="input"`), throws outside `FilterProvider` | implemented now |
 | role searchbox, type text, inputmode search            | attributes                                           | same                                                           | implemented now |
@@ -169,7 +169,7 @@ Summary: 121 done, 106 implemented now, 0 N/A.
 
 ## Icon
 
-| item            | Base UI   | vue-base                      | status |
+| item            | Base UI   | base-vui                      | status |
 | --------------- | --------- | ----------------------------- | ------ |
 | part            | `<span>`  | `Select.Icon` (`aria-hidden`) | done   |
 | data-popup-open | attribute | same                          | done   |
@@ -177,7 +177,7 @@ Summary: 121 done, 106 implemented now, 0 N/A.
 
 ## Clear (filterable)
 
-| item                                                  | Base UI                                      | vue-base                       | status          |
+| item                                                  | Base UI                                      | base-vui                       | status          |
 | ----------------------------------------------------- | -------------------------------------------- | ------------------------------ | --------------- |
 | part                                                  | `<button>` rendered while the input has text | `Select.Clear` (v-if on query) | implemented now |
 | nativeButton                                          | boolean = true                               | `nativeButton`                 | implemented now |
@@ -189,7 +189,7 @@ Summary: 121 done, 106 implemented now, 0 N/A.
 
 ## List
 
-| item                                   | Base UI              | vue-base          | status          |
+| item                                   | Base UI              | base-vui          | status          |
 | -------------------------------------- | -------------------- | ----------------- | --------------- |
 | part                                   | `<div role=listbox>` | `Select.List`     | done            |
 | aria-multiselectable / aria-labelledby | attributes           | same              | done            |
@@ -197,7 +197,7 @@ Summary: 121 done, 106 implemented now, 0 N/A.
 
 ## Portal
 
-| item              | Base UI                      | vue-base                                                                                                                     | status          |
+| item              | Base UI                      | base-vui                                                                                                                     | status          |
 | ----------------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | container         | element \| ShadowRoot \| ref | `container`                                                                                                                  | done            |
 | renders a `<div>` | portal element               | wrapper `<div>` inside the Teleport; `class` / `style` / attrs fall through, `as` / `asChild` replace or compose the element | implemented now |
@@ -205,7 +205,7 @@ Summary: 121 done, 106 implemented now, 0 N/A.
 
 ## Backdrop
 
-| item                                                              | Base UI                | vue-base                          | status          |
+| item                                                              | Base UI                | base-vui                          | status          |
 | ----------------------------------------------------------------- | ---------------------- | --------------------------------- | --------------- |
 | part                                                              | `<div>`                | `Select.Backdrop`                 | done            |
 | data-open / data-closed / data-starting-style / data-ending-style | attributes             | same                              | done            |
@@ -213,7 +213,7 @@ Summary: 121 done, 106 implemented now, 0 N/A.
 
 ## Positioner
 
-| item                                                                                  | Base UI                                  | vue-base                                                                                                                                                      | status          |
+| item                                                                                  | Base UI                                  | base-vui                                                                                                                                                      | status          |
 | ------------------------------------------------------------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | alignItemWithTrigger                                                                  | boolean = true                           | same (ignored when filterable, off for touch)                                                                                                                 | done            |
 | alignItemWithTrigger fallback: trigger within 20px of the top or bottom viewport edge | behavior                                 | same; falls back to anchored positioning                                                                                                                      | implemented now |
@@ -247,7 +247,7 @@ Summary: 121 done, 106 implemented now, 0 N/A.
 
 ## Popup
 
-| item                                                                                       | Base UI                                      | vue-base                                                         | status          |
+| item                                                                                       | Base UI                                      | base-vui                                                         | status          |
 | ------------------------------------------------------------------------------------------ | -------------------------------------------- | ---------------------------------------------------------------- | --------------- |
 | finalFocus                                                                                 | boolean \| ref \| fn(closeType)              | `finalFocus` (`FocusTarget`)                                     | done            |
 | data-open / data-closed / data-align / data-side / data-starting-style / data-ending-style | attributes                                   | same                                                             | done            |
@@ -257,7 +257,7 @@ Summary: 121 done, 106 implemented now, 0 N/A.
 
 ## Arrow
 
-| item                                                               | Base UI                       | vue-base       | status |
+| item                                                               | Base UI                       | base-vui       | status |
 | ------------------------------------------------------------------ | ----------------------------- | -------------- | ------ |
 | part                                                               | `<div>`                       | `Select.Arrow` | done   |
 | data-open / data-closed / data-uncentered / data-align / data-side | attributes                    | same           | done   |
@@ -265,7 +265,7 @@ Summary: 121 done, 106 implemented now, 0 N/A.
 
 ## Item
 
-| item                                                   | Base UI                         | vue-base                                  | status          |
+| item                                                   | Base UI                         | base-vui                                  | status          |
 | ------------------------------------------------------ | ------------------------------- | ----------------------------------------- | --------------- |
 | label                                                  | string                          | `label` (typeahead and filtering)         | done            |
 | value                                                  | any = null                      | `value`                                   | done            |
@@ -278,7 +278,7 @@ Summary: 121 done, 106 implemented now, 0 N/A.
 
 ## Group / GroupLabel / Separator
 
-| item                                     | Base UI                  | vue-base                           | status          |
+| item                                     | Base UI                  | base-vui                           | status          |
 | ---------------------------------------- | ------------------------ | ---------------------------------- | --------------- |
 | Group                                    | `<div role=group>`       | `Select.Group`                     | done            |
 | Group hidden when all items filtered out | `hidden`                 | same                               | implemented now |
@@ -291,14 +291,14 @@ Summary: 121 done, 106 implemented now, 0 N/A.
 
 ## Empty (filterable)
 
-| item        | Base UI                                                   | vue-base           | status          |
+| item        | Base UI                                                   | base-vui           | status          |
 | ----------- | --------------------------------------------------------- | ------------------ | --------------- |
 | part        | `<div role=status aria-live=polite>` when nothing matches | `Select.Empty`     | implemented now |
 | Empty.State | {}                                                        | `SelectEmptyState` | implemented now |
 
 ## ItemText / ItemIndicator
 
-| item                                                                  | Base UI                    | vue-base                              | status          |
+| item                                                                  | Base UI                    | base-vui                              | status          |
 | --------------------------------------------------------------------- | -------------------------- | ------------------------------------- | --------------- |
 | ItemText                                                              | `<div>`                    | `Select.ItemText`                     | done            |
 | ItemText.State                                                        | {}                         | `SelectItemTextState`                 | implemented now |
@@ -308,7 +308,7 @@ Summary: 121 done, 106 implemented now, 0 N/A.
 
 ## ScrollUpArrow / ScrollDownArrow
 
-| item                                        | Base UI         | vue-base                                                                                                          | status          |
+| item                                        | Base UI         | base-vui                                                                                                          | status          |
 | ------------------------------------------- | --------------- | ----------------------------------------------------------------------------------------------------------------- | --------------- |
 | keepMounted                                 | boolean = false | `keepMounted`                                                                                                     | done            |
 | data-direction / data-side / data-visible   | attributes      | same                                                                                                              | done            |
@@ -318,7 +318,7 @@ Summary: 121 done, 106 implemented now, 0 N/A.
 
 ## FilterProvider
 
-| item                                               | Base UI                                             | vue-base                                                     | status          |
+| item                                               | Base UI                                             | base-vui                                                     | status          |
 | -------------------------------------------------- | --------------------------------------------------- | ------------------------------------------------------------ | --------------- |
 | defaultValue                                       | string                                              | `defaultValue`                                               | implemented now |
 | value                                              | string                                              | `modelValue` (`v-model`)                                     | implemented now |
@@ -334,7 +334,7 @@ Summary: 121 done, 106 implemented now, 0 N/A.
 
 ## useFilter
 
-| item                                     | Base UI                                         | vue-base                         | status          |
+| item                                     | Base UI                                         | base-vui                         | status          |
 | ---------------------------------------- | ----------------------------------------------- | -------------------------------- | --------------- |
 | contains / startsWith / endsWith         | locale-aware, ignore case, accents, punctuation | `Select.useFilter(options)`      | implemented now |
 | options.locale                           | Intl.LocalesArgument                            | same (also accepts a getter/ref) | implemented now |
@@ -342,7 +342,7 @@ Summary: 121 done, 106 implemented now, 0 N/A.
 
 ## Keyboard
 
-| item                                                                                                         | Base UI  | vue-base                    | status          |
+| item                                                                                                         | Base UI  | base-vui                    | status          |
 | ------------------------------------------------------------------------------------------------------------ | -------- | --------------------------- | --------------- |
 | ArrowDown / ArrowUp / Enter / Space on trigger open                                                          | behavior | same                        | done            |
 | ArrowUp open highlights the last item when nothing is selected                                               | behavior | same                        | implemented now |
@@ -358,7 +358,7 @@ Summary: 121 done, 106 implemented now, 0 N/A.
 
 ## ARIA and layering
 
-| item                                                                | Base UI  | vue-base                                     | status          |
+| item                                                                | Base UI  | base-vui                                     | status          |
 | ------------------------------------------------------------------- | -------- | -------------------------------------------- | --------------- |
 | combobox trigger + listbox options with aria-selected/aria-disabled | ARIA     | same                                         | done            |
 | filterable: dialog popup holding searchbox and listbox              | ARIA     | same                                         | implemented now |

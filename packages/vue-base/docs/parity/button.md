@@ -2,7 +2,7 @@
 
 Source: https://base-ui.com/react/components/button (API reference, fetched 2026-12-18).
 
-| item                            | Base UI       | vue-base                                                        | status          |
+| item                            | Base UI       | base-vui                                                        | status          |
 | ------------------------------- | ------------- | --------------------------------------------------------------- | --------------- |
 | Button part                     | `<button>`    | `Button`                                                        | done            |
 | `focusableWhenDisabled`         | `false`       | prop                                                            | done            |

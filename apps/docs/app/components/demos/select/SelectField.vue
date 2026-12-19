@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Field, Form, Select } from '@owuzan/vue-base'
+import { Field, Form, Select } from 'base-vui'
 import { PhCaretUpDown, PhCheck } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 

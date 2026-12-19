@@ -13,7 +13,7 @@ const current = computed(() => demos.find((demo) => demo.slug === hash.value) ??
 <template>
   <div class="layout">
     <nav class="nav">
-      <h1>vue-base</h1>
+      <h1>base-vui</h1>
       <ul>
         <li v-for="demo in demos" :key="demo.slug">
           <a :href="`#${demo.slug}`" :aria-current="demo === current ? 'page' : undefined">

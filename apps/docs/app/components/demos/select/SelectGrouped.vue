@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Select } from '@owuzan/vue-base'
+import { Select } from 'base-vui'
 import { PhCaretUpDown, PhCheck } from '@phosphor-icons/vue'
 
 const groups = [

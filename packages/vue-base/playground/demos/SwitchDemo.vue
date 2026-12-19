@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Field, Switch } from 'vue-base'
+import { Field, Switch } from 'base-vui'
 
 const wifi = ref(true)
 </script>

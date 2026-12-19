@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Field, type FieldRootActions } from 'vue-base'
+import { Field, type FieldRootActions } from 'base-vui'
 
 const nameless = ref<FieldRootActions | null>(null)
 

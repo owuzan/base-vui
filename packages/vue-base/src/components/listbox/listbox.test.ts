@@ -131,10 +131,10 @@ describe('Listbox', () => {
 
     it('throws a helpful error outside Listbox.Root', async () => {
       await expect(render(Listbox.List)).rejects.toThrow(
-        '[vue-base] <Listbox.List> must be used within <Listbox.Root>.',
+        '[base-vui] <Listbox.List> must be used within <Listbox.Root>.',
       )
       await expect(render(Listbox.GroupLabel)).rejects.toThrow(
-        '[vue-base] <Listbox.GroupLabel> must be used within <Listbox.Group>.',
+        '[base-vui] <Listbox.GroupLabel> must be used within <Listbox.Group>.',
       )
     })
 

@@ -15,7 +15,7 @@ import {
   PreviewCard,
   Select,
   Tooltip,
-} from '@owuzan/vue-base'
+} from 'base-vui'
 import { ref } from 'vue'
 
 definePageMeta({ layout: 'harness' })

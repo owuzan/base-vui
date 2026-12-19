@@ -10,7 +10,7 @@ export default defineConfig({
   plugins: [
     vue(),
     {
-      name: 'vue-base:ssr-server',
+      name: 'base-vui:ssr-server',
       configureVitest({ vitest }) {
         vitest.onClose(closeSSRServer)
       },
@@ -24,7 +24,7 @@ export default defineConfig({
           // The full build includes the template compiler so tests can use inline `template` strings.
           alias: [
             { find: /^vue$/, replacement: 'vue/dist/vue.esm-bundler.js' },
-            { find: /^vue-base$/, replacement: src },
+            { find: /^base-vui$/, replacement: src },
           ],
         },
         optimizeDeps: {
@@ -57,7 +57,7 @@ export default defineConfig({
       },
       {
         extends: true,
-        resolve: { alias: [{ find: /^vue-base$/, replacement: src }] },
+        resolve: { alias: [{ find: /^base-vui$/, replacement: src }] },
         test: {
           name: 'ssr',
           environment: 'node',

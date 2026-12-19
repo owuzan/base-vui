@@ -115,7 +115,7 @@ function toEvents(component: string, part: string, meta: ComponentMeta): ApiEven
 }
 
 async function dataAttributes(component: string) {
-  const library: Record<string, unknown> = await import('@owuzan/vue-base')
+  const library: Record<string, unknown> = await import('base-vui')
   const namespace = component.replace(/(^|-)(\w)/g, (_, __, char: string) => char.toUpperCase())
   return (part: string) => {
     const read = (suffix: string) =>

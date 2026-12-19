@@ -2,7 +2,7 @@
 
 Source: https://base-ui.com/react/components/form (API reference, fetched 2026-12-18).
 
-| Item                                                              | Base UI                                     | vue-base                                                                                                                                                                               | Status          |
+| Item                                                              | Base UI                                     | base-vui                                                                                                                                                                               | Status          |
 | ----------------------------------------------------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | Form part                                                         | `<form>` with `noValidate`                  | `Form` (`form`, `novalidate`)                                                                                                                                                          | done            |
 | `errors`                                                          | `Record<string, string \| string[]>`        | same; cleared per field on change                                                                                                                                                      | done            |

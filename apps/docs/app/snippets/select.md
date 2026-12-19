@@ -1,5 +1,5 @@
 ```ts import
-import { Select } from '@owuzan/vue-base'
+import { Select } from 'base-vui'
 ```
 
 ```vue anatomy

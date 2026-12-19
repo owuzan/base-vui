@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Listbox } from 'vue-base'
+import { Listbox } from 'base-vui'
 
 const songs = [
   { title: 'Billie Jean', value: 'billie-jean' },

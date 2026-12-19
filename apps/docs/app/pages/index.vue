@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { definePageMeta, useHead } from '#imports'
-import { Tabs } from '@owuzan/vue-base'
+import { Tabs } from 'base-vui'
 import DeployPanel from '~/components/demos/home/DeployPanel.vue'
 import snippets from '~/snippets/home.md?highlight'
 import { site } from '~/site'
@@ -59,7 +59,7 @@ const principles = [
       </div>
     </section>
 
-    <section class="home-principles" aria-label="Why vue-base">
+    <section class="home-principles" aria-label="Why base-vui">
       <div v-for="item in principles" :key="item.title" class="home-principle">
         <h2 class="home-principle-title">{{ item.title }}</h2>
         <p class="home-principle-body">{{ item.body }}</p>

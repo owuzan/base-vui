@@ -14,7 +14,7 @@ function getServer() {
     logLevel: 'error',
     appType: 'custom',
     plugins: [vue()],
-    resolve: { alias: { 'vue-base': `${root}/src/index.ts` } },
+    resolve: { alias: { 'base-vui': `${root}/src/index.ts` } },
     server: { middlewareMode: true, hmr: false, ws: false, watch: null },
   })
   return store.__vueBaseSSRServer

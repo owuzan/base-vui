@@ -1,8 +1,8 @@
 {
-  "name": "@owuzan/vue-base",
+  "name": "base-vui",
   "version": "0.0.0",
   "type": "module",
-  "description": "Headless, accessible Vue 3 components: a port of Base UI",
+  "description": "Unofficial Vue port of Base UI: unstyled, accessible Vue 3 components",
   "license": "MIT",
   "author": "Oğuzhan Yılmaz",
   "repository": {
@@ -13,21 +13,22 @@
   "homepage": "https://github.com/owuzan/vue-base#readme",
   "bugs": "https://github.com/owuzan/vue-base/issues",
   "keywords": [
+    "base-ui",
     "vue",
     "vue3",
+    "nuxt",
     "headless",
+    "unstyled",
+    "accessible",
     "components",
-    "accessibility",
-    "base-ui",
-    "ssr",
-    "nuxt"
+    "ssr"
   ],
-  "module": "./dist/vue-base.js",
+  "module": "./dist/base-vui.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/vue-base.js"
+      "import": "./dist/base-vui.js"
     },
     "./package.json": "./package.json"
   },

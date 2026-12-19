@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Drawer } from 'vue-base'
+import { Drawer } from 'base-vui'
 
 const snapPoint = ref<Drawer.DrawerSnapPoint | null>(0.4)
 const lastReason = ref('')

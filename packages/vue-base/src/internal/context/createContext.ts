@@ -21,7 +21,7 @@ export function missingContextError(
 ): Error {
   const name = currentNamespace(component)
   const or = alternative ? ` or ${alternative}` : ''
-  return new Error(`[vue-base] <${name}.${part}> must be used within <${name}.${parent}>${or}.`)
+  return new Error(`[base-vui] <${name}.${part}> must be used within <${name}.${parent}>${or}.`)
 }
 
 export interface CreatedContext<T> {
@@ -33,7 +33,7 @@ export interface CreatedContext<T> {
 }
 
 export function createContext<T>(component: string, provider = 'Root'): CreatedContext<T> {
-  const key: InjectionKey<T> = Symbol(`vue-base:${component}.${provider}`)
+  const key: InjectionKey<T> = Symbol(`base-vui:${component}.${provider}`)
   return {
     key,
     provide: (value) => {

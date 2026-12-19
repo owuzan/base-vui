@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PreviewCard } from 'vue-base'
+import { PreviewCard } from 'base-vui'
 
 interface Project {
   name: string

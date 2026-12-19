@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Accordion } from 'vue-base'
+import { Accordion } from 'base-vui'
 
 const value = ref<unknown[]>(['one'])
 const items = [

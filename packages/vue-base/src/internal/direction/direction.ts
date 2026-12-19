@@ -10,7 +10,7 @@ import {
 
 export type TextDirection = 'ltr' | 'rtl'
 
-const DirectionKey: InjectionKey<ComputedRef<TextDirection>> = Symbol('vue-base:direction')
+const DirectionKey: InjectionKey<ComputedRef<TextDirection>> = Symbol('base-vui:direction')
 
 export function provideDirection(direction: MaybeRefOrGetter<TextDirection | undefined>) {
   const value = computed(() => toValue(direction) ?? 'ltr')

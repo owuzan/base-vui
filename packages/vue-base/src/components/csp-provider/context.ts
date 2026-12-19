@@ -5,7 +5,7 @@ export interface CSPContext {
   disableStyleElements: () => boolean
 }
 
-export const CSPContextKey: InjectionKey<CSPContext> = Symbol('vue-base:CSPProvider')
+export const CSPContextKey: InjectionKey<CSPContext> = Symbol('base-vui:CSPProvider')
 
 /** CSP settings of the nearest `CSPProvider`, or the defaults outside one. */
 export function useCSPContext(): CSPContext {

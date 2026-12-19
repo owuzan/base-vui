@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Radio, RadioGroup } from 'vue-base'
+import { Radio, RadioGroup } from 'base-vui'
 
 const size = ref<unknown>('m')
 </script>

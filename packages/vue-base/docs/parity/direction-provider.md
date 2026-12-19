@@ -2,7 +2,7 @@
 
 Source: https://base-ui.com/react/utils/direction-provider (API reference, fetched 2026-12-18).
 
-| item                     | Base UI                        | vue-base                                          | status          |
+| item                     | Base UI                        | base-vui                                          | status          |
 | ------------------------ | ------------------------------ | ------------------------------------------------- | --------------- |
 | DirectionProvider part   | renders no element             | renders only its slot                             | done            |
 | `direction`              | `ltr`                          | prop (reactive)                                   | done            |

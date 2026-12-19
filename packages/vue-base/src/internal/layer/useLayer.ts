@@ -55,7 +55,7 @@ export interface LayerApi {
   contains: (target: Node | null | undefined, options?: { triggers?: boolean }) => boolean
 }
 
-const LayerKey: InjectionKey<LayerNode> = Symbol('vue-base:layer')
+const LayerKey: InjectionKey<LayerNode> = Symbol('base-vui:layer')
 
 let nextId = 0
 

@@ -62,8 +62,8 @@ export interface ComboboxItemData {
   index?: number
 }
 
-export const itemCollection = createCollection<ComboboxItemData>('vue-base:combobox-items')
-export const chipCollection = createCollection<undefined>('vue-base:combobox-chips')
+export const itemCollection = createCollection<ComboboxItemData>('base-vui:combobox-items')
+export const chipCollection = createCollection<undefined>('base-vui:combobox-chips')
 
 export interface ComboboxRootContext {
   variant: 'combobox' | 'autocomplete'

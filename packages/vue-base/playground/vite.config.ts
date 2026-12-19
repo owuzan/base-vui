@@ -6,7 +6,7 @@ export default defineConfig({
   root: fileURLToPath(new URL('.', import.meta.url)),
   plugins: [vue()],
   resolve: {
-    alias: { 'vue-base': fileURLToPath(new URL('../src/index.ts', import.meta.url)) },
+    alias: { 'base-vui': fileURLToPath(new URL('../src/index.ts', import.meta.url)) },
   },
   server: { port: 6180, strictPort: true },
 })

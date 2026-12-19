@@ -2,7 +2,7 @@
 
 Bu repo iki şey üretir:
 
-- `packages/vue-base`: npm'e yayınlanan kütüphane (`@owuzan/vue-base`).
+- `packages/vue-base`: npm'e yayınlanan kütüphane (`base-vui`).
 - `apps/docs`: Nuxt 4 sitesi. `nuxt generate` ile tamamen statik olarak üretilir ve Cloudflare Pages'te barındırılır.
 
 Hepsi ücretsiz katmanlarda çalışır: Cloudflare Pages (statik site, ayda 500 build, sınırsız istek ve bant genişliği), GitHub Actions (public repolarda ücretsiz, private repolarda ayda 2000 dakika) ve npm (public paketler ücretsiz).

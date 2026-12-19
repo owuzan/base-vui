@@ -2,9 +2,9 @@
 
 Source: https://base-ui.com/react/utils/merge-props (fetched 2026-12-18).
 
-Public `mergeProps` (exported from `vue-base`) is `mergeBaseUIProps` in `src/utils/mergeProps.ts`. Components keep using the internal `mergeProps` from `src/utils` (Vue order: handlers run left to right, `undefined` never overrides).
+Public `mergeProps` (exported from `base-vui`) is `mergeBaseUIProps` in `src/utils/mergeProps.ts`. Components keep using the internal `mergeProps` from `src/utils` (Vue order: handlers run left to right, `undefined` never overrides).
 
-| item                                          | Base UI                                       | vue-base                                                                                      | status          |
+| item                                          | Base UI                                       | base-vui                                                                                      | status          |
 | --------------------------------------------- | --------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------- |
 | Plain props: rightmost wins                   | `Object.assign` semantics                     | same, `undefined` also overrides                                                              | implemented now |
 | `ref`                                         | rightmost kept, not merged                    | same                                                                                          | implemented now |

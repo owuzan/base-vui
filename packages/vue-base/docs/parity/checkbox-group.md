@@ -2,7 +2,7 @@
 
 Source: https://base-ui.com/react/components/checkbox-group (API reference, fetched 2026-12-18).
 
-| Item                                                             | Base UI                                    | vue-base                                              | Status          |
+| Item                                                             | Base UI                                    | base-vui                                              | Status          |
 | ---------------------------------------------------------------- | ------------------------------------------ | ----------------------------------------------------- | --------------- |
 | CheckboxGroup part                                               | `<div role=group>`                         | same                                                  | done            |
 | `defaultValue`                                                   | `string[]`                                 | same                                                  | done            |

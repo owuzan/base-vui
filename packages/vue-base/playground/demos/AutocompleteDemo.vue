@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Autocomplete, type AutocompleteMode } from 'vue-base'
+import { Autocomplete, type AutocompleteMode } from 'base-vui'
 
 const tags = [
   { id: 't1', value: 'feature' },

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
-import { Progress } from 'vue-base'
+import { Progress } from 'base-vui'
 
 const value = ref(20)
 const playing = ref(true)

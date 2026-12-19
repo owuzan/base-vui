@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { defineComponent, h, ref } from 'vue'
-import { Toast } from 'vue-base'
+import { Toast } from 'base-vui'
 
 const toastManager = Toast.createToastManager()
 const anchoredManager = Toast.createToastManager()

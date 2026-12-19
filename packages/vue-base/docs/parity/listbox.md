@@ -9,9 +9,9 @@ Summary: 57 done, 8 done (mapped).
 
 ## Parts and exports
 
-| item                                         | Base UI                                     | vue-base                                                                      | status        |
+| item                                         | Base UI                                     | base-vui                                                                      | status        |
 | -------------------------------------------- | ------------------------------------------- | ----------------------------------------------------------------------------- | ------------- |
-| Namespace                                    | `ListboxPreview` (`@base-ui/react/listbox`) | `Listbox` (`import { Listbox } from 'vue-base'`)                              | done (mapped) |
+| Namespace                                    | `ListboxPreview` (`@base-ui/react/listbox`) | `Listbox` (`import { Listbox } from 'base-vui'`)                              | done (mapped) |
 | `Root`                                       | no element                                  | no element (renders its slot)                                                 | done          |
 | `Label`                                      | `<div>`                                     | `<div>`                                                                       | done          |
 | `List`                                       | `<div role=listbox>`                        | `<div role=listbox>`                                                          | done          |
@@ -29,7 +29,7 @@ Summary: 57 done, 8 done (mapped).
 
 ## Root
 
-| item                        | Base UI                                                                  | vue-base                                                                       | status        |
+| item                        | Base UI                                                                  | base-vui                                                                       | status        |
 | --------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------- |
 | `value`                     | controlled value (`Value \| Value[] \| null`)                            | `modelValue` / `v-model`                                                       | done (mapped) |
 | `defaultValue`              | uncontrolled initial value                                               | same                                                                           | done          |
@@ -47,7 +47,7 @@ Summary: 57 done, 8 done (mapped).
 
 ## Label, List, Group, GroupLabel
 
-| item                 | Base UI                                                                                       | vue-base                                     | status |
+| item                 | Base UI                                                                                       | base-vui                                     | status |
 | -------------------- | --------------------------------------------------------------------------------------------- | -------------------------------------------- | ------ |
 | Label id             | generated `${rootId}-label`, `id` prop omitted                                                | same                                         | done   |
 | Label press          | focuses the list (focus-visible), which forwards to the tab stop                              | same; double-click doesn't select label text | done   |
@@ -61,7 +61,7 @@ Summary: 57 done, 8 done (mapped).
 
 ## Item and ItemIndicator
 
-| item                          | Base UI                                                                    | vue-base                                                     | status        |
+| item                          | Base UI                                                                    | base-vui                                                     | status        |
 | ----------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------ | ------------- |
 | `value` (required)            | identifies the item                                                        | same                                                         | done          |
 | `label`                       | typeahead text, defaults to text content without `aria-hidden` content     | same                                                         | done          |
@@ -79,7 +79,7 @@ Summary: 57 done, 8 done (mapped).
 
 ## Keyboard and pointer (APG listbox)
 
-| item                                               | Base UI                                                                   | vue-base                     | status |
+| item                                               | Base UI                                                                   | base-vui                     | status |
 | -------------------------------------------------- | ------------------------------------------------------------------------- | ---------------------------- | ------ |
 | Arrows / Home / End                                | move focus, clamp (no wrap), disabled items reachable                     | same                         | done   |
 | Horizontal + RTL                                   | Left/Right, mirrored in RTL                                               | same                         | done   |

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Menu } from 'vue-base'
+import { Menu } from 'base-vui'
 
 const log = ref('')
 const showGrid = ref(true)

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Dialog, Field, Form, Select } from 'vue-base'
+import { Dialog, Field, Form, Select } from 'base-vui'
 
 const fonts = [
   { label: 'Select font', value: null },

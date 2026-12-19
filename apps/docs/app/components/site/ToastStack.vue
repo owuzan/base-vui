@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Toast, useToastManager } from '@owuzan/vue-base'
+import { Toast, useToastManager } from 'base-vui'
 import { PhX } from '@phosphor-icons/vue'
 
 const { toasts } = useToastManager()

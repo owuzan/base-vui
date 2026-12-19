@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ScrollArea } from 'vue-base'
+import { ScrollArea } from 'base-vui'
 
 const paragraphs = Array.from(
   { length: 12 },

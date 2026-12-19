@@ -23,7 +23,7 @@ describe('createContext', () => {
 
   it('throws a consistent error outside the provider', async () => {
     await expect(render(Part)).rejects.toThrow(
-      '[vue-base] <Thing.Part> must be used within <Thing.Root>.',
+      '[base-vui] <Thing.Part> must be used within <Thing.Root>.',
     )
   })
 

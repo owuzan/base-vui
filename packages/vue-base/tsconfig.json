@@ -17,7 +17,7 @@
     "jsx": "preserve",
     "types": ["vite/client", "node", "@vitest/browser-playwright", "vitest-browser-vue"],
     "paths": {
-      "vue-base": ["./src/index.ts"]
+      "base-vui": ["./src/index.ts"]
     }
   },
   "include": [

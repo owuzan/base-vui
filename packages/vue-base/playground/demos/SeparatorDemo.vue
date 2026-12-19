@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Separator } from 'vue-base'
+import { Separator } from 'base-vui'
 </script>
 
 <template>

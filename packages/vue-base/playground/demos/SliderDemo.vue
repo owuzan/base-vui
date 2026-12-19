@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Slider } from 'vue-base'
+import { Slider } from 'base-vui'
 
 const volume = ref(40)
 const committed = ref(40)

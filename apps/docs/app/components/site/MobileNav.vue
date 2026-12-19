@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useRoute } from '#imports'
-import { Drawer } from '@owuzan/vue-base'
+import { Drawer } from 'base-vui'
 import { PhList, PhX } from '@phosphor-icons/vue'
 import { ref, watch } from 'vue'
 

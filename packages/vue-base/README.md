@@ -1,14 +1,14 @@
-# @owuzan/vue-base
+# base-vui
 
-Headless, accessible Vue 3 components: a port of [Base UI](https://base-ui.com) with the same
-parts, data attributes and CSS variables. No styles ship with the library. Works with SSR
+Unofficial Vue port of [Base UI](https://base-ui.com): headless, accessible Vue 3 components
+with the same parts, data attributes and CSS variables. No styles ship with the library. Works with SSR
 (Nuxt, Vite SSR) and client-only apps.
 
 ## Install
 
 ```sh
-pnpm add @owuzan/vue-base
-# or: npm install @owuzan/vue-base
+pnpm add base-vui
+# or: npm install base-vui
 ```
 
 `vue` 3.5 or newer is a peer dependency.
@@ -17,7 +17,7 @@ pnpm add @owuzan/vue-base
 
 ```vue
 <script setup lang="ts">
-import { Dialog } from '@owuzan/vue-base'
+import { Dialog } from 'base-vui'
 </script>
 
 <template>
@@ -59,3 +59,6 @@ right after hydration. Ids come from Vue's `useId`, so server and client ids mat
 ## License
 
 MIT
+
+base-vui is an independent project. It is not affiliated with, endorsed by or sponsored by MUI
+or the Base UI team. "Base UI" is used only to describe what this library ports.

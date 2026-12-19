@@ -2,7 +2,7 @@
 
 Source: https://base-ui.com/react/components/toggle-group (API reference, fetched 2026-12-18).
 
-| item                                                                                   | Base UI                           | vue-base                                         | status          |
+| item                                                                                   | Base UI                           | base-vui                                         | status          |
 | -------------------------------------------------------------------------------------- | --------------------------------- | ------------------------------------------------ | --------------- |
 | ToggleGroup part                                                                       | `<div>` `role=group`              | `ToggleGroup`                                    | done            |
 | `value` / `defaultValue`                                                               | `string[]`                        | `modelValue` (`v-model`) / `defaultValue`        | done            |

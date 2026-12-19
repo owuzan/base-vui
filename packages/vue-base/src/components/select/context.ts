@@ -104,7 +104,7 @@ export interface SelectFilterProviderContext {
 }
 
 export const SelectFilterProviderKey: InjectionKey<SelectFilterProviderContext | null> = Symbol(
-  'vue-base:Select.FilterProvider',
+  'base-vui:Select.FilterProvider',
 )
 
 /** Filtering state of a `Select.Root` inside `Select.FilterProvider`. */

@@ -2,7 +2,7 @@
 
 Source: https://base-ui.com/react/components/fieldset (API reference, fetched 2026-12-18).
 
-| Item                                               | Base UI                                                   | vue-base                                              | Status          |
+| Item                                               | Base UI                                                   | base-vui                                              | Status          |
 | -------------------------------------------------- | --------------------------------------------------------- | ----------------------------------------------------- | --------------- |
 | Root part                                          | `<fieldset>`                                              | `Fieldset.Root` (`fieldset`)                          | done            |
 | Root `disabled`                                    | `boolean`, default `false`, inherited by nested fieldsets | same; disables nested fields                          | done            |

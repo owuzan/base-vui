@@ -59,7 +59,7 @@ export interface SliderThumbData {
   disabled: boolean
 }
 
-export const SliderThumbCollection = createCollection<SliderThumbData>('vue-base:slider-thumbs')
+export const SliderThumbCollection = createCollection<SliderThumbData>('base-vui:slider-thumbs')
 
 export interface SliderRootContext {
   values: ComputedRef<number[]>

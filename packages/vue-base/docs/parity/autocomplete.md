@@ -7,7 +7,7 @@ Summary: 84 done, 45 implemented now, 0 N/A.
 
 ## Parts
 
-| item                    | Base UI | vue-base                  | status |
+| item                    | Base UI | base-vui                  | status |
 | ----------------------- | ------- | ------------------------- | ------ |
 | Autocomplete.Root       | part    | `Autocomplete.Root`       | done   |
 | Autocomplete.InputGroup | part    | `Autocomplete.InputGroup` | done   |
@@ -33,7 +33,7 @@ Summary: 84 done, 45 implemented now, 0 N/A.
 
 ## Root props
 
-| item                 | Base UI                                                                                                                      | vue-base                                                                                                                                           | status                                       |
+| item                 | Base UI                                                                                                                      | base-vui                                                                                                                                           | status                                       |
 | -------------------- | ---------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
 | name                 | `string`                                                                                                                     | `name` (on the input)                                                                                                                              | done                                         |
 | defaultValue         | `string \| number \| string[]`, -                                                                                            | `defaultValue` (stringified), default `''`                                                                                                         | implemented now (number / string[] accepted) |
@@ -73,7 +73,7 @@ Summary: 84 done, 45 implemented now, 0 N/A.
 
 ## Root types
 
-| item                                                                                       | Base UI                                                                                                                                                         | vue-base                                                                                                                                         | status                             |
+| item                                                                                       | Base UI                                                                                                                                                         | base-vui                                                                                                                                         | status                             |
 | ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------- |
 | Root.State                                                                                 | `{}`                                                                                                                                                            | Root slot props                                                                                                                                  | done                               |
 | Root.Actions                                                                               | `{ unmount, close }`                                                                                                                                            | `AutocompleteRootActions` type, exposed methods                                                                                                  | implemented now                    |
@@ -85,7 +85,7 @@ Summary: 84 done, 45 implemented now, 0 N/A.
 
 ## Keyboard / behavior
 
-| item                                      | Base UI                                                                                               | vue-base                                                                                                                 | status                                    |
+| item                                      | Base UI                                                                                               | base-vui                                                                                                                 | status                                    |
 | ----------------------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------- |
 | ArrowDown/ArrowUp while closed            | open + highlight selected or first/last                                                               | same (`list-navigation`)                                                                                                 | done                                      |
 | ArrowDown/ArrowUp while open              | move highlight, loop through input                                                                    | same; virtualized uses filtered indices                                                                                  | done                                      |
@@ -105,7 +105,7 @@ Summary: 84 done, 45 implemented now, 0 N/A.
 
 ## ARIA
 
-| item            | Base UI                                                                                                                 | vue-base                                 | status                                           |
+| item            | Base UI                                                                                                                 | base-vui                                 | status                                           |
 | --------------- | ----------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- | ------------------------------------------------ |
 | Input role/aria | `role=combobox`, `aria-expanded`, `aria-controls`, `aria-autocomplete` = `mode` (`none` when readOnly), `aria-haspopup` | same; `aria-haspopup="grid"` with `grid` | implemented now (grid haspopup, readOnly `none`) |
 | List role       | `listbox` / `grid`, `aria-multiselectable`                                                                              | same                                     | done                                             |
@@ -116,7 +116,7 @@ Summary: 84 done, 45 implemented now, 0 N/A.
 
 ## Part details
 
-| item                    | Base UI                                                                                                                                                                                                           | vue-base                                                                                   | status                                                         |
+| item                    | Base UI                                                                                                                                                                                                           | base-vui                                                                                   | status                                                         |
 | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | -------------------------------------------------------------- |
 | Trigger                 | nativeButton (`true`), disabled                                                                                                                                                                                   | same                                                                                       | done                                                           |
 | Trigger                 | data-popup-open, data-popup-side, data-list-empty, data-pressed, data-disabled, data-readonly, data-required, data-valid, data-invalid, data-dirty, data-touched, data-filled, data-focused (no data-placeholder) | same; the shared Combobox Trigger emits data-placeholder only for the combobox variant     | implemented now (data-placeholder removed)                     |
@@ -157,7 +157,7 @@ Summary: 84 done, 45 implemented now, 0 N/A.
 
 ## Exports / helpers
 
-| item                                                                                                                                           | Base UI                          | vue-base                                                                                                     | status                     |
+| item                                                                                                                                           | Base UI                          | base-vui                                                                                                     | status                     |
 | ---------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------ | -------------------------- |
 | useFilter                                                                                                                                      | `(options?) => Filter`           | `useFilter`, `useAutocompleteFilter` (reactive options)                                                      | done                       |
 | useFilteredItems                                                                                                                               | `() => T[]`                      | `useFilteredItems<T>()` returns `ComputedRef<T[]>` (call in a component inside `Root`)                       | implemented now            |

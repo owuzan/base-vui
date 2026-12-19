@@ -2,7 +2,7 @@
 
 Source: https://base-ui.com/react/components/toggle (API reference, fetched 2026-12-18).
 
-| item                                                                 | Base UI                           | vue-base                                         | status          |
+| item                                                                 | Base UI                           | base-vui                                         | status          |
 | -------------------------------------------------------------------- | --------------------------------- | ------------------------------------------------ | --------------- |
 | Toggle part                                                          | `<button>`                        | `Toggle` (`aria-pressed`)                        | done            |
 | `pressed` / `defaultPressed`                                         | controlled / `false`              | `pressed` (`v-model:pressed`) / `defaultPressed` | done            |

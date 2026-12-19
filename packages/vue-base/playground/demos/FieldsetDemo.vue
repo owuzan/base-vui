@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Field, Fieldset } from 'vue-base'
+import { Field, Fieldset } from 'base-vui'
 
 const disabled = ref(false)
 </script>

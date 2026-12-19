@@ -2,7 +2,7 @@
 
 Source: https://base-ui.com/react/components/separator (API reference, fetched 2026-12-18).
 
-| item                            | Base UI                  | vue-base                                         | status          |
+| item                            | Base UI                  | base-vui                                         | status          |
 | ------------------------------- | ------------------------ | ------------------------------------------------ | --------------- |
 | Separator part                  | `<div>` `role=separator` | `Separator` (`aria-orientation`)                 | done            |
 | `orientation`                   | `horizontal`             | prop                                             | done            |

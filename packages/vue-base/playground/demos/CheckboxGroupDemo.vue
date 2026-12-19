@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Checkbox, CheckboxGroup, Field } from 'vue-base'
+import { Checkbox, CheckboxGroup, Field } from 'base-vui'
 
 const fruits = ['fuji', 'gala', 'granny-smith']
 const value = ref<string[]>(['gala'])

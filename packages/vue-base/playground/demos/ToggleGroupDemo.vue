@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Toggle, ToggleGroup } from 'vue-base'
+import { Toggle, ToggleGroup } from 'base-vui'
 
 const align = ref(['left'])
 const formats = ref<string[]>([])

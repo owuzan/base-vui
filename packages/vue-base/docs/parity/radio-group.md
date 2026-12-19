@@ -2,7 +2,7 @@
 
 Source: https://base-ui.com/react/components/radio-group (API reference, fetched 2026-12-18).
 
-| Item                                                                        | Base UI                                                                         | vue-base                                                                                                                                         | Status          |
+| Item                                                                        | Base UI                                                                         | base-vui                                                                                                                                         | Status          |
 | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | --------------- |
 | RadioGroup part                                                             | `<div role=radiogroup>`                                                         | same                                                                                                                                             | done            |
 | `name`                                                                      | `string`                                                                        | same (Field name wins); set on every radio's hidden input                                                                                        | done            |

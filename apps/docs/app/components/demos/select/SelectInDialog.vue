@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Dialog, Select } from '@owuzan/vue-base'
+import { Dialog, Select } from 'base-vui'
 import { PhCaretUpDown, PhCheck } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 

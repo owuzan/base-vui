@@ -1,18 +1,18 @@
 ```sh pnpm
-pnpm add @owuzan/vue-base
+pnpm add base-vui
 ```
 
 ```sh npm
-npm install @owuzan/vue-base
+npm install base-vui
 ```
 
 ```ts import
-import { Dialog, Select, Toast } from '@owuzan/vue-base'
+import { Dialog, Select, Toast } from 'base-vui'
 ```
 
 ```vue first
 <script setup lang="ts">
-import { Dialog } from '@owuzan/vue-base'
+import { Dialog } from 'base-vui'
 </script>
 
 <template>

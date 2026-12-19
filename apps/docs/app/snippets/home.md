@@ -1,5 +1,5 @@
 ```sh install
-pnpm add @owuzan/vue-base
+pnpm add base-vui
 ```
 
 ```vue usage

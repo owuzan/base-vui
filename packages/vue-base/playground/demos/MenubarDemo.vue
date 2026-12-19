@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Menu, Menubar } from 'vue-base'
+import { Menu, Menubar } from 'base-vui'
 
 const log = ref('')
 const menus = [

@@ -2,7 +2,7 @@
 
 Source: https://base-ui.com/react/components/accordion (API reference, fetched 2026-12-18).
 
-| item                                                                                                  | Base UI                           | vue-base                                                  | status          |
+| item                                                                                                  | Base UI                           | base-vui                                                  | status          |
 | ----------------------------------------------------------------------------------------------------- | --------------------------------- | --------------------------------------------------------- | --------------- |
 | Root part                                                                                             | `<div>`                           | `Accordion.Root` renders `div`                            | done            |
 | Root `value` / `defaultValue`                                                                         | `Value[]`                         | `modelValue` (`v-model`) / `defaultValue`                 | done            |

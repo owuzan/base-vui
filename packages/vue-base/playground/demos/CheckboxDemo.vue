@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Checkbox, Field, Form } from 'vue-base'
+import { Checkbox, Field, Form } from 'base-vui'
 
 const checked = ref(false)
 const submitted = ref<Record<string, unknown>>()

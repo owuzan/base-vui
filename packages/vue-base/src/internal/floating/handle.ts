@@ -68,7 +68,7 @@ export class PopupHandleBase<Payload = unknown> implements PopupHandle<Payload> 
     const trigger = triggerId ? this.store.ids.get(triggerId) : undefined
     if (triggerId && !trigger && this.anchoredName) {
       throw new Error(
-        `[vue-base] ${this.anchoredName}Handle.open() was called with the trigger id "${triggerId}", ` +
+        `[base-vui] ${this.anchoredName}Handle.open() was called with the trigger id "${triggerId}", ` +
           'but no matching trigger is registered with this handle.',
       )
     }

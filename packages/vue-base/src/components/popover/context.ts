@@ -69,7 +69,7 @@ export const providePopoverPositionerContext = PositionerContext.provide
 export const usePopoverPositionerContext = PositionerContext.use
 export const useOptionalPopoverPositionerContext = PositionerContext.useOptional
 
-const ClosePartKey: InjectionKey<Ref<number>> = Symbol('vue-base:popover-close-part')
+const ClosePartKey: InjectionKey<Ref<number>> = Symbol('base-vui:popover-close-part')
 
 /** Called by the Popup: only `Popover.Close` parts rendered inside it count. */
 export function providePopoverClosePart(count: Ref<number>) {

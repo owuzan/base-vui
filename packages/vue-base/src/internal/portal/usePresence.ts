@@ -10,7 +10,7 @@ import {
 import type { PortalContainer } from './Portal.vue'
 
 const PortalKeepMountedKey: InjectionKey<ComputedRef<boolean>> = Symbol(
-  'vue-base:portal-keep-mounted',
+  'base-vui:portal-keep-mounted',
 )
 
 /** Called by a component's Portal part to share its `keepMounted` prop with the popup inside. */

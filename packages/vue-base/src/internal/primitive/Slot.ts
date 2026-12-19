@@ -18,7 +18,7 @@ export const Slot = defineComponent({
       const children = flatten(slots.default?.() ?? []).filter((node) => node.type !== Comment)
       if (children.length !== 1) {
         if (import.meta.env?.DEV && children.length > 1) {
-          throw new Error('[vue-base] `asChild` expects exactly one child element.')
+          throw new Error('[base-vui] `asChild` expects exactly one child element.')
         }
         return children
       }

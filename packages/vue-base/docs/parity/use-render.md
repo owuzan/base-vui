@@ -2,7 +2,7 @@
 
 Source: https://base-ui.com/react/utils/use-render (fetched 2026-12-18).
 
-`useRender(params)` (`src/internal/primitive/useRender.ts`, exported from `vue-base`) returns a render function to return from `setup`. Pass `params` as a getter so props, state and attrs are read reactively on every render:
+`useRender(params)` (`src/internal/primitive/useRender.ts`, exported from `base-vui`) returns a render function to return from `setup`. Pass `params` as a getter so props, state and attrs are read reactively on every render:
 
 ```ts
 const Counter = defineComponent({
@@ -21,7 +21,7 @@ const Counter = defineComponent({
 })
 ```
 
-| item                       | Base UI                                                         | vue-base                                                                                                                                        | status          |
+| item                       | Base UI                                                         | base-vui                                                                                                                                        | status          |
 | -------------------------- | --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | `defaultTagName`           | default `'div'`                                                 | same                                                                                                                                            | implemented now |
 | `render` element           | `React.cloneElement` with merged props                          | VNode: props merged with `mergeProps` (element props win), keeps its children or uses the default slot                                          | implemented now |
