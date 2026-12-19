@@ -1,0 +1,436 @@
+.toggle {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: transparent;
+  color: var(--text-color-kumo-subtle);
+  font-size: var(--text-base);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  transition:
+    background-color var(--duration),
+    color var(--duration),
+    box-shadow var(--duration);
+}
+
+.toggle[data-size='sm'] {
+  height: 30px;
+  padding: 0 8px;
+}
+
+.toggle[data-shape='square'] {
+  width: 36px;
+  padding: 0;
+}
+
+.toggle[data-size='sm'][data-shape='square'] {
+  width: 30px;
+}
+
+.toggle:hover:not([data-disabled]) {
+  background: var(--color-kumo-tint);
+  color: var(--text-color-kumo-default);
+}
+
+.toggle[data-pressed] {
+  background: var(--color-kumo-fill);
+  color: var(--text-color-kumo-strong);
+}
+
+.toggle[data-pressed]:hover:not([data-disabled]) {
+  background: var(--color-kumo-fill-hover);
+}
+
+.toggle:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-kumo-brand);
+}
+
+.toggle[data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.toggle-favorite[data-pressed],
+.toggle-favorite[data-pressed]:hover:not([data-disabled]) {
+  background: var(--color-kumo-danger-tint);
+  color: var(--text-color-kumo-danger);
+}
+
+.toggle-outline {
+  background: var(--color-kumo-base);
+  color: var(--text-color-kumo-default);
+  box-shadow:
+    0 0 0 1px var(--color-kumo-line),
+    var(--shadow-xs);
+}
+
+.toggle-outline[data-pressed],
+.toggle-outline[data-pressed]:hover:not([data-disabled]) {
+  background: var(--color-kumo-info-tint);
+  color: var(--text-color-kumo-info);
+  box-shadow: 0 0 0 1px color-mix(in oklch, var(--text-color-kumo-info) 45%, transparent);
+}
+
+.toggle-outline:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-kumo-brand);
+}
+
+.toggle-stack {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.toggle-call {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 320px;
+}
+
+.toggle-call-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(circle at 30% 25%, var(--color-kumo-info-tint), transparent 60%),
+    radial-gradient(circle at 75% 80%, var(--color-kumo-success-tint), transparent 55%),
+    var(--color-kumo-recessed);
+  box-shadow: 0 0 0 1px var(--color-kumo-line);
+}
+
+.toggle-call-tile[data-camera-off] {
+  background: var(--color-kumo-recessed);
+}
+
+.toggle-call-avatar {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  background: var(--color-kumo-contrast);
+  color: var(--text-color-kumo-inverse);
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.toggle-call-name {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--radius-md);
+  background: var(--color-kumo-base);
+  color: var(--text-color-kumo-default);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  box-shadow: var(--shadow-xs);
+}
+
+.toggle-call-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.toggle-call-control {
+  border-radius: 999px;
+  background: var(--color-kumo-base);
+  color: var(--text-color-kumo-default);
+  box-shadow:
+    0 0 0 1px var(--color-kumo-line),
+    var(--shadow-xs);
+}
+
+.toggle-call-control[data-pressed],
+.toggle-call-control[data-pressed]:hover:not([data-disabled]) {
+  background: var(--color-kumo-danger-tint);
+  color: var(--text-color-kumo-danger);
+  box-shadow: 0 0 0 1px color-mix(in oklch, var(--text-color-kumo-danger) 40%, transparent);
+}
+
+.toggle-call-control:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-kumo-brand);
+}
+
+.toggle-editor {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  max-width: 480px;
+  min-width: 0;
+}
+
+.toggle-editor-bar {
+  display: flex;
+  gap: 2px;
+  justify-self: start;
+  padding: 2px;
+  border-radius: var(--radius-lg);
+  background: var(--color-kumo-recessed);
+  box-shadow: 0 0 0 1px color-mix(in oklch, var(--color-kumo-hairline) 70%, transparent);
+}
+
+.toggle-editor-bar .toggle[data-pressed] {
+  background: var(--color-kumo-base);
+  box-shadow:
+    0 0 0 1px var(--color-kumo-line),
+    var(--shadow-xs);
+}
+
+.toggle-editor-bar .toggle:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-kumo-brand);
+}
+
+.toggle-editor-code {
+  overflow-x: auto;
+  padding: 12px 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-kumo-base);
+  box-shadow:
+    0 0 0 1px var(--color-kumo-line),
+    var(--shadow-xs);
+  color: var(--text-color-kumo-default);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  outline: none;
+}
+
+.toggle-editor-code:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-kumo-brand);
+}
+
+.toggle-editor-line {
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+  padding: 0 14px;
+}
+
+.toggle-editor-code[data-wrap] .toggle-editor-line {
+  width: auto;
+}
+
+.toggle-editor-number {
+  flex-shrink: 0;
+  width: 2ch;
+  margin-inline-end: 14px;
+  color: var(--text-color-kumo-inactive);
+  text-align: end;
+  user-select: none;
+}
+
+.toggle-editor-text {
+  min-width: 0;
+  font: inherit;
+  white-space: pre;
+}
+
+.toggle-editor-code[data-wrap] .toggle-editor-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.toggle-tooltip {
+  padding: 4px 8px;
+  border-radius: var(--radius-md);
+  background: var(--color-kumo-contrast);
+  color: var(--text-color-kumo-inverse);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 18px;
+  box-shadow: var(--shadow-sm);
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--duration),
+    transform var(--duration) var(--ease-out);
+}
+
+.toggle-tooltip[data-starting-style],
+.toggle-tooltip[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+.toggle-tooltip[data-instant] {
+  transition: none;
+}
+
+.toggle-tooltip-key {
+  margin-inline-start: 8px;
+  color: color-mix(in oklch, var(--text-color-kumo-inverse) 60%, transparent);
+  font-weight: 400;
+}
+
+.toggle-list {
+  display: grid;
+  width: 100%;
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+  border-radius: var(--radius-lg);
+  background: var(--color-kumo-base);
+  box-shadow:
+    0 0 0 1px var(--color-kumo-line),
+    var(--shadow-xs);
+}
+
+.toggle-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 8px 4px 14px;
+  color: var(--text-color-kumo-default);
+  font-size: var(--text-base);
+}
+
+.toggle-list-item + .toggle-list-item {
+  border-top: 1px solid var(--color-kumo-hairline);
+}
+
+.toggle-pin[data-pressed],
+.toggle-pin[data-pressed]:hover:not([data-disabled]) {
+  background: transparent;
+  color: var(--text-color-kumo-link);
+}
+
+.toggle-dialog-header {
+  padding-bottom: 20px;
+}
+
+.toggle-cards {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+}
+
+.toggle-card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 40px 12px 14px;
+  border-radius: var(--radius-lg);
+  background: var(--color-kumo-base);
+  box-shadow:
+    0 0 0 1px var(--color-kumo-line),
+    var(--shadow-xs);
+  color: var(--text-color-kumo-default);
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  transition:
+    background-color var(--duration),
+    box-shadow var(--duration);
+}
+
+.toggle-card:hover:not([data-disabled]) {
+  background: var(--color-kumo-tint);
+}
+
+.toggle-card[data-pressed] {
+  background: color-mix(in oklch, var(--color-kumo-info-tint) 60%, var(--color-kumo-base));
+  box-shadow:
+    0 0 0 1px color-mix(in oklch, var(--text-color-kumo-info) 50%, transparent),
+    var(--shadow-xs);
+}
+
+.toggle-card:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-kumo-brand);
+}
+
+.toggle-card-icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--text-color-kumo-subtle);
+}
+
+.toggle-card[data-pressed] .toggle-card-icon {
+  color: var(--text-color-kumo-info);
+}
+
+.toggle-card-body {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+
+.toggle-card-title {
+  color: var(--text-color-kumo-strong);
+  font-size: var(--text-base);
+  font-weight: 600;
+}
+
+.toggle-card-description {
+  color: var(--text-color-kumo-subtle);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.toggle-card-price {
+  flex-shrink: 0;
+  color: var(--text-color-kumo-default);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.toggle-card-check {
+  position: absolute;
+  top: 13px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  color: transparent;
+  box-shadow: inset 0 0 0 1px var(--color-kumo-line);
+  transition:
+    background-color var(--duration),
+    color var(--duration);
+}
+
+.toggle-card[data-pressed] .toggle-card-check {
+  background: var(--color-kumo-brand);
+  color: var(--text-color-kumo-inverse);
+  box-shadow: none;
+}
+
+.toggle-composer-text {
+  height: auto;
+  padding-block: 8px;
+  resize: vertical;
+}
+
+.toggle-composer-options {
+  display: flex;
+  gap: 4px;
+}
+
+.toggle-composer-footer {
+  justify-content: space-between;
+}
