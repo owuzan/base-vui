@@ -23,6 +23,18 @@ const Capture = defineComponent({
   },
 })
 
+const TypedList = defineComponent({
+  setup() {
+    const { toasts } = Toast.useToastManager<{ progress: number }>()
+    return () =>
+      toasts.value.map((toast) =>
+        h(Toast.Root, { key: toast.id, toast }, () =>
+          h('span', { 'data-testid': 'typed-progress' }, String(toast.data?.progress)),
+        ),
+      )
+  },
+})
+
 const List = defineComponent({
   components: {
     ToastRoot: Toast.Root,
@@ -347,6 +359,17 @@ describe('Toast', () => {
       await global.promise(p, { loading: 'l', success: 's', error: 'e' })
       await expect.poll(() => manager.toasts.value[0]?.type).toBe('success')
     })
+  })
+
+  it('accepts a manager typed with its own toast data', async () => {
+    const typed = Toast.createToastManager<{ progress: number }>()
+    await render(() =>
+      h(Toast.Provider, { toastManager: typed }, () =>
+        h(Toast.Portal, () => h(Toast.Viewport, () => h(TypedList))),
+      ),
+    )
+    typed.add({ title: 'Upload', data: { progress: 40 } })
+    await expect.element(page.getByTestId('typed-progress')).toHaveTextContent('40')
   })
 
   describe('timers', () => {

@@ -9,8 +9,8 @@ export interface ToastProviderProps {
   limit?: number
   /** Default auto-dismiss delay in ms. `0` disables it. */
   timeout?: number
-  /** A global manager created with `createToastManager()`. */
-  toastManager?: ToastManager
+  /** A global manager created with `createToastManager()`, with any toast `data` type. */
+  toastManager?: ToastManager<any> // eslint-disable-line @typescript-eslint/no-explicit-any
 }
 
 export type ToastProviderState = Record<string, never>
