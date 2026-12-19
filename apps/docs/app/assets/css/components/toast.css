@@ -1,0 +1,207 @@
+.toast-row {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.toast-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.toast-action {
+  flex-shrink: 0;
+}
+
+.toast-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-self: flex-start;
+  margin-top: 1px;
+  color: var(--text-color-kumo-subtle);
+}
+
+.toast-icon:empty {
+  display: none;
+}
+
+.toast[data-type='success'] .toast-icon {
+  color: var(--text-color-kumo-success);
+}
+
+.toast[data-type='error'] .toast-icon {
+  color: var(--text-color-kumo-danger);
+}
+
+.toast-spinner {
+  animation: toast-spin 1s linear infinite;
+}
+
+@keyframes toast-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.toast-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toast-count {
+  transition:
+    scale 300ms var(--ease-out),
+    background-color 600ms;
+}
+
+@starting-style {
+  .toast-count {
+    scale: 1.3;
+    background-color: var(--color-kumo-brand);
+  }
+}
+
+.toast-top-viewport {
+  --gap: 12px;
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  z-index: 60;
+  width: calc(100% - 2rem);
+  max-width: 360px;
+  translate: -50% 0;
+  outline: none;
+}
+
+.toast-top {
+  --scale: calc(max(0, 1 - (var(--toast-index) * 0.05)));
+  --height: var(--toast-frontmost-height, var(--toast-height));
+  --offset-y: calc(
+    var(--toast-offset-y) + (var(--toast-index) * var(--gap)) + var(--toast-swipe-movement-y)
+  );
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: calc(1000 - var(--toast-index));
+  height: var(--height);
+  padding: 12px 16px;
+  border-radius: var(--radius-xl);
+  background: var(--color-kumo-base);
+  background-clip: padding-box;
+  color: var(--text-color-kumo-default);
+  box-shadow:
+    0 0 0 1px var(--color-kumo-line),
+    var(--shadow-lg);
+  user-select: none;
+  transform: translateX(var(--toast-swipe-movement-x))
+    translateY(calc(var(--toast-swipe-movement-y) + var(--toast-index) * var(--gap)))
+    scale(var(--scale));
+  transform-origin: top center;
+  transition:
+    transform 400ms var(--ease-out),
+    opacity 400ms,
+    height 200ms;
+}
+
+.toast-top::after {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  width: 100%;
+  height: calc(var(--gap) + 1px);
+}
+
+.toast-top[data-expanded] {
+  height: var(--toast-height);
+  transform: translateX(var(--toast-swipe-movement-x)) translateY(var(--offset-y));
+}
+
+.toast-top[data-swiping] {
+  transition: none;
+}
+
+.toast-top[data-limited] {
+  opacity: 0;
+}
+
+.toast-top[data-starting-style],
+.toast-top[data-ending-style] {
+  opacity: 0;
+  transform: translateY(-150%);
+}
+
+.toast-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 36px;
+  padding: 0 4px 0 12px;
+  border-radius: var(--radius-lg);
+  background: var(--color-kumo-control);
+  box-shadow:
+    0 0 0 1px var(--color-kumo-line),
+    var(--shadow-xs);
+}
+
+.toast-key-value {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-color-kumo-default);
+}
+
+.toast-anchored-positioner {
+  z-index: 60;
+}
+
+.toast-anchored {
+  padding: 6px 10px;
+  border-radius: var(--radius-md);
+  background: var(--color-kumo-contrast);
+  color: var(--text-color-kumo-inverse);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  box-shadow: var(--shadow-lg);
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--duration),
+    transform var(--duration) var(--ease-out);
+}
+
+.toast-anchored[data-starting-style],
+.toast-anchored[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+.toast-arrow {
+  width: 10px;
+  height: 10px;
+  background: var(--color-kumo-contrast);
+  rotate: 45deg;
+}
+
+.toast-arrow[data-side='top'] {
+  bottom: -4px;
+}
+
+.toast-arrow[data-side='bottom'] {
+  top: -4px;
+}
+
+.toast-anchored-text {
+  position: relative;
+}
+
+.toast-menu-trigger {
+  margin-inline-end: auto;
+}
+
+.toast-api {
+  margin-top: 40px;
+}
