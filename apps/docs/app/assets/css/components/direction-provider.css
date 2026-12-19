@@ -1,0 +1,13 @@
+.direction-provider-frame {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  width: min(100%, 320px);
+}
+
+.direction-provider-stack {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  width: 100%;
+}
