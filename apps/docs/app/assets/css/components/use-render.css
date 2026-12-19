@@ -1,0 +1,69 @@
+.use-render-counter {
+  font-variant-numeric: tabular-nums;
+}
+
+.use-render-counter-parity {
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--color-kumo-fill);
+  color: var(--text-color-kumo-subtle);
+  font-size: var(--text-xs);
+  transition:
+    background-color var(--duration),
+    color var(--duration);
+}
+
+.use-render-counter[data-odd] .use-render-counter-parity {
+  background: var(--color-kumo-info-tint);
+  color: var(--text-color-kumo-info);
+}
+
+.use-render-stack {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  width: min(100%, 360px);
+}
+
+.use-render-text {
+  margin: 0;
+  color: var(--text-color-kumo-default);
+  font-size: var(--text-base);
+  text-align: center;
+}
+
+.use-render-text:is(a) {
+  color: var(--text-color-kumo-link);
+  text-underline-offset: 3px;
+}
+
+.use-render-like[aria-pressed='true'] {
+  color: var(--text-color-kumo-danger);
+}
+
+.use-render-form {
+  display: grid;
+  gap: 12px;
+  width: min(100%, 360px);
+}
+
+.use-render-textarea {
+  height: auto;
+  min-height: 60px;
+  padding: 8px 12px;
+  line-height: 20px;
+  resize: none;
+  overflow: hidden;
+}
+
+.use-render-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.use-render-row .demo-readout {
+  flex-basis: auto;
+  margin: 0;
+}
