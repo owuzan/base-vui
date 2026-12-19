@@ -273,6 +273,14 @@ describe('PreviewCard', () => {
   })
 
   describe('handle', () => {
+    it('types the root slot payload from the handle', () => {
+      type Person = { name: string }
+      type Root = typeof PreviewCard.Root<Person>
+      type Slots = NonNullable<ReturnType<Root>['__ctx']>['slots']
+      type SlotState = Parameters<NonNullable<Slots['default']>>[0]
+      expectTypeOf<SlotState['payload']>().toEqualTypeOf<Person | undefined>()
+    })
+
     it('exports Handle as a constructible class that createHandle instantiates', async () => {
       const created = PreviewCard.createHandle<string>()
       expect(created).toBeInstanceOf(PreviewCard.Handle)

@@ -1,5 +1,5 @@
-<script setup lang="ts">
-import { computed, ref, shallowRef } from 'vue'
+<script setup lang="ts" generic="Payload = unknown">
+import { computed, ref, shallowRef, type ComputedRef } from 'vue'
 import type { VirtualElement } from '@floating-ui/vue'
 import {
   createPopupStore,
@@ -24,13 +24,13 @@ import {
 } from './context'
 import { createInlineAnchor } from './inlineAnchor'
 
-export interface PreviewCardRootProps {
+export interface PreviewCardRootProps<Payload = unknown> {
   /** Whether the preview card is open (controlled). Use with `v-model:open`. */
   open?: boolean
   /** Whether the preview card is initially open (uncontrolled). */
   defaultOpen?: boolean
   /** Connects detached triggers created with `createHandle()` and opens it imperatively. */
-  handle?: PopupHandle<unknown>
+  handle?: PopupHandle<Payload>
   /** Id of the trigger the popup is anchored to (controlled, `v-model:trigger-id`). */
   triggerId?: string | null
   /** Id of the trigger an initially open popup is anchored to (uncontrolled). */
@@ -39,15 +39,15 @@ export interface PreviewCardRootProps {
   actionsRef?: PopupActionsRef
 }
 
-export interface PreviewCardRootState {
+export interface PreviewCardRootState<Payload = unknown> {
   open: boolean
   /** Payload of the active trigger. */
-  payload: unknown
+  payload: Payload | undefined
 }
 
 export type PreviewCardRootActions = PopupRootActions
 
-const props = withDefaults(defineProps<PreviewCardRootProps>(), {
+const props = withDefaults(defineProps<PreviewCardRootProps<Payload>>(), {
   open: undefined,
   defaultOpen: false,
   triggerId: undefined,
@@ -62,7 +62,7 @@ const emit = defineEmits<{
   'update:triggerId': [triggerId: string | null]
 }>()
 
-defineSlots<{ default?: (state: PreviewCardRootState) => unknown }>()
+defineSlots<{ default?: (state: PreviewCardRootState<Payload>) => unknown }>()
 
 const open = useControllableState({
   prop: () => props.open,
@@ -162,7 +162,7 @@ const payload = usePopupHandleRoot({
     isOpen: () => open.value,
   },
   activeTrigger: () => anchorTrigger.value,
-})
+}) as ComputedRef<Payload | undefined>
 
 useActiveTriggerId({
   store,
