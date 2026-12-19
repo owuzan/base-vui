@@ -1,0 +1,171 @@
+.checkbox-group-demo {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+}
+
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--text-color-kumo-default);
+}
+
+.checkbox-group-caption {
+  font-size: var(--text-base);
+  font-weight: 500;
+}
+
+.checkbox-group-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--text-base);
+  line-height: 20px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-group-item label {
+  cursor: pointer;
+}
+
+.checkbox-group-item:has([data-disabled]) {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.checkbox-group-checkbox {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-kumo-control);
+  box-shadow: 0 0 0 1px var(--color-kumo-line);
+  color: var(--text-color-kumo-inverse);
+  cursor: inherit;
+  transition:
+    background-color var(--duration),
+    box-shadow var(--duration);
+}
+
+.checkbox-group-checkbox[data-checked],
+.checkbox-group-checkbox[data-indeterminate] {
+  background: var(--color-kumo-brand);
+  box-shadow: 0 0 0 1px var(--color-kumo-brand);
+}
+
+.checkbox-group-checkbox[data-invalid] {
+  box-shadow: 0 0 0 1px var(--color-kumo-danger);
+}
+
+.checkbox-group-checkbox:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--color-kumo-base),
+    0 0 0 4px var(--color-kumo-brand);
+}
+
+.checkbox-group-indicator {
+  display: flex;
+  transition:
+    opacity var(--duration),
+    scale var(--duration) var(--ease-out);
+}
+
+.checkbox-group-indicator[data-starting-style],
+.checkbox-group-indicator[data-ending-style] {
+  opacity: 0;
+  scale: 0.6;
+}
+
+.checkbox-group-tree {
+  padding-inline-start: 26px;
+}
+
+.checkbox-group-parent {
+  margin-inline-start: -26px;
+  font-weight: 500;
+}
+
+.checkbox-group-cards {
+  align-items: stretch;
+  width: min(100%, 360px);
+}
+
+.checkbox-group-cards .checkbox-group-parent {
+  margin: 0 0 4px;
+}
+
+.checkbox-group-card {
+  align-items: flex-start;
+  padding: 10px 12px;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 0 0 1px var(--color-kumo-line);
+  transition:
+    background-color var(--duration),
+    box-shadow var(--duration);
+}
+
+.checkbox-group-card:has([data-checked]) {
+  background: var(--color-kumo-tint);
+}
+
+.checkbox-group-card .checkbox-group-checkbox {
+  margin-top: 2px;
+}
+
+.checkbox-group-item-text {
+  display: grid;
+  gap: 2px;
+}
+
+.checkbox-group-item-label {
+  font-weight: 500;
+}
+
+.checkbox-group-item-description {
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  color: var(--text-color-kumo-subtle);
+}
+
+.checkbox-group-form {
+  width: min(100%, 320px);
+}
+
+.checkbox-group-fieldset {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.checkbox-group-form .checkbox-group {
+  gap: 12px;
+}
+
+.checkbox-group-form .checkbox-group-item {
+  align-items: flex-start;
+  cursor: default;
+}
+
+.checkbox-group-form .checkbox-group-checkbox {
+  margin-top: 2px;
+}
+
+.checkbox-group-form .checkbox-group-item-label {
+  cursor: pointer;
+}
+
+.checkbox-group-test {
+  margin-inline-end: auto;
+}
