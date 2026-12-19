@@ -1,0 +1,170 @@
+.checkbox {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-kumo-control);
+  color: #fff;
+  box-shadow: 0 0 0 1px var(--color-kumo-line);
+  cursor: pointer;
+  transition:
+    background-color var(--duration),
+    box-shadow var(--duration);
+}
+
+.checkbox:hover:not([data-disabled], [data-readonly], [data-checked], [data-indeterminate]) {
+  box-shadow: 0 0 0 1px color-mix(in oklch, var(--color-kumo-focus) 50%, var(--color-kumo-line));
+}
+
+.checkbox:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--color-kumo-base),
+    0 0 0 4px var(--color-kumo-brand);
+}
+
+.checkbox[data-checked],
+.checkbox[data-indeterminate] {
+  background: var(--color-kumo-brand);
+  box-shadow: 0 0 0 1px var(--color-kumo-brand);
+}
+
+.checkbox[data-checked]:focus-visible,
+.checkbox[data-indeterminate]:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--color-kumo-base),
+    0 0 0 4px var(--color-kumo-brand);
+}
+
+.checkbox[data-readonly] {
+  cursor: default;
+}
+
+.checkbox[data-readonly][data-checked] {
+  background: var(--text-color-kumo-subtle);
+  box-shadow: 0 0 0 1px var(--text-color-kumo-subtle);
+}
+
+.checkbox[data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.checkbox[data-invalid] {
+  box-shadow: 0 0 0 1px var(--color-kumo-danger);
+}
+
+.checkbox-indicator {
+  display: flex;
+  transition:
+    opacity var(--duration),
+    scale var(--duration) var(--ease-out);
+}
+
+.checkbox-indicator[data-starting-style],
+.checkbox-indicator[data-ending-style] {
+  opacity: 0;
+  scale: 0.6;
+}
+
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--text-base);
+  line-height: 20px;
+  color: var(--text-color-kumo-default);
+  user-select: none;
+  cursor: pointer;
+}
+
+.checkbox-label:has([data-disabled]) {
+  cursor: not-allowed;
+}
+
+.checkbox-stack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 20px;
+}
+
+.checkbox-list {
+  display: grid;
+  gap: 12px;
+  width: min(100%, 300px);
+}
+
+.checkbox-list-header {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-kumo-hairline);
+  font-weight: 500;
+}
+
+.checkbox-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-option .checkbox {
+  margin-top: 2px;
+}
+
+.checkbox-option:has([data-disabled]) {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.checkbox-option:has([data-readonly]) {
+  cursor: default;
+}
+
+.checkbox-option-text {
+  display: grid;
+  gap: 2px;
+}
+
+.checkbox-option-title {
+  font-size: var(--text-base);
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--text-color-kumo-default);
+}
+
+.checkbox-option-description {
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  color: var(--text-color-kumo-subtle);
+}
+
+.checkbox-form {
+  width: min(100%, 320px);
+}
+
+.checkbox-field {
+  display: grid;
+  grid-template-columns: 16px 1fr;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.checkbox-field-label {
+  font-size: var(--text-base);
+  line-height: 20px;
+  color: var(--text-color-kumo-default);
+  user-select: none;
+  cursor: pointer;
+}
+
+.checkbox-field-message {
+  grid-column: 2;
+}
