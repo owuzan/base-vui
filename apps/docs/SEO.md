@@ -6,7 +6,7 @@ How the docs site handles search engines and link previews. Everything is static
 
 Canonical URLs, `og:url`, `og:image`, JSON-LD and the sitemap are absolute, built from one origin:
 
-- Default: `site.url` in `app/site.ts` (`https://base-vui.pages.dev`).
+- Default: `site.url` in `app/site.ts` (`https://base-vui.dev`).
 - Override at build time with `NUXT_PUBLIC_SITE_URL`, e.g. `NUXT_PUBLIC_SITE_URL=https://base-vui.dev pnpm docs:build`. On Cloudflare Pages, add it under **Settings → Environment variables** for Production. Preview deployments can keep the default: Cloudflare already sends `X-Robots-Tag: noindex` on preview URLs, and their canonicals point to production.
 
 When the domain is final, change `site.url` as well so local builds match production.
