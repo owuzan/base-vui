@@ -1,4 +1,13 @@
-import { defineComponent, h, type Component, type PropType } from 'vue'
+import {
+  Comment,
+  defineComponent,
+  Fragment,
+  h,
+  type Component,
+  type PropType,
+  type VNode,
+  type VNodeArrayChildren,
+} from 'vue'
 import { Slot } from './Slot'
 
 export type AsTag = keyof HTMLElementTagNameMap | (string & {})
@@ -26,6 +35,19 @@ const VOID_TAGS = new Set([
   'wbr',
 ])
 
+// An empty compiled slot is an empty fragment, which server-renders as comments that a textarea shows as text.
+function hasContent(children: VNodeArrayChildren | undefined): boolean {
+  return !!children?.some((child) => {
+    if (Array.isArray(child)) return hasContent(child)
+    if (child == null || typeof child === 'boolean') return false
+    if (typeof child !== 'object') return true
+    const node = child as VNode
+    if (node.type === Comment) return false
+    if (node.type === Fragment) return hasContent(node.children as VNodeArrayChildren)
+    return true
+  })
+}
+
 export const Primitive = defineComponent({
   name: 'Primitive',
   inheritAttrs: false,
@@ -37,7 +59,9 @@ export const Primitive = defineComponent({
     return () => {
       if (props.asChild) return h(Slot, attrs, slots)
       if (typeof props.as === 'string') {
-        return VOID_TAGS.has(props.as) ? h(props.as, attrs) : h(props.as, attrs, slots.default?.())
+        if (VOID_TAGS.has(props.as)) return h(props.as, attrs)
+        const children = slots.default?.()
+        return hasContent(children) ? h(props.as, attrs, children) : h(props.as, attrs)
       }
       return h(props.as, attrs, slots)
     }
