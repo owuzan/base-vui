@@ -1,5 +1,5 @@
 import { readdirSync } from 'node:fs'
-import { exampleSection, expect, test } from './fixtures'
+import { example, exampleSection, expect, test } from './fixtures'
 
 // Every docs page is checked as soon as its file exists.
 const docPages = readdirSync(new URL('../app/pages', import.meta.url), { recursive: true })
@@ -148,28 +148,6 @@ test.describe('interactions after hydration', () => {
 })
 
 test.describe('documentation site', () => {
-  test('landing demo: select inside a dialog and a toast while it is open', async ({
-    visit,
-    press,
-  }) => {
-    const page = await visit('/')
-    await press(page.getByRole('button', { name: 'Deploy', exact: true }))
-    const dialog = page.getByRole('dialog', { name: 'Deploy to production' })
-    await expect(dialog).toBeVisible()
-    await press(dialog.getByRole('combobox', { name: 'Branch' }))
-    await press(page.getByRole('option', { name: 'release-2.4' }))
-    await expect(page.getByRole('listbox')).toBeHidden()
-    await expect(dialog.getByRole('combobox', { name: 'Branch' })).toHaveText('release-2.4')
-
-    await press(dialog.getByRole('button', { name: 'Notify team' }))
-    await expect(page.getByText('Team notified')).toBeVisible()
-    await expect(dialog).toBeVisible()
-
-    await press(dialog.getByRole('button', { name: 'Deploy' }))
-    await expect(dialog).toBeHidden()
-    await expect(page.getByText('release-2.4 is live in Frankfurt.')).toBeVisible()
-  })
-
   test('theme menu picks light, dark and system and persists the choice', async ({
     visit,
     press,
@@ -311,11 +289,11 @@ test.describe('documentation site', () => {
   })
 
   test('opening a modal dialog keeps the page scroll position', async ({ visit, press }) => {
-    const page = await visit('/')
+    const page = await visit('/components/dialog')
     await page.evaluate(() => window.scrollTo(0, 200))
     await expect.poll(() => page.evaluate(() => scrollY)).toBe(200)
-    await press(page.getByRole('button', { name: 'Deploy', exact: true }))
-    await expect(page.getByRole('dialog', { name: 'Deploy to production' })).toBeVisible()
+    await press(example(page).getByRole('button', { name: 'Edit profile' }))
+    await expect(page.getByRole('dialog', { name: 'Edit profile' })).toBeVisible()
     expect(await page.evaluate(() => scrollY)).toBe(200)
   })
 
