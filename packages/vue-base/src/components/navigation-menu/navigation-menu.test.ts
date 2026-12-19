@@ -401,6 +401,43 @@ describe('NavigationMenu', () => {
       expect(testEl('positioner').style.getPropertyValue('--positioner-height')).toBe('120px')
     })
 
+    it('measures content styled to fill the popup at its natural size', async () => {
+      await render({
+        components,
+        template: `
+          <NmRoot>
+            <component is="style">
+              .fill-popup { width: var(--popup-width); height: var(--popup-height) }
+              .fill-viewport { height: 100% }
+              .fill-content { width: max-content; height: 100% }
+            </component>
+            <NmList style="display: flex; gap: 16px; list-style: none">
+              <NmItem value="tall">
+                <NmTrigger>Tall</NmTrigger>
+                <NmContent class="fill-content"><div style="height: 150px">Tall</div></NmContent>
+              </NmItem>
+              <NmItem value="short">
+                <NmTrigger>Short</NmTrigger>
+                <NmContent class="fill-content"><div style="height: 40px">Short</div></NmContent>
+              </NmItem>
+            </NmList>
+            <NmPortal>
+              <NmPositioner>
+                <NmPopup data-testid="popup" class="fill-popup">
+                  <NmViewport class="fill-viewport" />
+                </NmPopup>
+              </NmPositioner>
+            </NmPortal>
+          </NmRoot>`,
+      })
+      await userEvent.click(trigger('Tall'))
+      await expect
+        .poll(() => testEl('popup').style.getPropertyValue('--popup-height'))
+        .toBe('150px')
+      await userEvent.click(trigger('Short'))
+      await expect.poll(() => testEl('popup').style.getPropertyValue('--popup-height')).toBe('40px')
+    })
+
     it('keeps the popup mounted while closed with keepMounted', async () => {
       await renderMenu({ portalProps: 'keep-mounted' })
       await expect.element(page.getByTestId('popup')).toBeInTheDocument()
@@ -576,6 +613,51 @@ describe('NavigationMenu', () => {
       await userEvent.click(trigger('Docs'))
       await expect.element(page.getByTestId('inline-content')).toBeVisible()
       expect(testEl('inline-viewport').contains(testEl('inline-content'))).toBe(true)
+    })
+
+    it('keeps an inline nested menu open: Escape and outside press close the parent', async () => {
+      await render({
+        components,
+        template: `
+          <div>
+            <NmRoot>
+              <NmList>
+                <NmItem value="docs">
+                  <NmTrigger>Docs</NmTrigger>
+                  <NmContent>
+                    <NmRoot default-value="guides" orientation="vertical">
+                      <NmList>
+                        <NmItem value="guides">
+                          <NmTrigger>Guides</NmTrigger>
+                          <NmContent data-testid="inline-content">
+                            <NmLink href="#guide">Guide</NmLink>
+                          </NmContent>
+                        </NmItem>
+                      </NmList>
+                      <NmViewport />
+                    </NmRoot>
+                  </NmContent>
+                </NmItem>
+              </NmList>
+              <NmPortal>
+                <NmPositioner><NmPopup data-testid="popup"><NmViewport /></NmPopup></NmPositioner>
+              </NmPortal>
+            </NmRoot>
+            <button data-testid="outside" style="margin-top: 300px">Outside</button>
+          </div>`,
+      })
+      await userEvent.click(trigger('Docs'))
+      await userEvent.click(trigger('Guides'))
+      await expect.element(trigger('Guides')).toHaveAttribute('aria-expanded', 'true')
+      await userEvent.click(page.getByRole('link', { name: 'Guide' }))
+      await userEvent.keyboard('{Escape}')
+      await expect.element(page.getByTestId('popup')).not.toBeInTheDocument()
+      await expect.element(trigger('Docs')).toHaveFocus()
+
+      await userEvent.click(trigger('Docs'))
+      await expect.element(page.getByTestId('inline-content')).toBeVisible()
+      await userEvent.click(page.getByTestId('outside'))
+      await expect.element(page.getByTestId('popup')).not.toBeInTheDocument()
     })
   })
   describe('parity additions', () => {

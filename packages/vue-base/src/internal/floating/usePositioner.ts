@@ -153,7 +153,7 @@ export function usePositioner(options: () => UsePositionerOptions) {
         alignmentAxis: resolveOffset(o.alignOffset, state),
       })),
     ]
-    if (avoidance.side === 'flip' || avoidance.align === 'flip') {
+    if (avoidance.side !== 'none' && (avoidance.side === 'flip' || avoidance.align === 'flip')) {
       list.push(
         flip({
           mainAxis: avoidance.side === 'flip',

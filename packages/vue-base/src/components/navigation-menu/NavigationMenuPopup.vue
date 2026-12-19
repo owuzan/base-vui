@@ -39,8 +39,14 @@ const observer =
 
 function measure(content: HTMLElement | null) {
   if (!content) return
+  // Content styled to fill the popup (`height: 100%`) would only report the current popup height,
+  // so the viewport is measured unconstrained.
+  const viewport = root.viewportEl.value
+  const height = viewport?.style.height
+  if (viewport) viewport.style.height = 'auto'
   root.popupSize.width = content.offsetWidth
   root.popupSize.height = content.offsetHeight
+  if (viewport) viewport.style.height = height ?? ''
 }
 
 watch(

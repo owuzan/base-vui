@@ -10,6 +10,7 @@ type Options = Omit<UsePositionerOptions, 'open' | 'anchor' | 'floating' | 'arro
 function renderPositioner(
   options: () => Options,
   anchorStyle = 'position:absolute; left:200px; top:200px',
+  floatingWidth = '80px',
 ) {
   const Comp = defineComponent({
     setup() {
@@ -28,7 +29,7 @@ function renderPositioner(
           {
             ref: floating,
             'data-testid': 'positioner',
-            style: { ...api.floatingStyles.value, width: '80px', height: '50px' },
+            style: { ...api.floatingStyles.value, width: floatingWidth, height: '50px' },
             ...api.positionerAttrs.value,
           },
           [
@@ -92,6 +93,16 @@ describe('usePositioner', () => {
       'position:fixed; left:200px; top:2px',
     )
     await expect.element(page.getByTestId('positioner')).toHaveAttribute('data-side', 'top')
+  })
+
+  it('keeps the side when only collisionAvoidance.side is none and the alignment overflows', async () => {
+    await renderPositioner(
+      () => ({ side: 'top', collisionAvoidance: { side: 'none' } }),
+      'position:fixed; left:20px; top:300px',
+      '300px',
+    )
+    await expect.poll(() => rect('positioner').bottom).toBe(rect('anchor').top)
+    expect(positioner().dataset.side).toBe('top')
   })
 
   it('maps logical sides with the direction and reports them back', async () => {

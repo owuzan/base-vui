@@ -161,8 +161,12 @@ const activeContent = computed(() =>
   activeValue.value === null ? null : (contents.get(activeValue.value) ?? null),
 )
 
+// A nested menu without its own positioner renders inline in the parent's content: like Base UI,
+// it never dismisses itself, so Escape and outside presses close the parent menu instead.
+const inline = computed(() => nested && !positionerEl.value)
+
 const layer = useLayer({
-  open,
+  open: () => open.value && !inline.value,
   elements: () => [positionerEl, popupEl, viewportEl],
   triggers: () => [rootEl],
   kind: 'navigation-menu',
@@ -237,6 +241,7 @@ function onTriggerClick(itemValue: unknown, trigger: HTMLElement, event: MouseEv
     setValue(itemValue, details)
     return
   }
+  if (inline.value) return
   // A click right after a hover-open keeps the menu open instead of toggling it closed.
   if (openReason.value === 'trigger-hover' && Date.now() - openedAt < PATIENT_CLICK_THRESHOLD) {
     openReason.value = 'trigger-press'
