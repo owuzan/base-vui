@@ -46,10 +46,6 @@ onScopeDispose(() => {
   if (!insidePopup) ctx.externalInputs.value--
   if (ctx.inputEl.value === element.value) ctx.inputEl.value = null
 })
-if (!insidePopup) {
-  ctx.externalInputs.value++
-  onScopeDispose(() => ctx.externalInputs.value--)
-}
 
 const disabled = computed(() => ctx.disabled.value || props.disabled)
 
