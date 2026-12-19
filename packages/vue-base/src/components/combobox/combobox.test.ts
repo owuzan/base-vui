@@ -692,6 +692,29 @@ describe('Combobox', () => {
     })
   })
 
+  describe('Label', () => {
+    it('names the input and keeps the trigger next to it a plain button', async () => {
+      await render({
+        components,
+        setup: () => ({ fruits }),
+        template: `
+          <ComboboxRoot :items="fruits">
+            <ComboboxLabel>Fruit</ComboboxLabel>
+            <ComboboxInputGroup>
+              <ComboboxInput />
+              <ComboboxTrigger aria-label="Show fruits" />
+            </ComboboxInputGroup>
+            ${popupMarkup('<ComboboxItem :value="item">{{ item }}</ComboboxItem>')}
+          </ComboboxRoot>`,
+      })
+      const input = page.getByRole('combobox', { name: 'Fruit' })
+      await expect.element(input).toBeVisible()
+      const trigger = page.getByRole('button', { name: 'Show fruits' })
+      await expect.element(trigger).not.toHaveAttribute('id', input.element().id)
+      expect(page.getByRole('combobox').elements()).toHaveLength(1)
+    })
+  })
+
   describe('input inside popup', () => {
     it('focuses the input on open and returns focus to the trigger', async () => {
       await render({

@@ -46,6 +46,10 @@ onScopeDispose(() => {
   if (!insidePopup) ctx.externalInputs.value--
   if (ctx.inputEl.value === element.value) ctx.inputEl.value = null
 })
+if (!insidePopup) {
+  ctx.externalInputs.value++
+  onScopeDispose(() => ctx.externalInputs.value--)
+}
 
 const disabled = computed(() => ctx.disabled.value || props.disabled)
 
@@ -122,6 +126,9 @@ const rootProps = computed(() =>
   mergeProps(
     {
       ...ctx.field.controlProps.value,
+      'aria-labelledby': insidePopup
+        ? ctx.field.controlProps.value['aria-labelledby']
+        : (ctx.labelId.value ?? ctx.field.controlProps.value['aria-labelledby']),
       type: 'text',
       role: 'combobox',
       value: composingValue.value ?? ctx.inputValue.value,

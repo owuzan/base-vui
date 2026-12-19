@@ -32,6 +32,14 @@ describe('server rendering', () => {
     expect(second.html).toBe(first.html)
   })
 
+  it('renders a combobox input labelled by Combobox.Label, with a plain trigger next to it', async () => {
+    const { html } = await renderFixture('ComboboxLabelled')
+    const labelId = html.match(/<div id="([^"]+)">(?:<!--\[-->)?Fruit/)?.[1]
+    expect(labelId).toBeTruthy()
+    expect(html).toMatch(new RegExp(`<input[^>]*aria-labelledby="${labelId}"[^>]*role="combobox"`))
+    expect(html.match(/role="combobox"/g)).toHaveLength(1)
+  })
+
   it('renders closed state for portaled popups and keeps inline open state', async () => {
     const { html, teleports } = await renderFixture('OpenStates')
     expect(Object.values(teleports).join('')).toBe('')
