@@ -865,6 +865,7 @@ describe('Popover', () => {
       trigger().element().focus()
       await userEvent.keyboard('{Enter}')
       await expect.element(popup()).toHaveAttribute('data-instant', 'click')
+      await expect.element(page.getByTestId('positioner')).toHaveAttribute('data-instant', 'click')
       await userEvent.keyboard('{Escape}')
       await expect.element(popup()).toHaveAttribute('data-closed', '')
       await expect.element(popup()).toHaveAttribute('data-instant', 'dismiss')
@@ -945,9 +946,11 @@ describe('Popover', () => {
       )
       const positioner = page.getByTestId('positioner').element() as HTMLElement
       expect(positioner.getAttribute(Popover.PopoverPositionerDataAttributes.side)).toBe('bottom')
-      expect(
-        positioner.style.getPropertyValue(Popover.PopoverPositionerCssVariables.anchorWidth),
-      ).toMatch(/px$/)
+      await expect
+        .poll(() =>
+          positioner.style.getPropertyValue(Popover.PopoverPositionerCssVariables.anchorWidth),
+        )
+        .toMatch(/px$/)
       expect(Popover.PopoverViewportDataAttributes.activationDirection).toBe(
         'data-activation-direction',
       )

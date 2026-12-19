@@ -117,9 +117,11 @@ export function usePositioner(options: () => UsePositionerOptions) {
   const floating = computed(() => unrefElement(opts.value.floating) ?? null)
   const arrowEl = computed(() => unrefElement(opts.value.arrow) ?? null)
 
-  const available = ref({ width: 0, height: 0 })
-  const anchorSize = ref({ width: 0, height: 0 })
-  const positionerSize = ref({ width: 0, height: 0 })
+  type Size = { width: number; height: number }
+  // Unset until `size()` measures them, like Base UI, so `var()` rules never see a 0px size.
+  const available = ref<Size | null>(null)
+  const anchorSize = ref<Size | null>(null)
+  const positionerSize = ref<Size | null>(null)
 
   const offsetData = (
     renderedPlacement: Placement,
@@ -153,28 +155,35 @@ export function usePositioner(options: () => UsePositionerOptions) {
         alignmentAxis: resolveOffset(o.alignOffset, state),
       })),
     ]
-    if (avoidance.side !== 'none' && (avoidance.side === 'flip' || avoidance.align === 'flip')) {
-      list.push(
-        flip({
-          mainAxis: avoidance.side === 'flip',
-          crossAxis: avoidance.align === 'flip' ? 'alignment' : false,
-          fallbackAxisSideDirection: avoidance.fallbackAxisSide,
-          padding,
-          boundary,
-        }),
-      )
-    }
-    if (avoidance.align !== 'none' || avoidance.side === 'shift') {
-      list.push(
-        shift({
-          mainAxis: avoidance.align !== 'none',
-          crossAxis: avoidance.side === 'shift',
-          limiter: o.sticky ? undefined : limitShift(),
-          padding,
-          boundary,
-        }),
-      )
-    }
+    const flipMiddleware =
+      avoidance.side !== 'none' && (avoidance.side === 'flip' || avoidance.align === 'flip')
+        ? flip({
+            mainAxis: avoidance.side === 'flip',
+            crossAxis: avoidance.align === 'flip' ? 'alignment' : false,
+            fallbackAxisSideDirection: avoidance.fallbackAxisSide,
+            padding,
+            boundary,
+          })
+        : null
+    const shiftMiddleware =
+      avoidance.align !== 'none' || avoidance.side === 'shift'
+        ? shift({
+            mainAxis: avoidance.align !== 'none',
+            crossAxis: avoidance.side === 'shift',
+            limiter: o.sticky ? undefined : limitShift(),
+            padding,
+            boundary,
+          })
+        : null
+    // Same order as Base UI: shift first when it owns the collision or the popup is centered.
+    const shiftFirst =
+      avoidance.side === 'shift' ||
+      avoidance.align === 'shift' ||
+      (o.align ?? 'center') === 'center'
+    const ordered = shiftFirst
+      ? [shiftMiddleware, flipMiddleware]
+      : [flipMiddleware, shiftMiddleware]
+    list.push(...ordered.filter((m): m is Middleware => m !== null))
     list.push(
       size({
         padding,
@@ -222,14 +231,16 @@ export function usePositioner(options: () => UsePositionerOptions) {
     return !!data && data.centerOffset !== 0
   })
 
+  const px = (value: number | undefined) => (value === undefined ? undefined : `${value}px`)
   const floatingStyles = computed<CSSProperties>(() => ({
     ...result.floatingStyles.value,
-    '--anchor-width': `${anchorSize.value.width}px`,
-    '--anchor-height': `${anchorSize.value.height}px`,
-    '--available-width': `${available.value.width}px`,
-    '--available-height': `${available.value.height}px`,
-    '--positioner-width': `${positionerSize.value.width}px`,
-    '--positioner-height': `${positionerSize.value.height}px`,
+    '--anchor-width': px(anchorSize.value?.width),
+    '--anchor-height': px(anchorSize.value?.height),
+    // Base UI seeds these so `max-height: var(--available-height)` resolves on the first pass.
+    '--available-width': px(available.value?.width) ?? '100vw',
+    '--available-height': px(available.value?.height) ?? '100vh',
+    '--positioner-width': px(positionerSize.value?.width),
+    '--positioner-height': px(positionerSize.value?.height),
     '--transform-origin': result.middlewareData.value.transformOrigin?.value ?? 'center',
   }))
 

@@ -71,6 +71,24 @@ describe('usePositioner', () => {
     expect(style.getPropertyValue('--positioner-height')).toBe('50px')
   })
 
+  it('leaves measured CSS vars unset until positioned, so var() sizing does not collapse to 0', async () => {
+    const Comp = defineComponent({
+      setup() {
+        const floating = shallowRef<HTMLElement | null>(null)
+        const api = usePositioner(() => ({ open: false, anchor: null, floating }))
+        return () =>
+          h('div', { ref: floating, 'data-testid': 'positioner', style: api.floatingStyles.value })
+      },
+    })
+    await render(Comp)
+    const style = positioner().style
+    expect(style.getPropertyValue('--positioner-width')).toBe('')
+    expect(style.getPropertyValue('--positioner-height')).toBe('')
+    expect(style.getPropertyValue('--anchor-width')).toBe('')
+    expect(style.getPropertyValue('--available-width')).toBe('100vw')
+    expect(style.getPropertyValue('--available-height')).toBe('100vh')
+  })
+
   it('supports offset functions and alignOffset', async () => {
     await renderPositioner(() => ({
       side: 'right',
@@ -85,6 +103,18 @@ describe('usePositioner', () => {
   it('flips to the opposite side on collision', async () => {
     await renderPositioner(() => ({ side: 'top' }), 'position:fixed; left:200px; top:2px')
     await expect.element(page.getByTestId('positioner')).toHaveAttribute('data-side', 'bottom')
+  })
+
+  it('shifts before flipping the alignment when collisionAvoidance.side is shift', async () => {
+    await renderPositioner(
+      () => ({ side: 'bottom', align: 'start', collisionAvoidance: { side: 'shift' } }),
+      'position:fixed; right:2px; top:200px',
+      '300px',
+    )
+    await expect.poll(() => rect('positioner').top).toBeCloseTo(rect('anchor').bottom, 0)
+    expect(rect('positioner').right).toBeLessThanOrEqual(window.innerWidth - 4.5)
+    expect(positioner().dataset.align).toBe('start')
+    expect(positioner().dataset.side).toBe('bottom')
   })
 
   it('does not flip when collisionAvoidance.side is none', async () => {
