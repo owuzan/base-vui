@@ -76,6 +76,11 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
+          version=$(node -p "require('./package.json').version")
+          if npm view "base-vui@$version" version >/dev/null 2>&1; then
+            echo "base-vui@$version is already on npm, skipping publish"
+            exit 0
+          fi
           tag="latest"
           case "$GITHUB_REF_NAME" in *-*) tag="next" ;; esac
           pnpm pack --pack-destination "$RUNNER_TEMP"
