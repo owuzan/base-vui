@@ -1,0 +1,48 @@
+.ssr-and-nuxt-shortcuts {
+  width: 260px;
+  max-width: var(--available-width);
+  padding: 12px;
+}
+
+.ssr-and-nuxt-shortcuts-title {
+  margin: 0 4px 8px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--text-color-kumo-strong);
+}
+
+.ssr-and-nuxt-shortcut-list {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ssr-and-nuxt-shortcut {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 32px;
+  padding: 0 4px;
+  font-size: var(--text-sm);
+  color: var(--text-color-kumo-default);
+}
+
+.ssr-and-nuxt-shortcut-keys {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.ssr-and-nuxt-values {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+  width: min(100%, 320px);
+}
+
+.ssr-and-nuxt-lead + .example {
+  margin-top: 40px;
+}
