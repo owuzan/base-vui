@@ -1,0 +1,133 @@
+.number-field {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+
+.number-field-scrub-area {
+  display: inline-flex;
+  cursor: ew-resize;
+  user-select: none;
+  touch-action: none;
+}
+
+.number-field-label {
+  font-size: var(--text-base);
+  font-weight: 500;
+  color: var(--text-color-kumo-default);
+  cursor: inherit;
+}
+
+.number-field-scrub-cursor {
+  z-index: 100;
+  display: flex;
+  color: var(--text-color-kumo-strong);
+  filter: drop-shadow(0 0 1px var(--color-kumo-base)) drop-shadow(0 1px 2px rgb(0 0 0 / 0.3));
+}
+
+.number-field-group {
+  display: inline-flex;
+  height: 36px;
+  border-radius: var(--radius-lg);
+  background: var(--color-kumo-control);
+  box-shadow:
+    0 0 0 1px var(--color-kumo-line),
+    var(--shadow-xs);
+  transition: box-shadow var(--duration);
+}
+
+.number-field-group:focus-within {
+  box-shadow:
+    0 0 0 1.5px color-mix(in oklch, var(--color-kumo-focus) 50%, transparent),
+    var(--shadow-xs);
+}
+
+.number-field-group[data-invalid] {
+  box-shadow: 0 0 0 1px var(--color-kumo-danger);
+}
+
+.number-field-group[data-disabled] {
+  opacity: 0.5;
+}
+
+.number-field-input {
+  width: 96px;
+  min-width: 0;
+  flex: 1;
+  padding: 0 8px;
+  border: 0;
+  border-inline: 1px solid var(--color-kumo-hairline);
+  background: transparent;
+  color: var(--text-color-kumo-default);
+  font-size: var(--text-base);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  outline: none;
+}
+
+.number-field-input[data-disabled] {
+  cursor: not-allowed;
+}
+
+.number-field-input[data-readonly] {
+  color: var(--text-color-kumo-subtle);
+}
+
+.number-field-button {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 36px;
+  color: var(--text-color-kumo-subtle);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--duration),
+    color var(--duration);
+}
+
+.number-field-button:first-child {
+  border-start-start-radius: inherit;
+  border-end-start-radius: inherit;
+}
+
+.number-field-button:last-child {
+  border-start-end-radius: inherit;
+  border-end-end-radius: inherit;
+}
+
+.number-field-button:hover:not([data-disabled], [data-readonly]) {
+  background: var(--color-kumo-tint);
+  color: var(--text-color-kumo-default);
+}
+
+.number-field-button:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--color-kumo-brand);
+}
+
+.number-field-button[data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.number-field-button[data-readonly] {
+  cursor: default;
+}
+
+.number-field-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+}
+
+.demo-form .number-field-group,
+.dialog-body .number-field-group {
+  width: 100%;
+}
+
+.number-field-keys {
+  line-height: 28px;
+  text-wrap: balance;
+}
