@@ -41,12 +41,17 @@ test.describe('CSP Provider page', () => {
     await expect(demo.getByText('$12', { exact: true })).toBeVisible()
   })
 
-  test('the select works without injecting its style element', async ({ visit, press }) => {
+  test('the select works without injecting its style element', async ({
+    visit,
+    press,
+    hasTouch,
+  }) => {
     const page = await visit('/utilities/csp-provider')
     await press(page.getByRole('combobox', { name: 'Time zone' }))
     const listbox = page.getByRole('listbox')
     await expect(listbox).toBeVisible()
-    await expect(listbox).toHaveClass(/base-ui-disable-scrollbar/)
+    // Touch input uses anchored positioning, where the list keeps its native scrollbar.
+    if (!hasTouch) await expect(listbox).toHaveClass(/base-ui-disable-scrollbar/)
     await press(page.getByRole('option', { name: 'Tokyo (UTC+9)' }))
     await expect(listbox).toBeHidden()
     await expect(page.getByTestId('csp-timezone')).toHaveText('Tokyo (UTC+9)')

@@ -21,7 +21,7 @@ test.describe('Drawer page', () => {
     await expect(drawer).toHaveCount(0)
   })
 
-  test('the controlled drawer reports why it closed', async ({ visit, press }) => {
+  test('the controlled drawer reports why it closed', async ({ visit, press, hasTouch }) => {
     const page = await visit('/components/drawer')
     const trigger = page.getByRole('button', { name: 'Edit profile' })
     await press(trigger)
@@ -30,7 +30,8 @@ test.describe('Drawer page', () => {
     await page.keyboard.press('Escape')
     await expect(drawer).toHaveCount(0)
     await expect(page.getByTestId('profile-reason')).toHaveText('escape-key')
-    await expect(trigger).toBeFocused()
+    // Safari does not focus a tapped button, so focus returns to where it was before.
+    if (!hasTouch) await expect(trigger).toBeFocused()
 
     await press(trigger)
     await press(drawer.getByRole('button', { name: 'Save changes' }))

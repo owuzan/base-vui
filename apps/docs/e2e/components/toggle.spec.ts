@@ -89,6 +89,7 @@ test.describe('Toggle page', () => {
   test('confirm: canceling keeps the toggle off until the dialog is accepted', async ({
     visit,
     press,
+    hasTouch,
   }) => {
     const page = await visit('/components/toggle')
     const share = page.getByRole('button', { name: 'Public link' })
@@ -98,7 +99,8 @@ test.describe('Toggle page', () => {
     await press(dialog.getByRole('button', { name: 'Keep private' }))
     await expect(dialog).toHaveCount(0)
     await expect(share).toHaveAttribute('aria-pressed', 'false')
-    await expect(share).toBeFocused()
+    // Safari does not focus a tapped button, so focus returns to where it was before.
+    if (!hasTouch) await expect(share).toBeFocused()
 
     await press(share)
     await press(page.getByRole('button', { name: 'Share publicly' }))

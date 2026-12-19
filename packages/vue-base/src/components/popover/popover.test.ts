@@ -222,6 +222,17 @@ describe('Popover', () => {
       )
     })
 
+    it('stays open when focus returns to the element focused before opening (Safari clicks)', async () => {
+      await renderPopover({ content: '<button>Inside</button>' })
+      const outside = page.getByTestId('outside').element() as HTMLElement
+      outside.focus()
+      ;(trigger().element() as HTMLElement).click()
+      await expect.element(page.getByRole('button', { name: 'Inside' })).toHaveFocus()
+      outside.focus()
+      await new Promise((resolve) => setTimeout(resolve, 50))
+      await expect.element(popup()).toBeVisible()
+    })
+
     it('Tab out of the portaled non-modal popup continues after the trigger and closes it', async () => {
       const onOpenChange = vi.fn()
       await renderPopover({

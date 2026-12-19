@@ -288,4 +288,6 @@ export function useFocusScope(options: UseFocusScopeOptions) {
     setTrapping(false)
     deactivate(container())
   })
+
+  return { previouslyFocused: () => (activated ? previouslyFocused : null) }
 }

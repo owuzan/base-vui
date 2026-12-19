@@ -95,12 +95,13 @@ test.describe('Input page', () => {
     await expect(username).toHaveAttribute('data-dirty', '')
   })
 
-  test('toasts stay usable while the invite dialog is open', async ({ visit, press }) => {
+  test('toasts stay usable while the invite dialog is open', async ({ visit, press, hasTouch }) => {
     const page = await visit('/components/input')
     await press(page.getByRole('button', { name: 'Invite people' }))
     const dialog = page.getByRole('dialog', { name: 'Invite people' })
     const email = dialog.getByRole('textbox', { name: 'Email address' })
-    await expect(email).toBeFocused()
+    // Opening by touch focuses the popup itself so no virtual keyboard pops up.
+    if (!hasTouch) await expect(email).toBeFocused()
     await email.fill('linus@acme.dev')
     await email.press('Enter')
     await expect(email).toHaveValue('')

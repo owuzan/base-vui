@@ -46,7 +46,7 @@ providePopoverClosePart(ctx.closePartCount)
 
 const trapped = computed(() => ctx.modal.value !== false && ctx.closePartCount.value > 0)
 
-useFocusScope({
+const focusScope = useFocusScope({
   active: ctx.open,
   container: element,
   trapped,
@@ -64,6 +64,9 @@ function onFocusout(event: FocusEvent) {
   const next = event.relatedTarget as Node | null
   if (!next || trapped.value || !ctx.open.value) return
   if (ctx.layer.contains(next, { triggers: true }) || isExemptTarget(next)) return
+  // Like Base UI, focus going back to where it was before opening does not close the popup:
+  // Safari focuses the nearest focusable ancestor when a button is clicked, e.g. another trigger.
+  if (next === focusScope.previouslyFocused()) return
   ctx.setOpen(false, 'focus-out', event)
 }
 

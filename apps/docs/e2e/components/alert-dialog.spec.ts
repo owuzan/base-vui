@@ -142,7 +142,8 @@ test.describe('Alert Dialog page', () => {
     await press(alert.getByRole('button', { name: 'Remove' }))
     await expect(alert).toBeHidden()
     await expect(parent).not.toContainText('DATABASE_URL')
-    await expect(parent.locator(':focus')).toHaveCount(1)
+    // Safari focuses the popup itself when a button inside it is tapped.
+    await expect.poll(() => parent.evaluate((el) => el.contains(document.activeElement))).toBe(true)
 
     const toast = page.locator('.toast', { hasText: 'DATABASE_URL removed' })
     await expect(toast).toBeVisible()

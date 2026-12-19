@@ -264,10 +264,10 @@ test.describe('documentation site', () => {
     if (isMobile) return
     await viewport.focus()
     await page.keyboard.press('End')
-    // Firefox reports fractional scroll offsets.
+    // Fractional content heights leave the rounded scroll offset up to 1px short of the end.
     await expect
       .poll(() => viewport.evaluate((el) => el.scrollTop - (el.scrollHeight - el.clientHeight)))
-      .toBeGreaterThan(-1)
+      .toBeGreaterThanOrEqual(-1)
   })
 
   test('opening a modal dialog keeps the page scroll position', async ({ visit, press }) => {
