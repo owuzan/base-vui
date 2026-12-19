@@ -1,13 +1,14 @@
-<script setup lang="ts">
+<script setup lang="ts" generic="Payload = unknown">
+import type { ComputedRef } from 'vue'
 import type { PopupHandle } from '../../internal/floating'
 import type { MenuHighlightDetails, MenuOpenChangeDetails, MenuRootActions } from './context'
 import { useMenuRoot, type MenuRootSharedProps } from './useMenuRoot'
 
-export interface MenuRootProps extends MenuRootSharedProps {
+export interface MenuRootProps<Payload = unknown> extends MenuRootSharedProps {
   /** Whether the menu is modal: page scroll is locked and outside presses only close the menu. */
   modal?: boolean
   /** Connects detached triggers created with `Menu.createHandle()` and opens it imperatively. */
-  handle?: PopupHandle<unknown>
+  handle?: PopupHandle<Payload>
   /** Id of the trigger the menu is anchored to (controlled, `v-model:trigger-id`). */
   triggerId?: string | null
   /** Id of the trigger an initially open menu is anchored to (uncontrolled). */
@@ -19,13 +20,13 @@ export interface MenuRootProps extends MenuRootSharedProps {
   closeParentOnEsc?: boolean
 }
 
-export interface MenuRootState {
+export interface MenuRootState<Payload = unknown> {
   open: boolean
   /** Payload of the active trigger. */
-  payload: unknown
+  payload: Payload | undefined
 }
 
-const props = withDefaults(defineProps<MenuRootProps>(), {
+const props = withDefaults(defineProps<MenuRootProps<Payload>>(), {
   open: undefined,
   defaultOpen: false,
   modal: true,
@@ -44,7 +45,7 @@ const emit = defineEmits<{
   'update:triggerId': [triggerId: string | null]
 }>()
 
-defineSlots<{ default?: (state: MenuRootState) => unknown }>()
+defineSlots<{ default?: (state: MenuRootState<Payload>) => unknown }>()
 
 const ctx = useMenuRoot({
   kind: 'menu',
@@ -58,6 +59,7 @@ const ctx = useMenuRoot({
   onOpenChangeComplete: (open) => emit('openChangeComplete', open),
   onItemHighlighted: (item, details) => emit('itemHighlighted', item, details),
 })
+const payload = ctx.payload as ComputedRef<Payload | undefined>
 
 defineExpose<MenuRootActions>({
   close: () => ctx.setOpen(false, { reason: 'imperative-action', event: undefined }),
@@ -66,5 +68,5 @@ defineExpose<MenuRootActions>({
 </script>
 
 <template>
-  <slot :open="ctx.open.value" :payload="ctx.payload.value" />
+  <slot :open="ctx.open.value" :payload="payload" />
 </template>

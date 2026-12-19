@@ -1,5 +1,5 @@
-<script setup lang="ts">
-import { computed, ref, shallowRef, watch } from 'vue'
+<script setup lang="ts" generic="Payload = unknown">
+import { computed, ref, shallowRef, watch, type ComputedRef } from 'vue'
 import type { VirtualElement } from '@floating-ui/vue'
 import {
   createPopupStore,
@@ -26,13 +26,13 @@ import {
   type TrackCursorAxis,
 } from './context'
 
-export interface TooltipRootProps {
+export interface TooltipRootProps<Payload = unknown> {
   /** Whether the tooltip is open (controlled). Use with `v-model:open`. */
   open?: boolean
   /** Whether the tooltip is initially open (uncontrolled). */
   defaultOpen?: boolean
   /** Connects detached triggers created with `createHandle()` and opens it imperatively. */
-  handle?: PopupHandle<unknown>
+  handle?: PopupHandle<Payload>
   /** Id of the trigger the popup is anchored to (controlled, `v-model:trigger-id`). */
   triggerId?: string | null
   /** Id of the trigger an initially open popup is anchored to (uncontrolled). */
@@ -49,13 +49,13 @@ export interface TooltipRootProps {
 
 export type TooltipRootActions = PopupRootActions
 
-export interface TooltipRootState {
+export interface TooltipRootState<Payload = unknown> {
   open: boolean
   /** Payload of the active trigger. */
-  payload: unknown
+  payload: Payload | undefined
 }
 
-const props = withDefaults(defineProps<TooltipRootProps>(), {
+const props = withDefaults(defineProps<TooltipRootProps<Payload>>(), {
   open: undefined,
   defaultOpen: false,
   triggerId: undefined,
@@ -71,7 +71,7 @@ const emit = defineEmits<{
   'update:triggerId': [triggerId: string | null]
 }>()
 
-defineSlots<{ default?: (state: TooltipRootState) => unknown }>()
+defineSlots<{ default?: (state: TooltipRootState<Payload>) => unknown }>()
 
 const open = useControllableState({
   prop: () => props.open,
@@ -212,7 +212,7 @@ const payload = usePopupHandleRoot({
     isOpen: () => open.value,
   },
   activeTrigger: () => anchorTrigger.value,
-})
+}) as ComputedRef<Payload | undefined>
 
 useActiveTriggerId({
   store,
