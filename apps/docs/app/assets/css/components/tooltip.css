@@ -1,0 +1,292 @@
+.tooltip-popup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(280px, var(--available-width));
+  padding: 6px 10px;
+  border-radius: var(--radius-md);
+  background: var(--color-kumo-contrast);
+  color: var(--text-color-kumo-inverse);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 18px;
+  box-shadow: var(--shadow-lg);
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--duration),
+    transform var(--duration) var(--ease-out);
+}
+
+.tooltip-popup[data-starting-style],
+.tooltip-popup[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.94);
+}
+
+.tooltip-popup[data-instant] {
+  transition-duration: 0ms;
+}
+
+.tooltip-arrow {
+  width: 8px;
+  height: 8px;
+  background: inherit;
+  rotate: 45deg;
+}
+
+.tooltip-arrow[data-side='top'] {
+  bottom: -4px;
+}
+
+.tooltip-arrow[data-side='bottom'] {
+  top: -4px;
+}
+
+.tooltip-arrow[data-side='left'] {
+  right: -4px;
+}
+
+.tooltip-arrow[data-side='right'] {
+  left: -4px;
+}
+
+.tooltip-shortcut {
+  color: color-mix(in oklch, var(--text-color-kumo-inverse) 60%, transparent);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.tooltip-toolbar {
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: var(--radius-lg);
+  background: var(--color-kumo-base);
+  box-shadow:
+    0 0 0 1px var(--color-kumo-line),
+    var(--shadow-xs);
+}
+
+.tooltip-toolbar-separator {
+  width: 1px;
+  margin: 4px 2px;
+  background: var(--color-kumo-hairline);
+}
+
+.tooltip-toggle[data-pressed] {
+  background: var(--color-kumo-fill);
+}
+
+.tooltip-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.tooltip-key {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: min(100%, 360px);
+  padding: 4px 4px 4px 12px;
+  border-radius: var(--radius-lg);
+  background: var(--color-kumo-control);
+  box-shadow: 0 0 0 1px var(--color-kumo-line);
+}
+
+.tooltip-key-value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-color-kumo-subtle);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tooltip-player {
+  display: grid;
+  gap: 8px;
+  width: min(100%, 420px);
+}
+
+.tooltip-timeline {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.tooltip-timeline:focus-visible {
+  outline: 2px solid var(--color-kumo-focus);
+  outline-offset: 2px;
+}
+
+.tooltip-timeline-bar {
+  width: 100%;
+  height: 6px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-kumo-fill);
+  overflow: hidden;
+  appearance: none;
+  pointer-events: none;
+}
+
+.tooltip-timeline-bar::-webkit-progress-bar {
+  background: var(--color-kumo-fill);
+}
+
+.tooltip-timeline-bar::-webkit-progress-value {
+  background: var(--color-kumo-brand);
+}
+
+.tooltip-timeline-bar::-moz-progress-bar {
+  background: var(--color-kumo-brand);
+}
+
+.tooltip-player-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-color-kumo-subtle);
+}
+
+.tooltip-avatars {
+  display: flex;
+  align-items: center;
+}
+
+.tooltip-avatar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-inline-start: -8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--avatar-bg);
+  box-shadow: 0 0 0 2px var(--color-kumo-canvas);
+  color: #fff;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: default;
+  transition: translate var(--duration) var(--ease-out);
+}
+
+.tooltip-avatar:first-child {
+  margin-inline-start: 0;
+}
+
+.tooltip-avatar:hover,
+.tooltip-avatar[data-popup-open] {
+  translate: 0 -2px;
+}
+
+.tooltip-avatar:focus-visible {
+  outline: 2px solid var(--color-kumo-focus);
+  outline-offset: 2px;
+}
+
+.tooltip-avatar[data-color='blue'] {
+  --avatar-bg: var(--color-kumo-brand);
+}
+
+.tooltip-avatar[data-color='green'] {
+  --avatar-bg: color-mix(in oklch, var(--color-kumo-success) 75%, black);
+}
+
+.tooltip-avatar[data-color='amber'] {
+  --avatar-bg: color-mix(in oklch, var(--color-kumo-warning) 80%, black);
+}
+
+.tooltip-avatar[data-color='rose'] {
+  --avatar-bg: color-mix(in oklch, var(--color-kumo-danger) 90%, black);
+}
+
+.tooltip-team {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.tooltip-positioner {
+  transition-property: top, left, right, bottom;
+  transition-duration: 0.3s;
+  transition-timing-function: var(--ease-out);
+}
+
+.tooltip-positioner[data-instant] {
+  transition: none;
+}
+
+.tooltip-card {
+  width: var(--popup-width, auto);
+  height: var(--popup-height, auto);
+  padding: 0;
+  transition:
+    width 0.3s var(--ease-out),
+    height 0.3s var(--ease-out),
+    opacity var(--duration),
+    transform var(--duration) var(--ease-out);
+}
+
+.tooltip-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: clip;
+}
+
+.tooltip-viewport [data-current],
+.tooltip-viewport [data-previous] {
+  width: max-content;
+  padding: 6px 10px;
+  transition:
+    translate 0.3s var(--ease-out),
+    opacity 0.15s;
+}
+
+.tooltip-viewport[data-activation-direction~='left'] [data-current][data-starting-style],
+.tooltip-viewport[data-activation-direction~='right'] [data-previous][data-ending-style] {
+  translate: -40% 0;
+  opacity: 0;
+}
+
+.tooltip-viewport[data-activation-direction~='right'] [data-current][data-starting-style],
+.tooltip-viewport[data-activation-direction~='left'] [data-previous][data-ending-style] {
+  translate: 40% 0;
+  opacity: 0;
+}
+
+.tooltip-member {
+  display: grid;
+}
+
+.tooltip-member-role {
+  color: color-mix(in oklch, var(--text-color-kumo-inverse) 65%, transparent);
+  font-weight: 400;
+}
+
+.tooltip-publish {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  width: min(100%, 360px);
+}
+
+.tooltip-publish-field {
+  flex: 1;
+  min-width: 0;
+}
