@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Dialog, Menu, Tooltip } from 'base-vui'
+import { Button, Dialog, Menu, Tooltip } from 'base-vui'
 import { PhCopy, PhGearSix } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 
@@ -43,22 +43,25 @@ function disableLink() {
                 {{ linkEnabled ? link : 'Link disabled' }}
               </span>
               <Tooltip.Root>
-                <Tooltip.Trigger
-                  class="button"
-                  data-variant="ghost"
-                  data-shape="square"
-                  data-size="sm"
-                  aria-label="Copy link"
-                  :disabled="!linkEnabled"
-                  @click="copy"
-                >
-                  <PhCopy :size="16" />
+                <Tooltip.Trigger as-child>
+                  <Button
+                    class="button"
+                    data-variant="ghost"
+                    data-shape="square"
+                    data-size="sm"
+                    aria-label="Copy link"
+                    :disabled="!linkEnabled"
+                    focusable-when-disabled
+                    @click="copy"
+                  >
+                    <PhCopy :size="16" />
+                  </Button>
                 </Tooltip.Trigger>
                 <Tooltip.Portal>
                   <Tooltip.Positioner class="positioner" :side-offset="8">
                     <Tooltip.Popup class="tooltip-popup">
                       <Tooltip.Arrow class="tooltip-arrow" />
-                      Copy link
+                      {{ linkEnabled ? 'Copy link' : 'Reset the link to copy it' }}
                     </Tooltip.Popup>
                   </Tooltip.Positioner>
                 </Tooltip.Portal>
