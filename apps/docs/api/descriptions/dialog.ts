@@ -18,7 +18,7 @@ export default {
       defaultOpen: { description: 'Whether the dialog is open initially.', default: 'false' },
       modal: {
         description:
-          "Whether the dialog is modal. `true` traps focus, locks page scroll and hides outside content from assistive technology; `'trap-focus'` only traps focus; `false` allows interacting with the rest of the page.",
+          "Whether the dialog is modal. `true` traps focus, locks page scroll and hides outside content from assistive technology; `'trap-focus'` also traps focus and hides outside content, but leaves page scroll unlocked; `false` allows interacting with the rest of the page.",
         type: "boolean | 'trap-focus'",
       },
       disablePointerDismissal: {

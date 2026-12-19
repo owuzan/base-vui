@@ -92,9 +92,14 @@ const toc = [
       <CodeBlock :snippet="snippets.styling!" />
       <p>
         <code>Field.Control</code> renders an <code>&lt;input&gt;</code>, but every base-vui input,
-        such as Checkbox, Radio Group, Select, Combobox or Number Field, registers with the field it
-        sits in. Controls that are not labelable elements need a label with
-        <code>:native-label="false"</code>.
+        such as <NuxtLink to="/components/checkbox">Checkbox</NuxtLink>,
+        <NuxtLink to="/components/radio">Radio Group</NuxtLink>,
+        <NuxtLink to="/components/select">Select</NuxtLink>,
+        <NuxtLink to="/components/combobox">Combobox</NuxtLink> or
+        <NuxtLink to="/components/number-field">Number Field</NuxtLink>, registers with the field it
+        sits in. For a password input with a button that shows and hides it, use
+        <NuxtLink to="/components/password-field">Password Field</NuxtLink>. Controls that are not
+        labelable elements need a label with <code>:native-label="false"</code>.
       </p>
       <CodeBlock :snippet="snippets['other-controls']!" />
       <p>

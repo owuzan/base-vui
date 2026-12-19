@@ -114,7 +114,9 @@ const handleMembers = [
       <p>
         The card is a visual extra for sighted mouse and keyboard users: it is not announced to
         screen readers and touch input does not open it. Keep everything it shows on the page the
-        link leads to. For interactive content use Popover, and for a short label use Tooltip.
+        link leads to. For interactive content use
+        <NuxtLink to="/components/popover">Popover</NuxtLink>, and for a short label use
+        <NuxtLink to="/components/tooltip">Tooltip</NuxtLink>.
       </p>
       <CodeBlock :snippet="snippets.anatomy!" />
       <p>

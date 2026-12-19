@@ -11,6 +11,12 @@
   touch-action: none;
 }
 
+/* Browsers without pointer lock (WebKit, touch, a denied request) keep the system cursor. */
+body:has(.number-field-scrub-area[data-scrubbing]),
+body:has(.number-field-scrub-area[data-scrubbing]) * {
+  cursor: ew-resize;
+}
+
 .number-field-label {
   font-size: var(--text-base);
   font-weight: 500;

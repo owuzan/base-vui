@@ -84,7 +84,7 @@ const toc = [
       <p>
         The value of an autocomplete is the text in its input: suggestions help fill it in, but any
         text is valid. When the choice must be one of the options and should be remembered, use
-        Combobox instead.
+        <NuxtLink to="/components/combobox">Combobox</NuxtLink> instead.
       </p>
       <CodeBlock :snippet="snippets.anatomy!" />
       <p>

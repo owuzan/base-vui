@@ -116,8 +116,10 @@ const handleMembers = [
         Compose the parts you need. The popup opens on press, closes on Escape, an outside press or
         when focus leaves it, and returns focus to the trigger. <code>Popover.Title</code> and
         <code>Popover.Description</code> label and describe it. Use a popover for interactive
-        content; for a short hint on hover use Tooltip, for a preview of a link use Preview Card,
-        and for a list of actions use Menu.
+        content; for a short hint on hover use
+        <NuxtLink to="/components/tooltip">Tooltip</NuxtLink>, for a preview of a link use
+        <NuxtLink to="/components/preview-card">Preview Card</NuxtLink>, and for a list of actions
+        use <NuxtLink to="/components/menu">Menu</NuxtLink>.
       </p>
       <CodeBlock :snippet="snippets.anatomy!" />
       <p>

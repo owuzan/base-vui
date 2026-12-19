@@ -122,7 +122,9 @@ const handleMembers = [
         the page from assistive technology and closes on Escape or a press outside the popup. Focus
         returns to the trigger when it closes. <code>Dialog.Viewport</code> is optional: use it when
         the popup needs a positioning or scrolling container. For a dialog that asks the user to
-        confirm a destructive action, use Alert Dialog; for swipeable panels, use Drawer.
+        confirm a destructive action, use
+        <NuxtLink to="/components/alert-dialog">Alert Dialog</NuxtLink>; for swipeable panels, use
+        <NuxtLink to="/components/drawer">Drawer</NuxtLink>.
       </p>
       <CodeBlock :snippet="snippets.anatomy!" />
       <p>

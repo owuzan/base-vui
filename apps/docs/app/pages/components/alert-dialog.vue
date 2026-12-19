@@ -112,11 +112,13 @@ const handleMembers = [
     <section class="prose">
       <DocHeading id="usage">Usage</DocHeading>
       <p>
-        Alert Dialog has the same parts as Dialog, but it is meant for one job: asking the user to
-        confirm or cancel an action before anything else. It is always modal and a press outside the
-        popup never closes it, so the user has to answer with a button or Escape. The popup has the
-        <code>alertdialog</code> role and is labelled by its title and description, which screen
-        readers announce when it opens. For dialogs that hold forms or other content, use Dialog.
+        Alert Dialog has the same parts as <NuxtLink to="/components/dialog">Dialog</NuxtLink>, but
+        it is meant for one job: asking the user to confirm or cancel an action before anything
+        else. It is always modal and a press outside the popup never closes it, so the user has to
+        answer with a button or Escape. The popup has the <code>alertdialog</code> role and is
+        labelled by its title and description, which screen readers announce when it opens. For
+        dialogs that hold forms or other content, use
+        <NuxtLink to="/components/dialog">Dialog</NuxtLink>.
       </p>
       <CodeBlock :snippet="snippets.anatomy!" />
       <p>

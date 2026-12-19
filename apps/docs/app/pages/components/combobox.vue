@@ -83,8 +83,10 @@ const toc = [
       <DocHeading id="usage">Usage</DocHeading>
       <p>
         A combobox only accepts values from its list: typing filters the items, and the value is
-        always one of them. For free-form text such as a search box, use Autocomplete instead; to
-        open the list from a button, a Select with a filter input is often the simpler choice.
+        always one of them. For free-form text such as a search box, use
+        <NuxtLink to="/components/autocomplete">Autocomplete</NuxtLink> instead; to open the list
+        from a button, a <NuxtLink to="/components/select">Select</NuxtLink> with a filter input is
+        often the simpler choice.
       </p>
       <CodeBlock :snippet="snippets.anatomy!" />
       <p>

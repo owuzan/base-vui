@@ -74,9 +74,10 @@ const toc = [
       <DocHeading id="usage">Usage</DocHeading>
       <p>
         Use a meter for a measurement that sits inside a known range, such as storage, quota or
-        battery level. For the progress of a task that will finish, use Progress instead. The root
-        renders <code>role="meter"</code> with <code>aria-valuenow</code>,
-        <code>aria-valuemin</code> and <code>aria-valuemax</code>, and the label names it.
+        battery level. For the progress of a task that will finish, use
+        <NuxtLink to="/components/progress">Progress</NuxtLink> instead. The root renders
+        <code>role="meter"</code> with <code>aria-valuenow</code>, <code>aria-valuemin</code> and
+        <code>aria-valuemax</code>, and the label names it.
       </p>
       <CodeBlock :snippet="snippets.anatomy!" />
       <p>

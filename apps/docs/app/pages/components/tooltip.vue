@@ -90,7 +90,8 @@ const toc = [
       <p>
         Tooltips are visual labels. They open on hover and keyboard focus, never on touch, so keep
         anything a user needs out of them and give icon buttons an <code>aria-label</code> that
-        matches the tooltip text. For interactive or longer content, use a Popover instead.
+        matches the tooltip text. For interactive or longer content, use a
+        <NuxtLink to="/components/popover">Popover</NuxtLink> instead.
       </p>
       <p>
         Parts render no styles. Target them with classes, the data attributes they expose, such as

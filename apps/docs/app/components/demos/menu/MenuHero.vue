@@ -15,12 +15,10 @@ import { PhArchive, PhCaretDown, PhCopy, PhPencilSimple, PhTrash } from '@phosph
           <Menu.Item class="popup-item menu-item">
             <PhPencilSimple :size="16" class="menu-item-icon" />
             Rename
-            <span class="menu-shortcut">⌘R</span>
           </Menu.Item>
           <Menu.Item class="popup-item menu-item">
             <PhCopy :size="16" class="menu-item-icon" />
             Duplicate
-            <span class="menu-shortcut">⌘D</span>
           </Menu.Item>
           <Menu.Item class="popup-item menu-item">
             <PhArchive :size="16" class="menu-item-icon" />
@@ -30,7 +28,6 @@ import { PhArchive, PhCaretDown, PhCopy, PhPencilSimple, PhTrash } from '@phosph
           <Menu.Item class="popup-item menu-item" data-variant="danger">
             <PhTrash :size="16" class="menu-item-icon" />
             Delete
-            <span class="menu-shortcut">⌘⌫</span>
           </Menu.Item>
         </Menu.Popup>
       </Menu.Positioner>

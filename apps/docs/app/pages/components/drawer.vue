@@ -93,7 +93,8 @@ const toc = [
       <DocHeading id="usage">Usage</DocHeading>
       <p>
         Drawer is a dialog that can be swiped away, snapped to set heights and stacked. When you
-        only need a panel pinned to an edge, a positioned Dialog is enough. <code>Provider</code>,
+        only need a panel pinned to an edge, a positioned
+        <NuxtLink to="/components/dialog">Dialog</NuxtLink> is enough. <code>Provider</code>,
         <code>Indent</code>, <code>IndentBackground</code> and <code>SwipeArea</code> are optional.
       </p>
       <CodeBlock :snippet="snippets.anatomy!" />

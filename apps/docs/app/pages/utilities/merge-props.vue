@@ -125,7 +125,9 @@ const toc = [
         Listeners you put directly on a base-vui part (<code>@click</code>) run after the part's own
         handlers, following Vue's order, so they cannot prevent them. Merge your props to the right
         of the part's props instead: in a component passed to <code>as</code>, as above, or in your
-        own components built with <code>useRender</code>.
+        own components built with
+        <NuxtLink to="/utilities/use-render"><code>useRender</code></NuxtLink
+        >.
       </p>
 
       <DocHeading id="passing-a-function" :level="3">Passing a function</DocHeading>

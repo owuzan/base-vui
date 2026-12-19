@@ -80,7 +80,8 @@ const toc = [
         <code>aria-valuenow</code>, <code>aria-valuemin</code>, <code>aria-valuemax</code> and a
         readable <code>aria-valuetext</code>. <code>Progress.Label</code> names it; without a
         visible label, put <code>aria-label</code> on the root. Use Progress for a task that
-        finishes, such as an upload. For a static measurement, such as disk usage, use Meter.
+        finishes, such as an upload. For a static measurement, such as disk usage, use
+        <NuxtLink to="/components/meter">Meter</NuxtLink>.
       </p>
       <CodeBlock :snippet="snippets.anatomy!" />
       <p>

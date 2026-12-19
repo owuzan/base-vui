@@ -73,7 +73,8 @@ const toc = [
       <DocHeading id="installation">Installation</DocHeading>
       <p>
         Toggle Group ships in the main package. Import it together with
-        <code>Toggle</code>, which renders each button.
+        <NuxtLink to="/components/toggle"><code>Toggle</code></NuxtLink
+        >, which renders each button.
       </p>
       <CodeBlock :snippet="install.pnpm!" />
       <CodeBlock :snippet="snippets.import!" />

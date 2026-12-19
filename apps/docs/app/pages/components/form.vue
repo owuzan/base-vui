@@ -69,7 +69,10 @@ const toc = [
 
     <section class="prose">
       <DocHeading id="installation">Installation</DocHeading>
-      <p>Form ships in the main package. Import it together with Field, which builds its fields.</p>
+      <p>
+        Form ships in the main package. Import it together with
+        <NuxtLink to="/components/field">Field</NuxtLink>, which builds its fields.
+      </p>
       <CodeBlock :snippet="install.pnpm!" />
       <CodeBlock :snippet="snippets.import!" />
     </section>
@@ -100,6 +103,13 @@ const toc = [
         Read the values with <code>onFormSubmit</code>. Bind it as
         <code>:on-form-submit</code> rather than <code>@form-submit</code> so TypeScript infers the
         type of the values from your handler.
+      </p>
+      <p>
+        These are the controls' own values, which can differ from what a native submit sends. A
+        Select or Combobox with object items gives the selected item itself, while the native form
+        data holds the string from <code>itemToStringValue</code>. A Checkbox or Switch gives
+        <code>true</code> or <code>false</code>; its <code>uncheckedValue</code> only changes what a
+        native submit sends when it is unchecked.
       </p>
     </section>
 

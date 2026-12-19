@@ -82,9 +82,9 @@ const toc = [
     <section class="prose">
       <DocHeading id="usage">Usage</DocHeading>
       <p>
-        Unlike Select, the options are always on the page: there is no trigger, popup or portal.
-        Focus moves between the items with the arrow keys, Home, End and typeahead, and the list is
-        a single tab stop.
+        Unlike <NuxtLink to="/components/select">Select</NuxtLink>, the options are always on the
+        page: there is no trigger, popup or portal. Focus moves between the items with the arrow
+        keys, Home, End and typeahead, and the list is a single tab stop.
       </p>
       <CodeBlock :snippet="snippets.anatomy!" />
       <ul>

@@ -150,8 +150,9 @@ const types = [
     <section class="prose">
       <DocHeading id="installation">Installation</DocHeading>
       <p>
-        <code>useRender</code> ships in the main package, together with <code>mergeProps</code> and
-        the types for your component props.
+        <code>useRender</code> ships in the main package, together with
+        <NuxtLink to="/utilities/merge-props"><code>mergeProps</code></NuxtLink> and the types for
+        your component props.
       </p>
       <CodeBlock :snippet="install.pnpm!" />
       <CodeBlock :snippet="snippets.import!" />

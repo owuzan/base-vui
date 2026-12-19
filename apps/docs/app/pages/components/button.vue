@@ -85,6 +85,15 @@ const toc = [
         which is set whether or not the button stays focusable.
       </p>
       <CodeBlock :snippet="snippets.styling!" />
+      <p>
+        A <code>@click</code> listener runs after the button's own handlers. While the button is
+        disabled they stop the event, so your listener does not run. To run before them or skip them
+        with <code>preventBaseUIHandler()</code>, merge your handler in a component passed to
+        <code>as</code>, as described in
+        <NuxtLink to="/utilities/merge-props#preventing-base-ui-handlers"
+          ><code>mergeProps</code></NuxtLink
+        >.
+      </p>
     </section>
 
     <section>

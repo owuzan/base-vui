@@ -143,6 +143,12 @@ const modalDefaults = [
           template. A popup whose <code>Root</code> lives elsewhere, such as at the app root, is not
           part of the dialog's tree: the dialog treats it as outside content.
         </p>
+        <p>
+          Popovers and menus in separate trees treat each other as outside content too, so only one
+          of them stays open at a time. Give two sibling popovers or menus
+          <code>default-open</code> and only the one that opens last stays open. Tooltips and
+          preview cards are not affected.
+        </p>
       </div>
       <ComponentExample :snippet="layeringPopupsInDialog">
         <LayeringPopupsInDialog />

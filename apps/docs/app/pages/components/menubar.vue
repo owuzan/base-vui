@@ -80,7 +80,8 @@ const toc = [
       <DocHeading id="usage">Usage</DocHeading>
       <p>
         Put one <code>Menu.Root</code> per menu inside <code>Menubar</code>. Each menu is built from
-        the regular Menu parts, including submenus, groups, checkbox and radio items.
+        the regular <NuxtLink to="/components/menu">Menu</NuxtLink> parts, including submenus,
+        groups, checkbox and radio items.
       </p>
       <CodeBlock :snippet="snippets.anatomy!" />
       <p>

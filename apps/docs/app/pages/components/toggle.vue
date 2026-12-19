@@ -81,8 +81,10 @@ const toc = [
       <p>
         Toggle renders a <code>&lt;button&gt;</code> with <code>aria-pressed</code>, so assistive
         technology announces it as on or off. Keep its accessible name the same in both states: the
-        pressed state already says whether it is on. Toggle is not a form control; use a Checkbox or
-        a Switch when the value has to be submitted with a form.
+        pressed state already says whether it is on. Toggle is not a form control; use a
+        <NuxtLink to="/components/checkbox">Checkbox</NuxtLink> or a
+        <NuxtLink to="/components/switch">Switch</NuxtLink> when the value has to be submitted with
+        a form.
       </p>
       <CodeBlock :snippet="snippets.anatomy!" />
       <p>
@@ -90,6 +92,15 @@ const toc = [
         disabled state with <code>data-disabled</code>.
       </p>
       <CodeBlock :snippet="snippets.styling!" />
+      <p>
+        A <code>@click</code> listener runs after the toggle has changed its state, so it cannot
+        stop the change. Call <code>details.cancel()</code> in <code>@pressed-change</code> instead,
+        or merge your handler in a component passed to <code>as</code> and call
+        <code>preventBaseUIHandler()</code>, as described in
+        <NuxtLink to="/utilities/merge-props#preventing-base-ui-handlers"
+          ><code>mergeProps</code></NuxtLink
+        >.
+      </p>
       <p>
         The default slot receives the <code>pressed</code> and <code>disabled</code> state, which is
         handy for swapping an icon when the toggle is pressed.
