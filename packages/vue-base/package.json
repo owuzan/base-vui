@@ -1,17 +1,17 @@
 {
   "name": "base-vui",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "type": "module",
   "description": "Unofficial Vue port of Base UI: unstyled, accessible Vue 3 components",
   "license": "MIT",
   "author": "Oğuzhan Yılmaz",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/owuzan/vue-base.git",
+    "url": "git+https://github.com/owuzan/base-vui.git",
     "directory": "packages/vue-base"
   },
-  "homepage": "https://github.com/owuzan/vue-base#readme",
-  "bugs": "https://github.com/owuzan/vue-base/issues",
+  "homepage": "https://base-vui.dev",
+  "bugs": "https://github.com/owuzan/base-vui/issues",
   "keywords": [
     "base-ui",
     "vue",
@@ -23,12 +23,13 @@
     "components",
     "ssr"
   ],
+  "main": "./dist/base-vui.js",
   "module": "./dist/base-vui.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/base-vui.js"
+      "default": "./dist/base-vui.js"
     },
     "./package.json": "./package.json"
   },
@@ -38,7 +39,8 @@
   ],
   "sideEffects": false,
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "provenance": true
   },
   "scripts": {
     "dev": "vite --config playground/vite.config.ts",

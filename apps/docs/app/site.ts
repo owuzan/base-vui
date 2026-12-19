@@ -1,4 +1,4 @@
-const github = 'https://github.com/owuzan/vue-base'
+const github = 'https://github.com/owuzan/base-vui'
 const sourceRoot = `${github}/tree/main/packages/vue-base/src`
 
 export const site = {

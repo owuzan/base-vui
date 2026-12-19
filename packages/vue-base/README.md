@@ -1,14 +1,15 @@
 # base-vui
 
-Unofficial Vue port of [Base UI](https://base-ui.com): headless, accessible Vue 3 components
-with the same parts, data attributes and CSS variables. No styles ship with the library. Works with SSR
-(Nuxt, Vite SSR) and client-only apps.
+Unstyled, accessible Vue 3 components: an unofficial Vue port of [Base UI](https://base-ui.com). Every component keeps Base UI's parts, data attributes and CSS variables, so you bring your own styles (plain CSS, Tailwind, CSS modules) and get keyboard navigation, focus management, ARIA and floating positioning out of the box. Components render on the server and hydrate cleanly in Nuxt and Vite SSR apps.
+
+**Documentation: [base-vui.dev](https://base-vui.dev)**
 
 ## Install
 
 ```sh
-pnpm add base-vui
-# or: npm install base-vui
+npm install base-vui
+# pnpm add base-vui
+# yarn add base-vui
 ```
 
 `vue` 3.5 or newer is a peer dependency.
@@ -35,30 +36,21 @@ import { Dialog } from 'base-vui'
 </template>
 
 <style>
-.popup[data-open] {
-  /* style with Base UI data attributes */
+.popup[data-starting-style],
+.popup[data-ending-style] {
+  opacity: 0;
 }
 </style>
 ```
 
-Multi-part components are namespaces (`Dialog.Root`, `Select.Item`, ...). Single-part
-components are named exports (`Button`, `Input`, `Separator`, `Toggle`, ...).
+Multi-part components are namespaces (`Dialog.Root`, `Select.Item`, ...); single-part components are named exports (`Button`, `Input`, `Separator`, `Toggle`, ...). Use `v-model` / `v-model:open` for controlled state or `defaultValue` / `defaultOpen` for uncontrolled state, and `as` or `asChild` to change the rendered element.
 
-- `v-model:open` / `defaultOpen` and `v-model` / `defaultValue` for controlled and
-  uncontrolled state.
-- Every part accepts `as` (tag or component) and `asChild`.
-- Style through data attributes (`data-open`, `data-highlighted`, `data-side`, ...) and CSS
-  variables (`--anchor-width`, `--available-height`, ...), exactly as in Base UI.
+See [base-vui.dev](https://base-vui.dev) for every component, its API reference and live examples.
 
-## SSR
+## Credits
 
-Components render on the server and hydrate without mismatches. Portaled popups (dialogs,
-menus, selects, toasts, ...) are not rendered on the server: an initially open popup appears
-right after hydration. Ids come from Vue's `useId`, so server and client ids match.
+base-vui ports [Base UI](https://base-ui.com) by MUI and the Base UI contributors. It is an independent project, not affiliated with, endorsed by or sponsored by MUI or the Base UI team. "Base UI" is used only to describe what this library ports.
 
 ## License
 
-MIT
-
-base-vui is an independent project. It is not affiliated with, endorsed by or sponsored by MUI
-or the Base UI team. "Base UI" is used only to describe what this library ports.
+[MIT](https://github.com/owuzan/base-vui/blob/main/LICENSE)
