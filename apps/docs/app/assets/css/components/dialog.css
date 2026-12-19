@@ -1,0 +1,203 @@
+.dialog-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  color: var(--text-color-kumo-subtle);
+}
+
+.dialog-textarea {
+  height: auto;
+  padding: 8px 12px;
+  line-height: 20px;
+  resize: vertical;
+}
+
+.dialog-alert-header {
+  padding-bottom: 20px;
+}
+
+/* Dims a dialog while one opened from it sits on top. */
+.dialog-stack-popup::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-kumo-recessed);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration);
+}
+
+.dialog-stack-popup[data-nested-dialog-open]::after {
+  opacity: 0.6;
+}
+
+.dialog-member-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 0 0 1px var(--color-kumo-hairline);
+}
+
+.dialog-member {
+  padding: 8px 12px;
+  font-size: var(--text-base);
+  overflow-wrap: anywhere;
+}
+
+.dialog-member + .dialog-member {
+  border-top: 1px solid var(--color-kumo-hairline);
+}
+
+.dialog-records {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 16px;
+  margin: 0;
+  font-size: var(--text-base);
+}
+
+.dialog-records dt {
+  color: var(--text-color-kumo-subtle);
+}
+
+.dialog-records dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.dialog-viewport {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.dialog-scroll-popup {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 480px);
+  max-height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: var(--color-kumo-base);
+  color: var(--text-color-kumo-default);
+  box-shadow:
+    0 0 0 1px var(--color-kumo-line),
+    var(--shadow-m);
+  outline: none;
+  transition:
+    opacity var(--duration),
+    scale var(--duration) var(--ease-out);
+}
+
+.dialog-scroll-popup[data-starting-style],
+.dialog-scroll-popup[data-ending-style] {
+  opacity: 0;
+  scale: 0.9;
+}
+
+.dialog-scroll-viewport {
+  max-height: min(60dvh, 420px);
+}
+
+.dialog-scroll-content {
+  display: grid;
+  gap: 20px;
+  padding: 16px 20px 20px;
+}
+
+.dialog-release-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--text-color-kumo-strong);
+}
+
+.dialog-release-date {
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--text-color-kumo-subtle);
+}
+
+.dialog-release-notes {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 18px;
+  font-size: var(--text-base);
+  line-height: 1.5;
+  color: var(--text-color-kumo-default);
+}
+
+.dialog-file-list {
+  display: grid;
+  width: min(100%, 360px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: var(--radius-lg);
+  background: var(--color-kumo-base);
+  box-shadow: 0 0 0 1px var(--color-kumo-line);
+}
+
+.dialog-file {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 8px 8px 12px;
+  font-size: var(--text-base);
+}
+
+.dialog-file + .dialog-file {
+  border-top: 1px solid var(--color-kumo-hairline);
+}
+
+.dialog-file-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dialog-file-size {
+  font-size: var(--text-sm);
+  color: var(--text-color-kumo-subtle);
+}
+
+.dialog-notes {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  width: min(100%, 320px);
+}
+
+.dialog-notes-list {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  margin: 0;
+  padding: 0 0 0 18px;
+  border-radius: var(--radius-md);
+  font-size: var(--text-base);
+  outline: none;
+}
+
+.dialog-notes-list:focus {
+  box-shadow: 0 0 0 2px var(--color-kumo-brand);
+}
+
+.dialog-api {
+  margin-top: 40px;
+}
