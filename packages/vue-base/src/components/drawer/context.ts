@@ -54,6 +54,8 @@ export interface DrawerRootContext {
   /** Open progress (0-1) of an active `Drawer.SwipeArea` drag; `null` when none is driving. */
   swipeAreaProgress: Ref<number | null>
   children: ShallowRef<Set<DrawerRootContext>>
+  /** Whether a nested drawer is mounted, including while it animates closed. */
+  hasNestedDrawer: ComputedRef<boolean>
   nestedOpenCount: ComputedRef<number>
   nestedSwiping: ComputedRef<boolean>
   frontmostHeight: ComputedRef<number>

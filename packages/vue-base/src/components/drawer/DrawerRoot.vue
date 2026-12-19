@@ -123,17 +123,23 @@ useEventListener(
 )
 
 const popupSize = ref({ width: 0, height: 0 })
+const children = shallowRef(new Set<DrawerRootContext>())
+const hasNestedDrawer = computed(() => [...children.value].some((c) => c.dialog.mounted.value))
 let observer: ResizeObserver | undefined
+// While a nested drawer is mounted the popup may be sized from `--drawer-frontmost-height`, so
+// keep its own last measured size (as Base UI does).
+function measure(el: HTMLElement) {
+  if (popupSize.value.height > 0 && hasNestedDrawer.value) return
+  popupSize.value = { width: el.offsetWidth, height: el.offsetHeight }
+}
 watch(
   dialog.popupElement,
   (el) => {
     observer?.disconnect()
     if (!el) return
-    observer = new ResizeObserver(() => {
-      popupSize.value = { width: el.offsetWidth, height: el.offsetHeight }
-    })
+    observer = new ResizeObserver(() => measure(el))
     observer.observe(el)
-    popupSize.value = { width: el.offsetWidth, height: el.offsetHeight }
+    measure(el)
   },
   { immediate: true },
 )
@@ -160,7 +166,6 @@ const progress = computed(() => {
   return Math.min(1, Math.max(0, (sign * distance + snapOffset.value) / size))
 })
 
-const children = shallowRef(new Set<DrawerRootContext>())
 const openChildren = computed(() => [...children.value].filter((c) => c.dialog.open.value))
 
 const context: DrawerRootContext = {
@@ -191,6 +196,7 @@ const context: DrawerRootContext = {
   },
   swipeAreaProgress,
   children,
+  hasNestedDrawer,
   nestedOpenCount: computed(() =>
     openChildren.value.reduce((sum, child) => sum + 1 + child.nestedOpenCount.value, 0),
   ),

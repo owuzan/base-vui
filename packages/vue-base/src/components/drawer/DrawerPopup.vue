@@ -59,7 +59,11 @@ const popupProps = computed(() =>
         '--drawer-swipe-movement-x': px(ctx.movement.value.x),
         '--drawer-swipe-movement-y': px(ctx.movement.value.y),
         '--drawer-snap-point-offset': px(ctx.snapOffset.value),
-        '--drawer-height': px(ctx.popupSize.value.height),
+        '--drawer-height':
+          ctx.popupSize.value.height > 0 &&
+          (ctx.hasNestedDrawer.value || ctx.dialog.transitionStatus.value === 'ending')
+            ? px(ctx.popupSize.value.height)
+            : undefined,
         '--drawer-frontmost-height': px(ctx.frontmostHeight.value),
         '--drawer-swipe-strength': ctx.strength.value,
         '--nested-drawers': ctx.nestedOpenCount.value,

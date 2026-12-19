@@ -114,7 +114,7 @@ describe('Drawer', () => {
     await expect.element(popup).not.toHaveAttribute('data-expanded')
     await expect.element(popup).toHaveAttribute('data-open', '')
     await expect.element(page.getByTestId('viewport')).toHaveAttribute('data-open', '')
-    expect(popup.element().style.getPropertyValue('--drawer-height')).toBe('400px')
+    expect(popup.element().style.getPropertyValue('--drawer-height')).toBe('')
     await userEvent.click(page.getByText('Close'))
     await expect.element(page.getByTestId('popup')).not.toBeInTheDocument()
     expect(onOpenChange).toHaveBeenLastCalledWith(
@@ -242,6 +242,40 @@ describe('Drawer', () => {
     await expect.element(page.getByTestId('indent')).not.toHaveAttribute('data-active')
   })
 
+  it('exports enums for the Indent and Backdrop attributes and variables it renders', async () => {
+    await render({
+      components,
+      template: `
+        <DrawerProvider>
+          <DrawerIndentBackground data-testid="bg" />
+          <DrawerIndent data-testid="indent">
+            <DrawerRoot default-open>
+              <DrawerPortal><DrawerBackdrop data-testid="backdrop" /><DrawerPopup class="drawer-popup" /></DrawerPortal>
+            </DrawerRoot>
+          </DrawerIndent>
+        </DrawerProvider>`,
+    })
+    const indent = page.getByTestId('indent')
+    await expect.element(indent).toHaveAttribute(Drawer.DrawerIndentDataAttributes.active, '')
+    await expect
+      .element(page.getByTestId('bg'))
+      .toHaveAttribute(Drawer.DrawerIndentBackgroundDataAttributes.active, '')
+    expect(Drawer.DrawerIndentDataAttributes.inactive).toBe('data-inactive')
+    expect(
+      indent.element().style.getPropertyValue(Drawer.DrawerIndentCssVariables.swipeProgress),
+    ).toBe('0')
+    expect(Drawer.DrawerIndentCssVariables.height).toBe('--drawer-height')
+    const backdrop = page.getByTestId('backdrop').element() as HTMLElement
+    for (const name of ['swipeProgress', 'swipeStrength'] as const) {
+      expect(backdrop.style.getPropertyValue(Drawer.DrawerBackdropCssVariables[name])).not.toBe('')
+    }
+    expect(Drawer.DrawerBackdropCssVariables.height).toBe('--drawer-height')
+    expect(Drawer.DrawerBackdropDataAttributes).toMatchObject({
+      swiping: 'data-swiping',
+      swipeDismiss: 'data-swipe-dismiss',
+    })
+  })
+
   it('stacks nested drawers and closes only the topmost on Escape', async () => {
     await render({
       components,
@@ -268,6 +302,44 @@ describe('Drawer', () => {
     await expect.element(page.getByTestId('inner')).not.toBeInTheDocument()
     await expect.element(outer).not.toHaveAttribute('data-nested-drawer-open')
     await expect.element(outer).toBeVisible()
+  })
+
+  it('sets --drawer-height only while a nested drawer is mounted, so it can size the popup', async () => {
+    const style = document.createElement('style')
+    style.textContent = `
+      .sized { position: fixed; bottom: 0; height: var(--drawer-height, auto); }
+      .sized[data-nested-drawer-open] { height: var(--drawer-frontmost-height); }
+      .tall { height: 300px; } .short { height: 120px; }`
+    document.head.appendChild(style)
+    await render({
+      components,
+      template: `
+        <DrawerRoot default-open>
+          <DrawerPortal>
+            <DrawerPopup class="sized" data-testid="outer">
+              <div class="short" />
+              <DrawerRoot>
+                <DrawerTrigger>Inner</DrawerTrigger>
+                <DrawerPortal><DrawerPopup class="sized"><div class="tall" /></DrawerPopup></DrawerPortal>
+              </DrawerRoot>
+            </DrawerPopup>
+          </DrawerPortal>
+        </DrawerRoot>`,
+    })
+    const outer = page.getByTestId('outer')
+    await expect.poll(() => (outer.element() as HTMLElement).offsetHeight).toBeGreaterThan(120)
+    const natural = (outer.element() as HTMLElement).offsetHeight
+    expect((outer.element() as HTMLElement).style.getPropertyValue('--drawer-height')).toBe('')
+    await userEvent.click(page.getByText('Inner'))
+    await expect.element(outer).toHaveAttribute('data-nested-drawer-open', '')
+    await expect.poll(() => (outer.element() as HTMLElement).offsetHeight).toBe(300)
+    expect((outer.element() as HTMLElement).style.getPropertyValue('--drawer-height')).toBe(
+      `${natural}px`,
+    )
+    await userEvent.keyboard('{Escape}')
+    await expect.element(outer).not.toHaveAttribute('data-nested-drawer-open')
+    await expect.poll(() => (outer.element() as HTMLElement).offsetHeight).toBe(natural)
+    style.remove()
   })
 
   it('throws when parts are outside Root', async () => {

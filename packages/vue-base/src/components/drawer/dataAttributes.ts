@@ -6,9 +6,28 @@ import {
 
 export const DrawerTriggerDataAttributes = DialogTriggerDataAttributes
 export const DrawerCloseDataAttributes = DialogCloseDataAttributes
-export const DrawerBackdropDataAttributes = DialogBackdropDataAttributes
+export const DrawerBackdropDataAttributes = {
+  ...DialogBackdropDataAttributes,
+  swiping: 'data-swiping',
+  swipeDismiss: 'data-swipe-dismiss',
+} as const
 
-export const DrawerBackdropCssVariables = { swipeProgress: '--drawer-swipe-progress' } as const
+export const DrawerBackdropCssVariables = {
+  swipeProgress: '--drawer-swipe-progress',
+  swipeStrength: '--drawer-swipe-strength',
+  height: '--drawer-height',
+} as const
+
+export const DrawerIndentDataAttributes = {
+  active: 'data-active',
+  inactive: 'data-inactive',
+} as const
+export const DrawerIndentBackgroundDataAttributes = DrawerIndentDataAttributes
+
+export const DrawerIndentCssVariables = {
+  swipeProgress: '--drawer-swipe-progress',
+  height: '--drawer-height',
+} as const
 
 export const DrawerPopupDataAttributes = {
   ...DialogBackdropDataAttributes,
