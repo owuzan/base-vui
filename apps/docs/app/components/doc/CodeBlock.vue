@@ -24,7 +24,7 @@ onBeforeUnmount(() => clearTimeout(timer))
 </script>
 
 <template>
-  <div class="code-block" data-pagefind-ignore>
+  <div class="code-block" :data-lang="snippet.lang" data-pagefind-ignore>
     <ScrollArea.Root class="scroll-area code-block-scroll">
       <ScrollArea.Viewport class="scroll-area-viewport code-block-viewport">
         <ScrollArea.Content>

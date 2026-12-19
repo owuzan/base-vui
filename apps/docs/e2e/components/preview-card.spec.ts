@@ -35,7 +35,7 @@ test.describe('Preview Card page', () => {
     test('keyboard focus opens the card instantly and Escape closes it', async ({ visit }) => {
       const page = await visit('/components/preview-card')
       const link = page.getByRole('link', { name: 'vuejs/core' })
-      await page.getByRole('link', { name: 'View the Base UI documentation' }).focus()
+      await page.getByRole('button', { name: 'More page actions' }).focus()
       await page.keyboard.press('Tab')
       await expect(link).toBeFocused()
       const popup = card(page)

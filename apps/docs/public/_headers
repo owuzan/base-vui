@@ -35,3 +35,14 @@
 
 /200.html
   X-Robots-Tag: noindex
+
+# Markdown copies of the doc pages and llms.txt (see llms.ts). The HTML pages are the ones to index.
+/*.md
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+
+/llms-full.txt
+  Content-Type: text/plain; charset=utf-8

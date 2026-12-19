@@ -22,6 +22,7 @@
   },
   "devDependencies": {
     "@playwright/test": "1.66.1",
+    "htmlparser2": "^10.1.0",
     "jiti": "^2.7.0",
     "pagefind": "^1.6.0",
     "postcss": "^8.5.35",

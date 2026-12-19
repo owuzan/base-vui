@@ -1,0 +1,85 @@
+/* Page actions (copy as Markdown) and the Base UI differences section of DocPage. */
+
+.doc-title-row {
+  flex-wrap: wrap;
+  row-gap: 16px;
+}
+
+.doc-actions {
+  display: inline-flex;
+  margin-inline-start: auto;
+}
+
+.doc-actions-copy {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.doc-actions-more {
+  margin-inline-start: -1px;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+.doc-actions-copy:focus-visible,
+.doc-actions-more:focus-visible {
+  z-index: 1;
+}
+
+.doc-actions-copy[data-status='copied'] svg {
+  color: var(--text-color-kumo-success);
+}
+
+.doc-actions-copy[data-status='failed'] svg {
+  color: var(--text-color-kumo-danger);
+}
+
+.doc-actions-menu {
+  min-width: 200px;
+}
+
+.doc-parity {
+  margin-top: 64px;
+}
+
+.doc-parity-notes li .badge {
+  margin-inline-start: 8px;
+  vertical-align: 1px;
+}
+
+.prose .doc-parity-map {
+  width: auto;
+  border-radius: var(--radius-lg);
+  background: var(--color-kumo-tint);
+  font-size: var(--text-sm);
+}
+
+.prose .doc-parity-map :is(th, td) {
+  padding: 8px 16px;
+  border: 0;
+  vertical-align: middle;
+}
+
+.prose .doc-parity-map thead th {
+  padding-top: 12px;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--text-color-kumo-subtle);
+}
+
+.prose .doc-parity-map tbody tr:last-child td {
+  padding-bottom: 12px;
+}
+
+.prose .doc-parity-map td {
+  line-height: 2;
+}
+
+.prose .doc-parity-map .doc-parity-arrow {
+  padding-inline: 0;
+  color: var(--text-color-kumo-subtle);
+}
+
+.doc-parity-arrow svg {
+  display: block;
+}

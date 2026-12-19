@@ -30,6 +30,8 @@ Guides use `app/pages/guides/<slug>.vue` and `e2e/guides/<slug>.spec.ts`; utilit
 
 The `toc` lists every `DocHeading` id in order: `installation`, `usage`, `examples` with each example at `depth: 3`, and `api-reference`. Ids must be unique on the page; the API tables take `api-<part>` (`api-root`, `api-item-text`), so example ids must not use that prefix.
 
+On component pages `DocPage` appends a **Differences from Base UI** section (id `base-ui-differences`) and its `toc` entry by itself, built from the N/A rows of the parity notes; do not write one. Every doc page also gets a Markdown copy at build time (see [SEO.md](SEO.md)): keep content in the page's HTML, not only in a live demo, and keep code in `CodeBlock` / `ComponentExample` so it keeps its language.
+
 Use `<code>` inside `.prose` text and `<code class="inline-code">` in example captions. Code blocks always go through `CodeBlock` / `ComponentExample`, which highlight at build time and scroll inside a ScrollArea.
 
 ## Demos

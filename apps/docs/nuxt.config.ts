@@ -4,7 +4,9 @@ import { site } from './app/site'
 import { themeScript } from './app/utils/theme'
 import { componentApiPlugin } from './api/plugin'
 import { highlightPlugin } from './highlight'
+import { writeLlmsFiles } from './llms'
 import { parityPlugin } from './parity'
+import { parityNotesPlugin } from './parity-notes'
 
 // Demo styles of each page, `app/assets/css/components/<slug>.css`, load after the shared skins.
 const componentStyles = readdirSync(new URL('app/assets/css/components', import.meta.url))
@@ -41,6 +43,7 @@ export default defineNuxtConfig({
     ...componentStyles,
     '~/assets/css/docs.css',
     '~/assets/css/pages.css',
+    '~/assets/css/doc-page.css',
   ],
   runtimeConfig: { public: { siteUrl } },
   app: {
@@ -67,28 +70,38 @@ export default defineNuxtConfig({
   },
   experimental: { prerenderErrorPages: true },
   hooks: {
-    // Writes sitemap.xml and robots.txt from the pages that were actually prerendered.
+    // Writes sitemap.xml and robots.txt from the pages that were actually prerendered, and the
+    // Markdown copies of the doc pages with llms.txt (see llms.ts).
     'nitro:init'(nitro) {
-      const routes = new Set<string>()
+      const routes = new Map<string, string>()
       nitro.hooks.hook('prerender:route', (route) => {
         if (!route.error && route.fileName?.endsWith('.html') && isIndexable(route.route)) {
-          routes.add(route.route)
+          routes.set(route.route, route.fileName)
         }
       })
-      nitro.hooks.hook('prerender:done', () => {
+      nitro.hooks.hook('prerender:done', async () => {
         const dir = nitro.options.output.publicDir
-        writeFileSync(join(dir, 'sitemap.xml'), sitemap([...routes].sort()))
+        writeFileSync(join(dir, 'sitemap.xml'), sitemap([...routes.keys()].sort()))
         writeFileSync(
           join(dir, 'robots.txt'),
           `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`,
         )
+        await writeLlmsFiles(dir, routes, siteUrl)
       })
     },
   },
-  vite: { plugins: [highlightPlugin(), componentApiPlugin(), parityPlugin()] },
+  vite: { plugins: [highlightPlugin(), componentApiPlugin(), parityPlugin(), parityNotesPlugin()] },
   typescript: {
     nodeTsConfig: {
-      include: ['../api/**/*.ts', '../highlight.ts', '../parity.ts', '../e2e/**/*.ts'],
+      include: [
+        '../api/**/*.ts',
+        '../highlight.ts',
+        '../parity.ts',
+        '../parity-notes.ts',
+        '../markdown.ts',
+        '../llms.ts',
+        '../e2e/**/*.ts',
+      ],
     },
   },
   nitro: {
