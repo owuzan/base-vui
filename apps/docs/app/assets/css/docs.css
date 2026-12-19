@@ -638,11 +638,13 @@ a.site-nav-link:hover {
 
 .prose a {
   color: var(--text-color-kumo-link);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklch, currentColor 35%, transparent);
+  text-underline-offset: 3px;
 }
 
 .prose a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration-color: currentColor;
 }
 
 .prose strong {

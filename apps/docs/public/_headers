@@ -29,3 +29,9 @@
 
 /harness/*
   X-Robots-Tag: noindex
+
+/200
+  X-Robots-Tag: noindex
+
+/200.html
+  X-Robots-Tag: noindex

@@ -1,6 +1,6 @@
 import { createError, useHead, useRoute, useRuntimeConfig, useSeoMeta } from '#imports'
 import { site } from '~/site'
-import { findDocPage, type DocEntry } from '~/utils/navigation'
+import { componentNav, findDocPage, type DocEntry } from '~/utils/navigation'
 
 export interface Breadcrumb {
   name: string
@@ -148,8 +148,8 @@ export function useDocPage(): DocEntry {
 export function useHomeSeo() {
   const url = useSiteUrl()
   usePageSeo({
-    title: `${site.name}: headless, accessible Vue 3 components from Base UI`,
-    description: `${site.name} is a headless Vue 3 component library ported from Base UI: unstyled, accessible components that render on the server and work with Nuxt.`,
+    title: `Base UI for Vue: headless, accessible Vue 3 components | ${site.name}`,
+    description: `${site.name} brings Base UI to Vue: ${componentNav.length} headless, accessible Vue 3 components with the same parts and API. Unstyled, typed and server-rendered for Nuxt.`,
     type: 'website',
     schema: [
       {
@@ -171,6 +171,7 @@ export function useHomeSeo() {
         runtimePlatform: 'Vue 3',
         license: 'https://opensource.org/licenses/MIT',
         isBasedOn: 'https://base-ui.com',
+        sameAs: [site.github],
         keywords: 'vue, vue 3, nuxt, headless, unstyled, accessible, components, base ui, ssr',
       },
     ],

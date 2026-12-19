@@ -24,7 +24,16 @@ test.describe('landing page', () => {
     )
     await expect(page.getByRole('link', { name: 'Browse components' })).toHaveAttribute(
       'href',
-      /^\/components\//,
+      '/components',
+    )
+    const footer = page.getByRole('navigation', { name: 'Documentation' })
+    await expect(footer.getByRole('link', { name: 'All components' })).toHaveAttribute(
+      'href',
+      '/components',
+    )
+    await expect(footer.getByRole('link', { name: 'SSR and Nuxt' })).toHaveAttribute(
+      'href',
+      '/guides/ssr-and-nuxt',
     )
   })
 

@@ -116,7 +116,7 @@
 }
 
 .combobox-trigger[data-placeholder] {
-  color: var(--text-color-kumo-placeholder);
+  color: var(--text-color-kumo-subtle);
 }
 
 .combobox-icon {

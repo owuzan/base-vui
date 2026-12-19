@@ -19,9 +19,29 @@ function getHighlighter() {
   return highlighter
 }
 
+/**
+ * Escapes text the way browsers serialize `innerHTML`. Vue re-sets a `v-html` whose server markup
+ * differs from the DOM's during hydration, which repaints every code block and delays LCP.
+ */
+const browserSerialized = (html: string) =>
+  html.replace(
+    /(<[^>]*>)|([^<]+)/g,
+    (_, tag: string | undefined, text: string | undefined) =>
+      tag ??
+      text!.replaceAll('&#x3C;', '&lt;').replaceAll('&#x26;', '&amp;').replaceAll('>', '&gt;'),
+  )
+
 export async function highlight(code: string, lang: string) {
   const shiki = await getHighlighter()
-  return shiki.codeToHtml(code, { lang, themes: THEMES, defaultColor: false })
+  return browserSerialized(
+    shiki.codeToHtml(code, {
+      lang,
+      themes: THEMES,
+      defaultColor: false,
+      // Vesper's translucent comment gray falls below 4.5:1 on the dark code background.
+      colorReplacements: { [THEMES.dark]: { '#8b8b8b94': '#8b8b8b' } },
+    }),
+  )
 }
 
 const CSS_DIR = fileURLToPath(new URL('app/assets/css/', import.meta.url))

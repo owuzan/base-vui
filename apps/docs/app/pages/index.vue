@@ -21,7 +21,6 @@ useHomeSeo()
 
 const installCommand = `pnpm add ${site.packageName}`
 const componentCount = componentNav.length
-const firstComponent = componentNav.find((item) => item.to)?.to ?? '/guides/installation'
 
 const points = [
   {
@@ -69,7 +68,7 @@ onBeforeUnmount(() => clearTimeout(timer))
       <div class="home-hero-copy">
         <h1 id="home-title" class="home-title">Base UI, for Vue.</h1>
         <p class="home-lead">
-          Unstyled, accessible Vue 3 components. An unofficial port of
+          Headless, accessible Vue 3 components. An unofficial port of
           <a href="https://base-ui.com" target="_blank" rel="noopener noreferrer">Base UI</a>
           with the same parts, states and behavior. You bring the design.
         </p>
@@ -153,7 +152,7 @@ onBeforeUnmount(() => clearTimeout(timer))
         <NuxtLink to="/guides/installation" class="button" data-variant="primary" data-size="lg">
           Get started
         </NuxtLink>
-        <NuxtLink :to="firstComponent" class="button" data-size="lg">Browse components</NuxtLink>
+        <NuxtLink to="/components" class="button" data-size="lg">Browse components</NuxtLink>
       </div>
     </section>
   </div>
