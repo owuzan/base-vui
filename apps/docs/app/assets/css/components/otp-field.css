@@ -1,0 +1,101 @@
+.otp-field-stack {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+
+.otp-field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.otp-field-group {
+  display: flex;
+  gap: 6px;
+}
+
+.otp-field-input {
+  width: 40px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-kumo-control);
+  color: var(--text-color-kumo-strong);
+  font-family: var(--font-mono);
+  font-size: var(--text-lg);
+  font-weight: 500;
+  text-align: center;
+  caret-color: var(--color-kumo-brand);
+  box-shadow:
+    0 0 0 1px var(--color-kumo-line),
+    var(--shadow-xs);
+  outline: none;
+  transition:
+    box-shadow var(--duration),
+    background-color var(--duration);
+}
+
+.otp-field-input::selection {
+  background: transparent;
+}
+
+.otp-field-input:focus {
+  box-shadow:
+    0 0 0 2px var(--color-kumo-brand),
+    var(--shadow-xs);
+}
+
+.otp-field-input[data-filled]:not(:focus) {
+  background: var(--color-kumo-recessed);
+}
+
+.otp-field-input[data-invalid] {
+  box-shadow: 0 0 0 1px var(--color-kumo-danger);
+}
+
+.otp-field-input[data-invalid]:focus {
+  box-shadow: 0 0 0 2px var(--color-kumo-danger);
+}
+
+.otp-field-input[data-readonly] {
+  cursor: default;
+}
+
+.otp-field-input[data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.otp-field-separator {
+  display: flex;
+  color: var(--text-color-kumo-subtle);
+}
+
+.otp-field-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.otp-field-actions .demo-readout {
+  flex-basis: auto;
+  margin: 0;
+  text-align: start;
+}
+
+.otp-field-feedback {
+  min-height: 1lh;
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--text-color-kumo-warning);
+}
+
+.otp-field-resend {
+  margin-inline-end: auto;
+}
+
+.demo-form .otp-field-input {
+  width: 38px;
+}
