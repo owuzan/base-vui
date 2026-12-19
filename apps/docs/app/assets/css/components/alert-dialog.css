@@ -1,0 +1,114 @@
+.alert-dialog-header {
+  display: grid;
+  gap: 4px;
+  padding: 20px;
+}
+
+.alert-dialog-confirm-value {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--text-color-kumo-strong);
+}
+
+/* Dims a dialog while an alert dialog opened from it sits on top. */
+.alert-dialog-parent::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-kumo-recessed);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration);
+}
+
+.alert-dialog-parent[data-nested-dialog-open]::after {
+  opacity: 0.6;
+}
+
+.alert-dialog-key-list {
+  display: grid;
+  width: min(100%, 360px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: var(--radius-lg);
+  background: var(--color-kumo-base);
+  box-shadow: 0 0 0 1px var(--color-kumo-line);
+}
+
+.alert-dialog-env-list {
+  width: 100%;
+}
+
+.alert-dialog-key,
+.alert-dialog-member {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 8px 8px 8px 12px;
+  font-size: var(--text-base);
+}
+
+.alert-dialog-key + .alert-dialog-key {
+  border-top: 1px solid var(--color-kumo-hairline);
+}
+
+.alert-dialog-key-icon {
+  flex-shrink: 0;
+  color: var(--text-color-kumo-subtle);
+}
+
+.alert-dialog-key-text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.alert-dialog-key-name,
+.alert-dialog-env-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+  color: var(--text-color-kumo-strong);
+}
+
+.alert-dialog-env-name {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.alert-dialog-key-meta {
+  font-size: var(--text-sm);
+  color: var(--text-color-kumo-subtle);
+}
+
+.alert-dialog-member {
+  width: min(100%, 320px);
+  border-radius: var(--radius-lg);
+  background: var(--color-kumo-base);
+  box-shadow: 0 0 0 1px var(--color-kumo-line);
+}
+
+.alert-dialog-avatar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-kumo-tint);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-color-kumo-default);
+}
+
+.alert-dialog-danger-item {
+  color: var(--text-color-kumo-danger);
+}
+
+.alert-dialog-api {
+  margin-top: 40px;
+}
