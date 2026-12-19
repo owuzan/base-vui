@@ -4,6 +4,7 @@ import { site } from './app/site'
 import { themeScript } from './app/utils/theme'
 import { componentApiPlugin } from './api/plugin'
 import { highlightPlugin } from './highlight'
+import { parityPlugin } from './parity'
 
 // Demo styles of each page, `app/assets/css/components/<slug>.css`, load after the shared skins.
 const componentStyles = readdirSync(new URL('app/assets/css/components', import.meta.url))
@@ -84,9 +85,11 @@ export default defineNuxtConfig({
       })
     },
   },
-  vite: { plugins: [highlightPlugin(), componentApiPlugin()] },
+  vite: { plugins: [highlightPlugin(), componentApiPlugin(), parityPlugin()] },
   typescript: {
-    nodeTsConfig: { include: ['../api/**/*.ts', '../highlight.ts', '../e2e/**/*.ts'] },
+    nodeTsConfig: {
+      include: ['../api/**/*.ts', '../highlight.ts', '../parity.ts', '../e2e/**/*.ts'],
+    },
   },
   nitro: {
     preset: 'static',

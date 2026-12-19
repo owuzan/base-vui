@@ -89,7 +89,12 @@ export function usePageSeo(seo: PageSeo) {
   })
 }
 
-const sectionNames = { components: 'Components', guides: 'Guides', utilities: 'Utilities' }
+const sectionNames = {
+  overview: 'Overview',
+  components: 'Components',
+  guides: 'Guides',
+  utilities: 'Utilities',
+}
 
 function componentMetaDescription(page: DocEntry) {
   const endings = [

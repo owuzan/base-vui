@@ -1,0 +1,111 @@
+.parity-table {
+  margin-top: 16px;
+  border-radius: var(--radius-lg);
+  background: var(--color-kumo-recessed);
+}
+
+.parity-table table {
+  width: 100%;
+  min-width: 340px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.parity-table :is(th, td) {
+  padding: 8px 16px;
+  text-align: left;
+  font-weight: 400;
+}
+
+.parity-table thead th {
+  padding-top: 14px;
+  padding-bottom: 10px;
+  font-weight: 600;
+  color: var(--text-color-kumo-strong);
+}
+
+.parity-table [data-numeric] {
+  width: 15%;
+  text-align: right;
+}
+
+.parity-table tbody tr:nth-child(odd) {
+  background: color-mix(in oklch, var(--color-kumo-base) 70%, transparent);
+}
+
+.parity-table tbody tr:last-child > * {
+  padding-bottom: 12px;
+}
+
+.parity-table tbody th a {
+  color: var(--text-color-kumo-strong);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.parity-table tbody th a:hover {
+  color: var(--text-color-kumo-link);
+}
+
+.parity-table td {
+  color: var(--text-color-kumo-default);
+}
+
+.parity-table td[data-zero] {
+  color: var(--text-color-kumo-inactive);
+}
+
+.parity-notes {
+  display: grid;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.parity-note-title {
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--text-color-kumo-strong);
+}
+
+.prose .parity-note-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.prose .parity-note-title a:hover {
+  color: var(--text-color-kumo-link);
+}
+
+.parity-note ul {
+  margin-top: 8px;
+}
+
+.parity-note li {
+  color: var(--text-color-kumo-subtle);
+}
+
+.parity-note-item {
+  margin-right: 8px;
+  font-weight: 500;
+  color: var(--text-color-kumo-strong);
+}
+
+.prose .parity-error {
+  white-space: normal;
+}
+
+.parity-table + .prose {
+  margin-top: 48px;
+}
+
+@media (max-width: 600px) {
+  .parity-table :is(th, td) {
+    padding-inline: 8px;
+  }
+
+  .parity-table [data-numeric] {
+    width: auto;
+  }
+}

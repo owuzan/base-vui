@@ -5,11 +5,13 @@ export interface NavItem {
   to?: string
 }
 
-export type DocSection = 'components' | 'guides' | 'utilities'
+export type DocSection = 'overview' | 'components' | 'guides' | 'utilities'
 
 /** A documentation page: the nav label is its h1, `description` its lead sentence. */
 export interface DocEntry extends NavItem {
   section: DocSection
+  /** Last URL segment, when the label in kebab-case is not it. */
+  slug?: string
   description: string
   /** `<title>` when the label alone does not match what people search for. */
   seoTitle?: string
@@ -30,8 +32,8 @@ export type ComponentGroup =
 // An entry links to its page as soon as `pages/<section>/<slug>.vue` exists; until then it is
 // listed as pending.
 const pages = new Set(
-  Object.keys(import.meta.glob('../pages/{components,guides,utilities}/*.vue')).map((file) =>
-    file.replace(/^\.\.\/pages/, '').replace(/\.vue$/, ''),
+  Object.keys(import.meta.glob('../pages/{overview,components,guides,utilities}/*.vue')).map(
+    (file) => file.replace(/^\.\.\/pages/, '').replace(/\.vue$/, ''),
   ),
 )
 
@@ -45,10 +47,39 @@ type EntryInput = Omit<DocEntry, 'section' | 'to'>
 
 function entries(section: DocSection, items: EntryInput[]): DocEntry[] {
   return items.map((item) => {
-    const path = `/${section}/${slugify(item.label)}`
+    const path = `/${section}/${item.slug ?? slugify(item.label)}`
     return { ...item, section, to: pages.has(path) ? path : undefined }
   })
 }
+
+export const overviewNav = entries('overview', [
+  {
+    label: 'Accessibility',
+    seoTitle: 'Accessibility of headless Vue components',
+    description:
+      'What the components handle for you, from keyboard navigation to focus and labels, and what your app still owns.',
+    metaDescription: `How ${site.name} handles keyboard navigation, focus management, ARIA labels and form errors in Vue 3, and what your styles and content still need to do.`,
+  },
+  {
+    label: 'About',
+    seoTitle: `About ${site.name}: an unofficial Vue port of Base UI`,
+    description: `What ${site.name} is, the principles behind it and what it needs to run.`,
+    metaDescription: `${site.name} is an unofficial Vue 3 port of Base UI: headless, accessible and server-rendered components. Principles, requirements, dependencies and license.`,
+  },
+  {
+    label: 'Base UI parity',
+    slug: 'parity',
+    seoTitle: 'Base UI parity and release status for Vue',
+    description: `How closely each component follows Base UI, what does not apply in Vue, and the release status of ${site.name}.`,
+    metaDescription: `Component-by-component parity of ${site.name} with Base UI: what matches, what was added, what does not apply in Vue, and the current release status.`,
+  },
+  {
+    label: 'Community',
+    seoTitle: `Community: get help and contribute to ${site.name}`,
+    description: 'Get help, report bugs and security issues, and contribute to the project.',
+    metaDescription: `Get help with ${site.name}, report bugs with a reproduction, disclose security issues privately and contribute components, tests and docs on GitHub.`,
+  },
+])
 
 const forms: ComponentGroup = 'Forms and inputs'
 const overlays: ComponentGroup = 'Overlays and feedback'
@@ -312,7 +343,7 @@ export const utilityNav = entries('utilities', [
   },
 ])
 
-export const docPages: DocEntry[] = [...componentNav, ...guideNav, ...utilityNav]
+export const docPages: DocEntry[] = [...overviewNav, ...componentNav, ...guideNav, ...utilityNav]
 
 export const findDocPage = (path: string) =>
   docPages.find((page) => page.to === path.replace(/\/$/, ''))
@@ -323,6 +354,7 @@ export const navigation: NavSection[] = [
     items: [
       { label: 'Introduction', to: '/' },
       { label: 'Installation', to: '/guides/installation' },
+      ...overviewNav,
       { label: 'All components', to: '/components' },
     ],
   },
