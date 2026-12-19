@@ -30,17 +30,20 @@ export const test = base.extend<{
 }>({
   visit: async ({ page }, use) => {
     const errors: string[] = []
+    let leaving = false
     page.on('console', (message) => {
+      // Leaving a page cancels its payload prefetches, which Nuxt logs as NUXT_E7002 errors.
+      if (leaving && message.text().includes('NUXT_E7002')) return
       if (message.type() === 'error' || message.text().includes('[Vue warn]')) {
         errors.push(`console.${message.type()}: ${message.text()}`)
       }
     })
     page.on('pageerror', (error) => errors.push(`pageerror: ${error.message}`))
     await use(async (path) => {
-      // Leaving a page cancels its payload prefetches, which Nuxt logs as NUXT_E7002 errors.
-      if (page.url() !== 'about:blank') await page.waitForLoadState('networkidle')
+      leaving = page.url() !== 'about:blank'
       await page.goto(path)
       await expect(page.locator('html[data-hydrated]')).toHaveCount(1)
+      leaving = false
       return page
     })
     expect(errors, 'console errors, Vue warnings or page errors').toEqual([])
