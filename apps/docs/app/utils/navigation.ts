@@ -334,6 +334,22 @@ export const guideNav = entries('guides', [
     metaDescription:
       'Type headless Vue components with TypeScript: prop, state and change event types, typed wrapper components, generic v-model values and data attribute constants.',
   },
+  {
+    label: 'Forms',
+    seoTitle: 'Forms: accessible Vue forms with validation',
+    description:
+      'Name every control, validate with native constraints or your own rules, show server errors and submit the values.',
+    metaDescription:
+      'Build accessible Vue 3 forms with headless components: labels for every control, native and custom validation, server errors, FormData and error styling.',
+  },
+  {
+    label: 'Animation',
+    seoTitle: 'Animating headless Vue components',
+    description:
+      'Animate popups and panels with CSS transitions, keyframes or JavaScript, and keep closed content in the DOM.',
+    metaDescription:
+      'Animate headless Vue components with CSS transitions, keyframes or the Web Animations API: enter and exit styles, keep-mounted content and panel height.',
+  },
 ])
 
 export const utilityNav = entries('utilities', [

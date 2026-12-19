@@ -1,0 +1,129 @@
+.animation-dialog {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  z-index: 40;
+  width: min(360px, calc(100vw - 2rem));
+  padding: 20px;
+  border-radius: var(--radius-xl);
+  background: var(--color-kumo-base);
+  color: var(--text-color-kumo-default);
+  box-shadow:
+    0 0 0 1px var(--color-kumo-line),
+    var(--shadow-m);
+  outline: none;
+  translate: -50% 0;
+}
+
+.animation-dialog[data-open] {
+  animation: animation-dialog-in 320ms var(--ease-out);
+}
+
+.animation-dialog[data-closed] {
+  animation: animation-dialog-out 180ms ease-in forwards;
+}
+
+@keyframes animation-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.94);
+  }
+}
+
+@keyframes animation-dialog-out {
+  to {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+
+.animation-dialog-title {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--text-color-kumo-strong);
+}
+
+.animation-dialog-description {
+  margin-top: 6px;
+  font-size: var(--text-base);
+  line-height: 1.5;
+  color: var(--text-color-kumo-subtle);
+}
+
+.animation-dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.animation-popover {
+  width: 264px;
+  padding: 12px;
+  border-radius: var(--radius-lg);
+  background: var(--color-kumo-base);
+  color: var(--text-color-kumo-default);
+  box-shadow:
+    0 0 0 1px var(--color-kumo-line),
+    var(--shadow-lg);
+  outline: none;
+  transform-origin: var(--transform-origin);
+}
+
+.animation-popover-title {
+  padding: 0 4px 8px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-color-kumo-strong);
+}
+
+.animation-popover-list {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.animation-popover-item {
+  display: grid;
+  gap: 2px;
+  padding: 8px;
+  border-radius: var(--radius-md);
+}
+
+.animation-popover-item:hover {
+  background: var(--color-kumo-tint);
+}
+
+.animation-popover-item-title {
+  font-size: var(--text-base);
+  font-weight: 500;
+}
+
+.animation-popover-item-meta {
+  font-size: var(--text-sm);
+  color: var(--text-color-kumo-subtle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animation-dialog[data-open],
+  .animation-dialog[data-closed] {
+    animation: none;
+  }
+}
+
+.animation-table {
+  margin: 16px 0;
+}
+
+.props-table.animation-table table {
+  min-width: 600px;
+}
+
+.animation-table th:nth-child(1) {
+  width: 16%;
+}
+
+.animation-table th:nth-child(2) {
+  width: 42%;
+}

@@ -173,7 +173,9 @@ const toc = [
           itself, not on a child. A part without a transition or animation is removed right away. To
           run code once the exit has finished, listen to <code>openChangeComplete</code> on the
           root. With <code>keep-mounted</code> on the portal, a closed popup stays in the DOM with
-          the <code>hidden</code> attribute, which keeps its state, such as a half-filled form.
+          the <code>hidden</code> attribute, which keeps its state, such as a half-filled form. The
+          <NuxtLink to="/guides/animation">Animation guide</NuxtLink> covers JavaScript animations
+          and every part that can stay mounted.
         </p>
         <CodeBlock :snippet="snippets['keep-mounted']!" />
       </div>
