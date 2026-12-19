@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
-import { createSSRApp, h } from 'vue'
+import { createSSRApp, defineComponent, h } from 'vue'
 import { renderToString } from 'vue/server-renderer'
-import { Toast, createToastManager } from 'base-vui'
+import { Toast, createToastManager, useRender } from 'base-vui'
 import { renderFixture } from './entry-server'
 import { fixtureNames } from './fixtures'
 
@@ -60,5 +60,16 @@ describe('server rendering', () => {
     })
     expect(await renderToString(app)).toContain('content')
     expect(subscribe).not.toHaveBeenCalled()
+  })
+
+  it('renders a useRender element without slot content as empty, so a textarea has no text', async () => {
+    const Textarea = defineComponent({
+      setup: () => useRender(() => ({ defaultTagName: 'textarea', props: { rows: 2 } })),
+    })
+    expect(await renderToString(createSSRApp(Textarea))).toBe('<textarea rows="2"></textarea>')
+    const Wrapped = defineComponent({
+      setup: () => useRender(() => ({ render: h(Textarea), props: { rows: 3 } })),
+    })
+    expect(await renderToString(createSSRApp(Wrapped))).toBe('<textarea rows="3"></textarea>')
   })
 })

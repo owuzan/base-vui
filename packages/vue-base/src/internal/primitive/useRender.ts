@@ -88,6 +88,8 @@ export function useRender<State extends object = Record<string, unknown>>(
       ...props,
     }
     const children = () => params.slots?.default?.(state) as VNodeArrayChildren | undefined
+    // Without a slot, pass none: an empty slot renders a comment, which a textarea shows as text.
+    const slots = params.slots?.default ? { default: children } : undefined
     const render = params.as || params.asChild ? undefined : params.render
 
     if (typeof render === 'function') {
@@ -103,11 +105,7 @@ export function useRender<State extends object = Record<string, unknown>>(
       if (typeof render.type === 'string') {
         return h(render.type, elementProps, content as VNodeArrayChildren)
       }
-      return h(
-        render.type as Component,
-        elementProps,
-        (render.children ?? { default: children }) as Slots,
-      )
+      return h(render.type as Component, elementProps, (render.children ?? slots) as Slots)
     }
 
     targets = nextTargets
@@ -119,7 +117,7 @@ export function useRender<State extends object = Record<string, unknown>>(
         asChild: params.asChild,
         ref: forwardRef,
       },
-      { default: children },
+      slots,
     )
   }
 }
