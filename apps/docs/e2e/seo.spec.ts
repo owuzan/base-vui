@@ -12,10 +12,12 @@ test.describe('search engine metadata', () => {
   test('every page has a unique title, a description, a canonical URL and social tags', async ({
     page,
   }) => {
+    // One test visits every page, so it gets the extended timeout.
+    test.slow()
     const titles = new Set<string>()
     const descriptions = new Set<string>()
     for (const path of pages) {
-      await page.goto(path)
+      await page.goto(path, { waitUntil: 'domcontentloaded' })
       const head = await page.evaluate(() => {
         const content = (selector: string) =>
           document.head.querySelector(selector)?.getAttribute('content') ?? null
@@ -63,8 +65,9 @@ test.describe('search engine metadata', () => {
   })
 
   test('images have alt text and links have a name', async ({ page }) => {
+    test.slow()
     for (const path of pages) {
-      await page.goto(path)
+      await page.goto(path, { waitUntil: 'domcontentloaded' })
       const problems = await page.evaluate(() => [
         ...[...document.querySelectorAll('img:not([alt])')].map((img) => `img ${img.outerHTML}`),
         ...[...document.querySelectorAll('a[href]')]
