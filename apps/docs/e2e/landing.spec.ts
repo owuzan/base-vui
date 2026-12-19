@@ -6,8 +6,8 @@ test.describe('landing page', () => {
     expect(html.match(/<h1\b/g)).toHaveLength(1)
     expect(html).toContain('Base UI, for Vue.')
     expect(html).toContain('role="switch"')
-    expect(html).not.toContain('role="listbox"')
-    expect(html).not.toContain('Alerts stay silent')
+    expect(html).toContain('Volume')
+    expect(html).not.toContain('role="menu"')
   })
 
   test('links to the docs, GitHub and Base UI', async ({ visit }) => {
@@ -26,7 +26,7 @@ test.describe('landing page', () => {
       'href',
       '/components',
     )
-    const footer = page.getByRole('navigation', { name: 'Documentation' })
+    const footer = page.getByRole('navigation', { name: 'Footer' })
     await expect(footer.getByRole('link', { name: 'All components' })).toHaveAttribute(
       'href',
       '/components',
@@ -35,35 +35,31 @@ test.describe('landing page', () => {
       'href',
       '/guides/ssr-and-nuxt',
     )
+    await expect(footer.getByRole('link', { name: 'Issues' })).toHaveAttribute(
+      'href',
+      /github\.com\/.+\/issues$/,
+    )
   })
 
-  test('the switch turns the sound settings on and off', async ({ visit, press }) => {
+  test('the switch shows its state attribute', async ({ visit, press }) => {
     const page = await visit('/')
-    const sound = page.getByRole('switch', { name: 'Play a sound' })
-    const tone = page.getByRole('combobox', { name: 'Tone' })
-    const volume = page.getByRole('slider', { name: 'Volume' })
+    const sound = page.getByRole('switch', { name: 'Email alerts' })
+    const attr = page.getByTestId('switch-attr')
     await expect(sound).toBeChecked()
-    await expect(page.locator('.home-state')).toContainText('data-checked')
-
+    await expect(attr).toContainText('[data-checked]')
     await press(sound)
     await expect(sound).not.toBeChecked()
-    await expect(page.locator('.home-state')).toContainText('data-unchecked')
-    await expect(tone).toHaveAttribute('data-disabled', '')
-    await expect(volume).toBeDisabled()
-
-    await press(sound)
-    await expect(sound).toBeChecked()
-    await expect(volume).toBeEnabled()
+    await expect(attr).toContainText('[data-unchecked]')
   })
 
-  test('the select picks a tone', async ({ visit, press }) => {
+  test('the menu picks a sort order', async ({ visit, press }) => {
     const page = await visit('/')
-    const tone = page.getByRole('combobox', { name: 'Tone' })
-    await expect(tone).toHaveText('Chime')
-    await press(tone)
-    await press(page.getByRole('option', { name: 'Ripple' }))
-    await expect(page.getByRole('listbox')).toBeHidden()
-    await expect(tone).toHaveText('Ripple')
+    const trigger = page.getByRole('button', { name: 'Sort by Newest' })
+    await press(trigger)
+    await expect(trigger).toHaveAttribute('data-popup-open', '')
+    await press(page.getByRole('menuitemradio', { name: 'Popular' }))
+    await expect(page.getByRole('menu')).toBeHidden()
+    await expect(page.getByRole('button', { name: 'Sort by Popular' })).toBeVisible()
   })
 
   test('the slider moves with the keyboard', async ({ visit, isMobile }) => {
@@ -72,18 +68,9 @@ test.describe('landing page', () => {
     const volume = page.getByRole('slider', { name: 'Volume' })
     await volume.focus()
     await page.keyboard.press('ArrowRight')
-    await expect(volume).toHaveAttribute('aria-valuenow', '61')
+    await expect(volume).toHaveAttribute('aria-valuenow', '65')
     await page.keyboard.press('Home')
     await expect(volume).toHaveAttribute('aria-valuenow', '0')
-  })
-
-  test('the popover opens and closes', async ({ visit, press }) => {
-    const page = await visit('/')
-    await press(page.getByRole('button', { name: 'Quiet hours' }))
-    const popover = page.getByRole('dialog', { name: 'Quiet hours' })
-    await expect(popover).toBeVisible()
-    await press(popover.getByRole('button', { name: 'Got it' }))
-    await expect(popover).toBeHidden()
   })
 
   test('the install command can be copied', async ({ visit, press, browserName }) => {

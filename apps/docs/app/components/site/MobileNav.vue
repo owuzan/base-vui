@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { useRoute } from '#imports'
 import { Drawer } from 'base-vui'
-import { PhList, PhX } from '@phosphor-icons/vue'
+import { PhArrowUpRight, PhGithubLogo, PhList, PhPackage, PhX } from '@phosphor-icons/vue'
 import { ref, watch } from 'vue'
+import { site } from '~/site'
 
 const open = ref(false)
 const route = useRoute()
@@ -40,6 +41,22 @@ watch(
           </div>
           <Drawer.Content class="mobile-nav-body">
             <SiteNav />
+            <ul class="mobile-nav-external">
+              <li>
+                <a :href="site.github" target="_blank" rel="noopener noreferrer">
+                  <PhGithubLogo :size="16" />
+                  GitHub
+                  <PhArrowUpRight :size="12" class="mobile-nav-external-icon" />
+                </a>
+              </li>
+              <li>
+                <a :href="site.npm" target="_blank" rel="noopener noreferrer">
+                  <PhPackage :size="16" />
+                  npm
+                  <PhArrowUpRight :size="12" class="mobile-nav-external-icon" />
+                </a>
+              </li>
+            </ul>
           </Drawer.Content>
         </Drawer.Popup>
       </Drawer.Viewport>

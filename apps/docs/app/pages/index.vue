@@ -10,7 +10,7 @@ import {
   PhHardDrives,
 } from '@phosphor-icons/vue'
 import { onBeforeUnmount, ref } from 'vue'
-import HomeAlerts from '~/components/demos/home/HomeAlerts.vue'
+import HomeSpecimen from '~/components/demos/home/HomeSpecimen.vue'
 import snippets from '~/snippets/home.md?highlight'
 import { useHomeSeo } from '~/composables/usePageSeo'
 import { site } from '~/site'
@@ -107,7 +107,8 @@ onBeforeUnmount(() => clearTimeout(timer))
       </div>
 
       <div class="home-stage">
-        <HomeAlerts />
+        <p class="home-stage-caption">Try them. Every state is an attribute you can style.</p>
+        <HomeSpecimen />
       </div>
     </section>
 

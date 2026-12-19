@@ -1,16 +1,30 @@
 <script setup lang="ts">
+import { useRoute } from '#imports'
 import { PhGithubLogo } from '@phosphor-icons/vue'
 import { site } from '~/site'
+import { primaryNav } from '~/utils/primary-nav'
 
-defineProps<{ withNav?: boolean }>()
+const route = useRoute()
 </script>
 
 <template>
   <header class="site-header">
     <div class="site-header-start">
-      <MobileNav v-if="withNav" />
+      <MobileNav />
       <Wordmark />
       <span class="badge site-header-version">preview</span>
+      <nav class="site-header-nav" aria-label="Primary">
+        <NuxtLink
+          v-for="link in primaryNav"
+          :key="link.to"
+          :to="link.to"
+          class="site-header-link"
+          :data-active="link.match(route.path) ? '' : undefined"
+          :aria-current="route.path === link.to ? 'page' : undefined"
+        >
+          {{ link.label }}
+        </NuxtLink>
+      </nav>
     </div>
     <div class="site-header-end">
       <SearchDialog />

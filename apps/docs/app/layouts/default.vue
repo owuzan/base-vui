@@ -1,7 +1,7 @@
 <template>
   <div class="shell">
     <a href="#main" class="skip-link">Skip to content</a>
-    <SiteHeader with-nav />
+    <SiteHeader />
     <div class="shell-body">
       <aside class="shell-sidebar">
         <SiteNav />

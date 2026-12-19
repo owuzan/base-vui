@@ -5,6 +5,6 @@
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    <SiteFooter with-links />
+    <SiteFooter />
   </div>
 </template>

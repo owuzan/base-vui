@@ -8,6 +8,12 @@ export const site = {
   /** Production origin. Override at build time with `NUXT_PUBLIC_SITE_URL`, see SEO.md. */
   url: 'https://base-vui.pages.dev',
   github,
+  issues: `${github}/issues`,
+  releases: `${github}/releases`,
+  license: `${github}/blob/main/LICENSE`,
+  npm: 'https://www.npmjs.com/package/base-vui',
+  baseUi: 'https://base-ui.com',
+  floatingUi: 'https://floating-ui.com',
   /** The library's `src` folder; GitHub redirects file paths under it to the blob view. */
   sourceRoot,
   sourceBase: `${sourceRoot}/components`,
