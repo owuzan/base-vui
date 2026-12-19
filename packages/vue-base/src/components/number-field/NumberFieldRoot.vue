@@ -9,6 +9,7 @@ import {
   onHiddenInputInvalid,
   visuallyHidden,
   visuallyHiddenInputPinned,
+  useFormatLocale,
   useParentScopeId,
 } from '../../utils'
 import { useFieldControl } from '../field'
@@ -56,6 +57,7 @@ export interface NumberFieldRootProps extends PrimitiveProps {
   allowWheelScrub?: boolean
   /** `Intl.NumberFormat` options used to display the value. */
   format?: Intl.NumberFormatOptions
+  /** Locale used to format the value. Defaults to the runtime locale; `en-US` during SSR until hydration. */
   locale?: Intl.LocalesArgument
   disabled?: boolean
   readOnly?: boolean
@@ -106,15 +108,16 @@ const field = useFieldControl({
   focusElement: inputEl,
 })
 
+const locale = useFormatLocale(() => props.locale)
 // Keyed by content: inline `format`/`locale` literals get a new identity on every parent render.
 const formatConfig = computed<{
   key: string
   locale: Intl.LocalesArgument
   format: Intl.NumberFormatOptions | undefined
 }>((previous) => {
-  const key = getFormatKey(props.locale, props.format)
+  const key = getFormatKey(locale.value, props.format)
   if (previous?.key === key) return previous
-  return { key, locale: props.locale, format: props.format }
+  return { key, locale: locale.value, format: props.format }
 })
 const formatter = computed(() =>
   getNumberFormatter(formatConfig.value.locale, formatConfig.value.format),

@@ -1,7 +1,8 @@
 import { afterEach, describe, expect, expectTypeOf, it, vi } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-vue'
-import { ref } from 'vue'
+import { createSSRApp, h, nextTick, ref } from 'vue'
+import { renderToString } from 'vue/server-renderer'
 import * as NumberField from '.'
 import type {
   NumberFieldChangeEventDetails,
@@ -1136,5 +1137,36 @@ describe('NumberField', () => {
       | 'none'
     >()
     expectTypeOf<NumberFieldRootCommitEventDetails>().toEqualTypeOf<NumberFieldCommitEventDetails>()
+  })
+
+  it('formats with en-US while server rendering and hydrating, then with the runtime locale', async () => {
+    const NumberFormat = Intl.NumberFormat
+    const logs = [vi.spyOn(console, 'warn'), vi.spyOn(console, 'error')]
+    Intl.NumberFormat = function (
+      locale?: Intl.LocalesArgument,
+      options?: Intl.NumberFormatOptions,
+    ) {
+      return new NumberFormat((locale ?? 'de-DE') as string, options)
+    } as unknown as typeof Intl.NumberFormat
+    const App = () => h(NumberField.Root, { defaultValue: 1234.5 }, () => h(NumberField.Input))
+    const host = document.createElement('div')
+    try {
+      host.innerHTML = await renderToString(createSSRApp(App))
+      document.body.appendChild(host)
+      const input = host.querySelector('input')!
+      expect(input.getAttribute('value')).toBe('1,234.5')
+      const app = createSSRApp(App)
+      app.mount(host)
+      expect(host.querySelector('input')).toBe(input)
+      const warnings = logs.flatMap((spy) => spy.mock.calls.flat()).map(String)
+      expect(warnings.join(' ')).not.toMatch(/mismatch/i)
+      await nextTick()
+      expect(input.value).toBe('1.234,5')
+      app.unmount()
+    } finally {
+      Intl.NumberFormat = NumberFormat
+      logs.forEach((spy) => spy.mockRestore())
+      host.remove()
+    }
   })
 })
