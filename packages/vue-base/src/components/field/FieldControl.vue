@@ -83,6 +83,6 @@ const rootProps = computed(() =>
 
 <template>
   <Primitive :ref="forwardRef" :as="as" :as-child="asChild" v-bind="rootProps">
-    <slot v-bind="control.state.value" />
+    <template v-if="$slots.default" #default><slot v-bind="control.state.value" /></template>
   </Primitive>
 </template>

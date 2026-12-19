@@ -103,6 +103,22 @@ describe('Input', () => {
     await userEvent.click(page.getByLabelText('L'), { force: true })
     await expect.element(page.getByLabelText('L')).not.toHaveFocus()
   })
+
+  it('renders as a textarea without slot children', async () => {
+    const text = ref('first line')
+    await render({
+      components,
+      setup: () => ({ text }),
+      template: `<Input v-model="text" as="textarea" aria-label="Notes" />`,
+    })
+    const textarea = page.getByRole('textbox', { name: 'Notes' })
+    const element = textarea.element() as HTMLTextAreaElement
+    expect(element.tagName).toBe('TEXTAREA')
+    expect(element.childNodes).toHaveLength(0)
+    await expect.element(textarea).toHaveValue('first line')
+    await userEvent.fill(textarea, 'a\nb')
+    expect(text.value).toBe('a\nb')
+  })
 })
 
 describe('Input (Base UI parity)', () => {
