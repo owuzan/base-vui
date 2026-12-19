@@ -1,4 +1,4 @@
-import { expect, test, example } from '../fixtures'
+import { expect, test, example, exampleSection } from '../fixtures'
 
 test.describe('Slider page', () => {
   test('server HTML has the page content and no portaled popups', async ({ request }) => {
@@ -96,7 +96,7 @@ test.describe('Slider page', () => {
 
   test('examples show the CSS they use', async ({ visit, press }) => {
     const page = await visit('/components/slider')
-    const demo = example(page, 'steps')
+    const demo = exampleSection(page, 'steps')
     await press(demo.getByRole('tab', { name: 'CSS' }))
     const css = demo.getByRole('tabpanel')
     await expect(css).toContainText('.slider-mark {')

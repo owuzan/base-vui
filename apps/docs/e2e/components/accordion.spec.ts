@@ -1,4 +1,4 @@
-import { expect, test, example } from '../fixtures'
+import { expect, test, exampleSection } from '../fixtures'
 
 test.describe('Accordion page', () => {
   test('server HTML has the page content and no portaled popups', async ({ request }) => {
@@ -141,7 +141,7 @@ test.describe('Accordion page', () => {
 
   test('examples show the CSS they use', async ({ visit, press }) => {
     const page = await visit('/components/accordion')
-    const demo = example(page, 'disabled')
+    const demo = exampleSection(page, 'disabled')
     await press(demo.getByRole('tab', { name: 'CSS' }))
     const css = demo.getByRole('tabpanel')
     await expect(css).toContainText('.accordion-panel {')

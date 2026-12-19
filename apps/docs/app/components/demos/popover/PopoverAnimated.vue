@@ -43,7 +43,7 @@ const shortcuts = [
     <Popover.Portal>
       <Popover.Positioner class="positioner popover-animated-positioner" :side-offset="10">
         <Popover.Popup class="popup popover-popup popover-animated-popup">
-          <Popover.Arrow class="popover-arrow popover-animated-arrow" />
+          <Popover.Arrow class="popup-arrow popover-animated-arrow" />
           <Popover.Viewport class="popover-viewport">
             <div v-if="payload === 'account'" class="popover-panel">
               <div class="popover-profile">

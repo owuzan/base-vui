@@ -30,7 +30,7 @@ function send() {
     <Dialog.Trigger class="button">Write feedback</Dialog.Trigger>
     <Dialog.Portal>
       <Dialog.Backdrop class="dialog-backdrop" />
-      <Dialog.Popup class="dialog-popup dialog-stack-popup">
+      <Dialog.Popup class="dialog-popup">
         <form @submit.prevent="send">
           <div class="dialog-header">
             <Dialog.Title class="dialog-title">Send feedback</Dialog.Title>
@@ -43,7 +43,7 @@ function send() {
               <span class="field-label">Message</span>
               <textarea
                 v-model="message"
-                class="input dialog-textarea"
+                class="input"
                 rows="4"
                 placeholder="The deploy log is hard to read on mobile…"
                 required
@@ -58,7 +58,7 @@ function send() {
         <AlertDialog.Root v-model:open="confirmOpen">
           <AlertDialog.Portal>
             <AlertDialog.Popup class="dialog-popup" data-size="sm">
-              <div class="dialog-header dialog-alert-header">
+              <div class="dialog-header">
                 <AlertDialog.Title class="dialog-title">Discard feedback?</AlertDialog.Title>
                 <AlertDialog.Description class="dialog-description">
                   Your message will be lost.

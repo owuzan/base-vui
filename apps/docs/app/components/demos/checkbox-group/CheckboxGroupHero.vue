@@ -19,8 +19,8 @@ const captionId = useId()
   >
     <div :id="captionId" class="checkbox-group-caption">Apples</div>
     <label v-for="apple in apples" :key="apple.value" class="checkbox-group-item">
-      <Checkbox.Root name="apple" :value="apple.value" class="checkbox-group-checkbox">
-        <Checkbox.Indicator class="checkbox-group-indicator">
+      <Checkbox.Root name="apple" :value="apple.value" class="checkbox">
+        <Checkbox.Indicator class="checkbox-indicator">
           <PhCheck :size="12" weight="bold" />
         </Checkbox.Indicator>
       </Checkbox.Root>

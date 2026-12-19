@@ -24,9 +24,13 @@ const lastChange = ref('')
     <Field.Root name="password" class="field password-field">
       <Field.Label class="field-label">Password</Field.Label>
       <PasswordField.Root @revealed-change="(_, details) => (lastChange = details.reason)">
-        <PasswordField.Group class="password-field-group">
-          <PasswordField.Input class="password-field-input" required minlength="8" />
-          <PasswordField.Toggle class="password-field-toggle" aria-label="Show password">
+        <PasswordField.Group class="input-group">
+          <PasswordField.Input
+            class="input-group-control password-field-input"
+            required
+            minlength="8"
+          />
+          <PasswordField.Toggle class="input-group-action" aria-label="Show password">
             <PasswordField.ToggleIndicator match="off" class="password-field-indicator">
               <PhEyeSlash :size="18" />
             </PasswordField.ToggleIndicator>

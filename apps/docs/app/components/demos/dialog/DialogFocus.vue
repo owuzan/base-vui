@@ -46,7 +46,7 @@ function addNote() {
           <div class="dialog-body">
             <label class="field">
               <span class="field-label">Note</span>
-              <textarea ref="note-input" v-model="draft" class="input dialog-textarea" rows="3" />
+              <textarea ref="note-input" v-model="draft" class="input" rows="3" />
             </label>
           </div>
           <div class="dialog-footer">

@@ -26,8 +26,8 @@ function validate(value: unknown) {
         <Fieldset.Legend class="field-label">Newsletter topics</Fieldset.Legend>
         <CheckboxGroup :default-value="['product']" class="checkbox-group">
           <Field.Item v-for="topic in topics" :key="topic.value" class="checkbox-group-item">
-            <Checkbox.Root :value="topic.value" class="checkbox-group-checkbox">
-              <Checkbox.Indicator class="checkbox-group-indicator">
+            <Checkbox.Root :value="topic.value" class="checkbox">
+              <Checkbox.Indicator class="checkbox-indicator">
                 <PhCheck :size="12" weight="bold" />
               </Checkbox.Indicator>
             </Checkbox.Root>

@@ -198,47 +198,6 @@
   overflow-y: auto;
 }
 
-.toolbar-menu-item {
-  justify-content: flex-start;
-}
-
-.toolbar-menu-item-icon {
-  flex-shrink: 0;
-  color: var(--text-color-kumo-subtle);
-}
-
-.toolbar-tooltip {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 8px;
-  border-radius: var(--radius-md);
-  background: var(--color-kumo-contrast);
-  color: var(--text-color-kumo-inverse);
-  font-size: var(--text-sm);
-  line-height: 18px;
-  box-shadow: var(--shadow-sm);
-  transform-origin: var(--transform-origin);
-  transition:
-    opacity var(--duration),
-    transform var(--duration) var(--ease-out);
-}
-
-.toolbar-tooltip[data-starting-style],
-.toolbar-tooltip[data-ending-style] {
-  opacity: 0;
-  transform: scale(0.96);
-}
-
-.toolbar-tooltip[data-instant] {
-  transition: none;
-}
-
-.toolbar-tooltip-shortcut {
-  color: color-mix(in oklch, var(--text-color-kumo-inverse) 65%, transparent);
-  font-size: var(--text-xs);
-}
-
 .toolbar-number-field {
   display: flex;
 }

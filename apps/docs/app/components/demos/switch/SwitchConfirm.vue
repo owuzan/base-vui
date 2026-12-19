@@ -28,7 +28,7 @@ function makePrivate() {
     <AlertDialog.Portal>
       <AlertDialog.Backdrop class="dialog-backdrop" />
       <AlertDialog.Popup class="dialog-popup">
-        <div class="dialog-header switch-dialog-header">
+        <div class="dialog-header">
           <AlertDialog.Title class="dialog-title">Make the docs private?</AlertDialog.Title>
           <AlertDialog.Description class="dialog-description">
             Visitors without an Acme account lose access, and shared links stop working.

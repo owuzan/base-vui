@@ -19,7 +19,7 @@ function invite() {
     <Dialog.Trigger class="button">Manage team</Dialog.Trigger>
     <Dialog.Portal>
       <Dialog.Backdrop class="dialog-backdrop" />
-      <Dialog.Popup class="dialog-popup dialog-stack-popup">
+      <Dialog.Popup class="dialog-popup">
         <div class="dialog-header">
           <Dialog.Title class="dialog-title">Team members</Dialog.Title>
           <Dialog.Description class="dialog-description">
@@ -36,7 +36,7 @@ function invite() {
           <Dialog.Root v-model:open="inviteOpen">
             <Dialog.Trigger class="button" data-variant="primary">Invite member</Dialog.Trigger>
             <Dialog.Portal>
-              <Dialog.Popup class="dialog-popup dialog-stack-popup" data-size="sm">
+              <Dialog.Popup class="dialog-popup" data-size="sm">
                 <form @submit.prevent="invite">
                   <div class="dialog-header">
                     <Dialog.Title class="dialog-title">Invite member</Dialog.Title>

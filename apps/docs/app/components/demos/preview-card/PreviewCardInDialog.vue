@@ -74,7 +74,7 @@ const authorCard = PreviewCard.createHandle<Author>()
             <PreviewCard.Portal>
               <PreviewCard.Positioner class="positioner" :side-offset="8">
                 <PreviewCard.Popup class="popup preview-card-popup" data-size="sm">
-                  <PreviewCard.Arrow class="preview-card-arrow" />
+                  <PreviewCard.Arrow class="popup-arrow" />
                   <div class="preview-card-heading">
                     <span class="preview-card-avatar" aria-hidden="true">
                       {{ payload?.initials }}

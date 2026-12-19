@@ -30,9 +30,9 @@ const tool = ref(['select'])
           </Tooltip.Trigger>
           <Tooltip.Portal>
             <Tooltip.Positioner class="positioner" side="right" :side-offset="8">
-              <Tooltip.Popup class="toggle-group-tooltip">
+              <Tooltip.Popup class="tooltip-popup">
                 {{ item.label }}
-                <span class="toggle-group-tooltip-key">{{ item.shortcut }}</span>
+                <span class="tooltip-shortcut">{{ item.shortcut }}</span>
               </Tooltip.Popup>
             </Tooltip.Positioner>
           </Tooltip.Portal>

@@ -10,22 +10,6 @@
   color: var(--text-color-kumo-strong);
 }
 
-/* Dims a dialog while an alert dialog opened from it sits on top. */
-.alert-dialog-parent::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--color-kumo-recessed);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity var(--duration);
-}
-
-.alert-dialog-parent[data-nested-dialog-open]::after {
-  opacity: 0.6;
-}
-
 .alert-dialog-key-list {
   display: grid;
   width: min(100%, 360px);

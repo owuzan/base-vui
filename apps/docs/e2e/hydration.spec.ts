@@ -1,5 +1,5 @@
 import { readdirSync } from 'node:fs'
-import { expect, test } from './fixtures'
+import { exampleSection, expect, test } from './fixtures'
 
 // Every docs page is checked as soon as its file exists.
 const docPages = readdirSync(new URL('../app/pages', import.meta.url), { recursive: true })
@@ -209,7 +209,7 @@ test.describe('documentation site', () => {
     await press(page.getByRole('button', { name: 'Search documentation' }))
     const dialog = page.getByRole('dialog', { name: 'Search documentation' })
     await expect(dialog).toBeVisible()
-    await dialog.getByRole('combobox', { name: 'Search' }).fill('positioner')
+    await dialog.getByRole('combobox', { name: 'Search' }).fill('alignItemWithTrigger')
     const result = dialog.getByRole('option', { name: /^Positioner\s*Select\b/ })
     await expect(result).toBeVisible()
     await press(result)
@@ -251,7 +251,7 @@ test.describe('documentation site', () => {
 
   test('long code scrolls inside a focusable ScrollArea', async ({ visit, isMobile }) => {
     const page = await visit('/components/select')
-    const example = page.locator('section.example', { has: page.locator('#field') })
+    const example = exampleSection(page, 'field')
     const viewport = example.locator('.code-block-viewport')
     await expect(viewport).toHaveAttribute('tabindex', '0')
     const box = await viewport.evaluate((el) => ({

@@ -81,24 +81,6 @@
   text-wrap: pretty;
 }
 
-.layering-tooltip {
-  padding: 4px 8px;
-  border-radius: var(--radius-md);
-  background: var(--color-kumo-contrast);
-  color: var(--text-color-kumo-inverse);
-  font-size: var(--text-sm);
-  transform-origin: var(--transform-origin);
-  transition:
-    opacity var(--duration),
-    transform var(--duration) var(--ease-out);
-}
-
-.layering-tooltip[data-starting-style],
-.layering-tooltip[data-ending-style] {
-  opacity: 0;
-  transform: scale(0.96);
-}
-
 /* Each open child dialog pushes its parents back and dims them. */
 .layering-nested-popup {
   transition:
@@ -253,8 +235,4 @@
 
 .layering-table th:nth-child(2) {
   width: 18%;
-}
-
-.layering-alert-header {
-  padding-bottom: 20px;
 }

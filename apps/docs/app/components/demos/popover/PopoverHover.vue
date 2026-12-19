@@ -24,7 +24,7 @@ const services = [
     <Popover.Portal>
       <Popover.Positioner class="positioner" side="top" :side-offset="10">
         <Popover.Popup class="popup popover-popup">
-          <Popover.Arrow class="popover-arrow" />
+          <Popover.Arrow class="popup-arrow" />
           <Popover.Title class="popover-title">System status</Popover.Title>
           <Popover.Description class="popover-description">
             Builds are queuing longer than usual. Updated 2 minutes ago.

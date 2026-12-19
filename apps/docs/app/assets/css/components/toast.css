@@ -179,21 +179,6 @@
   transform: scale(0.9);
 }
 
-.toast-arrow {
-  width: 10px;
-  height: 10px;
-  background: var(--color-kumo-contrast);
-  rotate: 45deg;
-}
-
-.toast-arrow[data-side='top'] {
-  bottom: -4px;
-}
-
-.toast-arrow[data-side='bottom'] {
-  top: -4px;
-}
-
 .toast-anchored-text {
   position: relative;
 }

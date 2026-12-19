@@ -73,7 +73,7 @@ const selectedPlan = computed(() => plans.find((plan) => plan.id === selected.va
                           class="dialog-popup layering-nested-popup"
                           data-size="sm"
                         >
-                          <div class="dialog-header layering-alert-header">
+                          <div class="dialog-header">
                             <AlertDialog.Title class="dialog-title">
                               Switch to {{ selectedPlan.name }}?
                             </AlertDialog.Title>

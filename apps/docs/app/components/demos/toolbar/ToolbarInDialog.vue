@@ -82,9 +82,9 @@ function save() {
                       </Tooltip.Trigger>
                       <Tooltip.Portal>
                         <Tooltip.Positioner class="positioner" :side-offset="8">
-                          <Tooltip.Popup class="toolbar-tooltip">
+                          <Tooltip.Popup class="tooltip-popup">
                             {{ style.label }}
-                            <span class="toolbar-tooltip-shortcut">{{ style.shortcut }}</span>
+                            <span class="tooltip-shortcut">{{ style.shortcut }}</span>
                           </Tooltip.Popup>
                         </Tooltip.Positioner>
                       </Tooltip.Portal>
@@ -104,24 +104,24 @@ function save() {
                       <Menu.Positioner class="positioner" :side-offset="6" align="start">
                         <Menu.Popup class="popup toolbar-menu-popup">
                           <Menu.Item
-                            class="popup-item toolbar-menu-item"
+                            class="popup-item"
                             @click="insert('Image', '\n\n[office-map.png]')"
                           >
-                            <PhImage :size="16" class="toolbar-menu-item-icon" />
+                            <PhImage :size="16" class="popup-item-icon" />
                             Image
                           </Menu.Item>
                           <Menu.Item
-                            class="popup-item toolbar-menu-item"
+                            class="popup-item"
                             @click="insert('Link', ' https://acme.dev/office')"
                           >
-                            <PhLink :size="16" class="toolbar-menu-item-icon" />
+                            <PhLink :size="16" class="popup-item-icon" />
                             Link
                           </Menu.Item>
                           <Menu.Item
-                            class="popup-item toolbar-menu-item"
+                            class="popup-item"
                             @click="insert('List', '\n\n- Parking\n- Badges\n- Lunch')"
                           >
-                            <PhListBullets :size="16" class="toolbar-menu-item-icon" />
+                            <PhListBullets :size="16" class="popup-item-icon" />
                             List
                           </Menu.Item>
                         </Menu.Popup>

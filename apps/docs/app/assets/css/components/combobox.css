@@ -4,7 +4,6 @@
   width: min(100%, 280px);
 }
 
-.combobox-input-group,
 .combobox-chips {
   display: flex;
   align-items: center;
@@ -21,21 +20,10 @@
   cursor: text;
 }
 
-.combobox-input-group:focus-within,
 .combobox-chips:focus-within {
   box-shadow:
     0 0 0 1.5px color-mix(in oklch, var(--color-kumo-focus) 50%, transparent),
     var(--shadow-xs);
-}
-
-.combobox-input-group[data-invalid],
-.combobox-input-group[data-invalid]:focus-within {
-  box-shadow: 0 0 0 1px var(--color-kumo-danger);
-}
-
-.combobox-input-group[data-disabled] {
-  cursor: not-allowed;
-  opacity: 0.5;
 }
 
 .combobox-chips {
@@ -64,32 +52,6 @@
   min-width: 120px;
   height: 26px;
   padding: 0 4px;
-}
-
-.combobox-action {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: var(--radius-md);
-  color: var(--text-color-kumo-subtle);
-  cursor: pointer;
-  transition:
-    background-color var(--duration),
-    color var(--duration),
-    opacity var(--duration);
-}
-
-.combobox-action:hover {
-  background: var(--color-kumo-tint);
-  color: var(--text-color-kumo-default);
-}
-
-.combobox-action[data-starting-style],
-.combobox-action[data-ending-style] {
-  opacity: 0;
 }
 
 .combobox-chip {

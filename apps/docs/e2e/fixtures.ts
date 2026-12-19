@@ -7,10 +7,14 @@ export { expect }
  * The Template tab repeats the demo's text, so scope queries to the preview.
  */
 export function example(page: Page, id?: string) {
-  const section = id
+  return exampleSection(page, id).locator('.example-preview')
+}
+
+/** The whole example: heading, caption, preview and the Template and CSS tabs. */
+export function exampleSection(page: Page, id?: string) {
+  return id
     ? page.locator('section.example', { has: page.locator(`#${id}`) })
     : page.locator('section.example').first()
-  return section.locator('.example-preview')
 }
 
 /**

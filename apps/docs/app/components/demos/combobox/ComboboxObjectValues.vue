@@ -29,9 +29,9 @@ const initials = (name: string) =>
   <Combobox.Root v-model="assignee" :items="items">
     <div class="combobox-field">
       <Combobox.Label class="field-label">Assignee</Combobox.Label>
-      <Combobox.InputGroup class="combobox-input-group">
-        <Combobox.Input class="combobox-input" placeholder="Search people" />
-        <Combobox.Trigger class="combobox-action" aria-label="Show people">
+      <Combobox.InputGroup class="input-group">
+        <Combobox.Input class="input-group-control" placeholder="Search people" />
+        <Combobox.Trigger class="input-group-action" aria-label="Show people">
           <PhCaretUpDown :size="16" />
         </Combobox.Trigger>
       </Combobox.InputGroup>

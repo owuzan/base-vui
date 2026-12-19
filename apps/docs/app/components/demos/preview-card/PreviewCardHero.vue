@@ -14,7 +14,7 @@ import { PhGitFork, PhStar } from '@phosphor-icons/vue'
     <PreviewCard.Portal>
       <PreviewCard.Positioner class="positioner" :side-offset="8">
         <PreviewCard.Popup class="popup preview-card-popup">
-          <PreviewCard.Arrow class="preview-card-arrow" />
+          <PreviewCard.Arrow class="popup-arrow" />
           <div class="preview-card-heading">
             <span class="preview-card-avatar" data-shape="square" aria-hidden="true">V</span>
             <span class="preview-card-title">

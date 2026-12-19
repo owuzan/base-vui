@@ -1,4 +1,4 @@
-import { expect, test, example } from '../fixtures'
+import { expect, test, exampleSection } from '../fixtures'
 
 test.describe('Meter page', () => {
   test('server HTML has the page content and accessible meters', async ({ request }) => {
@@ -76,7 +76,7 @@ test.describe('Meter page', () => {
 
   test('examples show the CSS they use', async ({ visit, press }) => {
     const page = await visit('/components/meter')
-    const demo = example(page, 'thresholds')
+    const demo = exampleSection(page, 'thresholds')
     await press(demo.getByRole('tab', { name: 'CSS' }))
     const css = demo.getByRole('tabpanel')
     await expect(css).toContainText(".meter-indicator[data-level='danger'] {")

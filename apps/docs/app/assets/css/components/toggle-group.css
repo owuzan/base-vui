@@ -254,37 +254,6 @@
   text-align: center;
 }
 
-.toggle-group-tooltip {
-  padding: 4px 8px;
-  border-radius: var(--radius-md);
-  background: var(--color-kumo-contrast);
-  color: var(--text-color-kumo-inverse);
-  font-size: var(--text-sm);
-  font-weight: 500;
-  line-height: 18px;
-  box-shadow: var(--shadow-sm);
-  transform-origin: var(--transform-origin);
-  transition:
-    opacity var(--duration),
-    transform var(--duration) var(--ease-out);
-}
-
-.toggle-group-tooltip[data-starting-style],
-.toggle-group-tooltip[data-ending-style] {
-  opacity: 0;
-  transform: scale(0.96);
-}
-
-.toggle-group-tooltip[data-instant] {
-  transition: none;
-}
-
-.toggle-group-tooltip-key {
-  margin-inline-start: 8px;
-  color: color-mix(in oklch, var(--text-color-kumo-inverse) 60%, transparent);
-  font-weight: 400;
-}
-
 .toggle-group-switch {
   display: flex;
   align-items: center;

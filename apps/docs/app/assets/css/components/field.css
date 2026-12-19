@@ -99,6 +99,10 @@
     box-shadow var(--duration);
 }
 
+.field-item .radio {
+  margin-top: 2px;
+}
+
 .field-item:has([data-checked]) {
   background: var(--color-kumo-tint);
   box-shadow: 0 0 0 1px var(--color-kumo-brand);
@@ -125,43 +129,4 @@
 
 .field-item[data-disabled] .field-item-label {
   cursor: not-allowed;
-}
-
-.field-radio {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 16px;
-  height: 16px;
-  margin-top: 2px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: var(--color-kumo-control);
-  box-shadow: 0 0 0 1px var(--color-kumo-line);
-  cursor: pointer;
-}
-
-.field-radio:focus-visible {
-  outline: none;
-  box-shadow:
-    0 0 0 2px var(--color-kumo-base),
-    0 0 0 4px var(--color-kumo-brand);
-}
-
-.field-radio[data-checked] {
-  background: var(--color-kumo-brand);
-  box-shadow: 0 0 0 1px var(--color-kumo-brand);
-}
-
-.field-radio[data-disabled] {
-  cursor: not-allowed;
-}
-
-.field-radio-indicator {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #fff;
 }

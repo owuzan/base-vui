@@ -40,7 +40,7 @@ function clear() {
       <button
         v-if="query"
         type="button"
-        class="input-group-clear"
+        class="input-group-action"
         aria-label="Clear search"
         @click="clear"
       >

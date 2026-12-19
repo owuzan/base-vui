@@ -24,27 +24,23 @@ const lastAction = ref('none')
           </Tooltip.Trigger>
           <Tooltip.Portal>
             <Tooltip.Positioner class="positioner" :side-offset="6">
-              <Tooltip.Popup class="styling-tooltip">More actions</Tooltip.Popup>
+              <Tooltip.Popup class="tooltip-popup">More actions</Tooltip.Popup>
             </Tooltip.Positioner>
           </Tooltip.Portal>
         </Tooltip.Root>
         <Menu.Portal>
           <Menu.Positioner class="positioner" align="end" :side-offset="6">
             <Menu.Popup class="popup styling-actions-popup">
-              <Menu.Item class="popup-item styling-action" @click="lastAction = 'rename'">
+              <Menu.Item class="popup-item" @click="lastAction = 'rename'">
                 <PhPencilSimple :size="16" />
                 Rename
               </Menu.Item>
-              <Menu.Item class="popup-item styling-action" @click="lastAction = 'duplicate'">
+              <Menu.Item class="popup-item" @click="lastAction = 'duplicate'">
                 <PhCopy :size="16" />
                 Duplicate
               </Menu.Item>
               <Menu.Separator class="popup-separator" />
-              <Menu.Item
-                class="popup-item styling-action"
-                data-variant="danger"
-                @click="lastAction = 'delete'"
-              >
+              <Menu.Item class="popup-item" data-variant="danger" @click="lastAction = 'delete'">
                 <PhTrash :size="16" />
                 Delete
               </Menu.Item>

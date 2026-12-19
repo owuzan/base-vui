@@ -251,37 +251,6 @@
   overflow-wrap: anywhere;
 }
 
-.toggle-tooltip {
-  padding: 4px 8px;
-  border-radius: var(--radius-md);
-  background: var(--color-kumo-contrast);
-  color: var(--text-color-kumo-inverse);
-  font-size: var(--text-sm);
-  font-weight: 500;
-  line-height: 18px;
-  box-shadow: var(--shadow-sm);
-  transform-origin: var(--transform-origin);
-  transition:
-    opacity var(--duration),
-    transform var(--duration) var(--ease-out);
-}
-
-.toggle-tooltip[data-starting-style],
-.toggle-tooltip[data-ending-style] {
-  opacity: 0;
-  transform: scale(0.96);
-}
-
-.toggle-tooltip[data-instant] {
-  transition: none;
-}
-
-.toggle-tooltip-key {
-  margin-inline-start: 8px;
-  color: color-mix(in oklch, var(--text-color-kumo-inverse) 60%, transparent);
-  font-weight: 400;
-}
-
 .toggle-list {
   display: grid;
   width: 100%;
@@ -313,10 +282,6 @@
 .toggle-pin[data-pressed]:hover:not([data-disabled]) {
   background: transparent;
   color: var(--text-color-kumo-link);
-}
-
-.toggle-dialog-header {
-  padding-bottom: 20px;
 }
 
 .toggle-cards {

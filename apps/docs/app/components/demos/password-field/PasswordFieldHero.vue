@@ -10,9 +10,12 @@ const id = useId()
   <div class="field password-field">
     <PasswordField.Root :id>
       <label :for="id" class="field-label">Password</label>
-      <PasswordField.Group class="password-field-group">
-        <PasswordField.Input class="password-field-input" placeholder="Enter your password" />
-        <PasswordField.Toggle class="password-field-toggle" aria-label="Show password">
+      <PasswordField.Group class="input-group">
+        <PasswordField.Input
+          class="input-group-control password-field-input"
+          placeholder="Enter your password"
+        />
+        <PasswordField.Toggle class="input-group-action" aria-label="Show password">
           <PasswordField.ToggleIndicator match="off" class="password-field-indicator">
             <PhEyeSlash :size="18" />
           </PasswordField.ToggleIndicator>

@@ -53,10 +53,13 @@ function save() {
               <Field.Root name="current" class="field">
                 <Field.Label class="field-label">Current password</Field.Label>
                 <PasswordField.Root>
-                  <PasswordField.Group class="password-field-group">
-                    <PasswordField.Input class="password-field-input" required />
+                  <PasswordField.Group class="input-group">
+                    <PasswordField.Input
+                      class="input-group-control password-field-input"
+                      required
+                    />
                     <PasswordField.Toggle
-                      class="password-field-toggle"
+                      class="input-group-action"
                       aria-label="Show current password"
                     >
                       <PasswordField.ToggleIndicator match="off" class="password-field-indicator">
@@ -75,18 +78,15 @@ function save() {
               <Field.Root name="new" class="field">
                 <Field.Label class="field-label">New password</Field.Label>
                 <PasswordField.Root v-model:revealed="revealed">
-                  <PasswordField.Group class="password-field-group">
+                  <PasswordField.Group class="input-group">
                     <PasswordField.Input
                       v-model="newPassword"
-                      class="password-field-input"
+                      class="input-group-control password-field-input"
                       autocomplete="new-password"
                       required
                       minlength="12"
                     />
-                    <PasswordField.Toggle
-                      class="password-field-toggle"
-                      aria-label="Show new password"
-                    >
+                    <PasswordField.Toggle class="input-group-action" aria-label="Show new password">
                       <PasswordField.ToggleIndicator match="off" class="password-field-indicator">
                         <PhEyeSlash :size="18" />
                       </PasswordField.ToggleIndicator>

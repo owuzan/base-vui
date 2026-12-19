@@ -46,7 +46,7 @@ function copy() {
             class="toast-anchored-positioner"
           >
             <Toast.Root :toast class="toast-anchored">
-              <Toast.Arrow class="toast-arrow" />
+              <Toast.Arrow class="tooltip-arrow" />
               <Toast.Description class="toast-anchored-text" />
             </Toast.Root>
           </Toast.Positioner>

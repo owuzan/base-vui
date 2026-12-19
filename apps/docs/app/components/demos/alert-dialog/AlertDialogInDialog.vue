@@ -43,7 +43,7 @@ function remove(variable: EnvVar | undefined) {
       <Dialog.Trigger class="button">Environment variables</Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Backdrop class="dialog-backdrop" />
-        <Dialog.Popup class="dialog-popup alert-dialog-parent" data-size="lg">
+        <Dialog.Popup class="dialog-popup" data-size="lg">
           <div class="dialog-header">
             <Dialog.Title class="dialog-title">Environment variables</Dialog.Title>
             <Dialog.Description class="dialog-description">

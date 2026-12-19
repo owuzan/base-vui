@@ -1,4 +1,4 @@
-import { expect, test, example } from '../fixtures'
+import { expect, test, exampleSection } from '../fixtures'
 
 test.describe('Select page', () => {
   test('server HTML has the page content and no portaled popups', async ({ request }) => {
@@ -27,7 +27,7 @@ test.describe('Select page', () => {
 
   test('examples show their template and the CSS they use', async ({ visit, press }) => {
     const page = await visit('/components/select')
-    const demo = example(page, 'groups')
+    const demo = exampleSection(page, 'groups')
     await press(demo.getByRole('tab', { name: 'CSS' }))
     const css = demo.getByRole('tabpanel')
     await expect(css).toContainText('.popup-group-label {')

@@ -32,8 +32,8 @@ const parentId = useId()
       class="checkbox-group checkbox-group-cards"
     >
       <label :id="parentId" class="checkbox-group-item checkbox-group-parent">
-        <Checkbox.Root parent class="checkbox-group-checkbox">
-          <Checkbox.Indicator v-slot="{ indeterminate }" class="checkbox-group-indicator">
+        <Checkbox.Root parent class="checkbox">
+          <Checkbox.Indicator v-slot="{ indeterminate }" class="checkbox-indicator">
             <PhMinus v-if="indeterminate" :size="12" weight="bold" />
             <PhCheck v-else :size="12" weight="bold" />
           </Checkbox.Indicator>
@@ -45,12 +45,8 @@ const parentId = useId()
         :key="category.value"
         class="checkbox-group-item checkbox-group-card"
       >
-        <Checkbox.Root
-          :value="category.value"
-          :disabled="category.disabled"
-          class="checkbox-group-checkbox"
-        >
-          <Checkbox.Indicator class="checkbox-group-indicator">
+        <Checkbox.Root :value="category.value" :disabled="category.disabled" class="checkbox">
+          <Checkbox.Indicator class="checkbox-indicator">
             <PhCheck :size="12" weight="bold" />
           </Checkbox.Indicator>
         </Checkbox.Root>

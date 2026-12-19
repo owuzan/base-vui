@@ -22,8 +22,8 @@ const parentId = useId()
       class="checkbox-group checkbox-group-tree"
     >
       <label :id="parentId" class="checkbox-group-item checkbox-group-parent">
-        <Checkbox.Root parent class="checkbox-group-checkbox">
-          <Checkbox.Indicator v-slot="{ indeterminate }" class="checkbox-group-indicator">
+        <Checkbox.Root parent class="checkbox">
+          <Checkbox.Indicator v-slot="{ indeterminate }" class="checkbox-indicator">
             <PhMinus v-if="indeterminate" :size="12" weight="bold" />
             <PhCheck v-else :size="12" weight="bold" />
           </Checkbox.Indicator>
@@ -31,8 +31,8 @@ const parentId = useId()
         Apples
       </label>
       <label v-for="apple in apples" :key="apple.value" class="checkbox-group-item">
-        <Checkbox.Root :value="apple.value" class="checkbox-group-checkbox">
-          <Checkbox.Indicator class="checkbox-group-indicator">
+        <Checkbox.Root :value="apple.value" class="checkbox">
+          <Checkbox.Indicator class="checkbox-indicator">
             <PhCheck :size="12" weight="bold" />
           </Checkbox.Indicator>
         </Checkbox.Root>

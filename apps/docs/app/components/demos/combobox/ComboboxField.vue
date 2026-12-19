@@ -20,9 +20,9 @@ const submitted = ref('')
     <Field.Root name="region" class="field combobox-field">
       <Combobox.Root :items="regions" required>
         <Field.Label class="field-label">Deploy region</Field.Label>
-        <Combobox.InputGroup class="combobox-input-group">
-          <Combobox.Input class="combobox-input" placeholder="Search regions" />
-          <Combobox.Trigger class="combobox-action" aria-label="Show regions">
+        <Combobox.InputGroup class="input-group">
+          <Combobox.Input class="input-group-control" placeholder="Search regions" />
+          <Combobox.Trigger class="input-group-action" aria-label="Show regions">
             <PhCaretUpDown :size="16" />
           </Combobox.Trigger>
         </Combobox.InputGroup>

@@ -1,4 +1,4 @@
-import { expect, test, example } from '../fixtures'
+import { expect, test, example, exampleSection } from '../fixtures'
 
 test.describe('Checkbox Group page', () => {
   test('server HTML has the page content and no portaled popups', async ({ request }) => {
@@ -134,7 +134,7 @@ test.describe('Checkbox Group page', () => {
 
   test('examples show their template and the CSS they use', async ({ visit, press }) => {
     const page = await visit('/components/checkbox-group')
-    const demo = example(page, 'disabled')
+    const demo = exampleSection(page, 'disabled')
     await press(demo.getByRole('tab', { name: 'CSS' }))
     const css = demo.getByRole('tabpanel')
     await expect(css).toContainText('.checkbox-group-card {')

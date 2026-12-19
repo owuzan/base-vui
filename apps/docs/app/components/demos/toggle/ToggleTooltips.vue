@@ -40,9 +40,9 @@ const lines = computed(() =>
           </Tooltip.Trigger>
           <Tooltip.Portal>
             <Tooltip.Positioner class="positioner" :side-offset="6">
-              <Tooltip.Popup class="toggle-tooltip">
+              <Tooltip.Popup class="tooltip-popup">
                 {{ control.label }}
-                <span class="toggle-tooltip-key">{{ control.shortcut }}</span>
+                <span class="tooltip-shortcut">{{ control.shortcut }}</span>
               </Tooltip.Popup>
             </Tooltip.Positioner>
           </Tooltip.Portal>

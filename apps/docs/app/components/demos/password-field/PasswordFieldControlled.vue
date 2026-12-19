@@ -11,9 +11,12 @@ const revealed = ref(false)
     <Field.Root class="field">
       <Field.Label class="field-label">New password</Field.Label>
       <PasswordField.Root v-model:revealed="revealed">
-        <PasswordField.Group class="password-field-group">
-          <PasswordField.Input class="password-field-input" autocomplete="new-password" />
-          <PasswordField.Toggle class="password-field-toggle" aria-label="Show new password">
+        <PasswordField.Group class="input-group">
+          <PasswordField.Input
+            class="input-group-control password-field-input"
+            autocomplete="new-password"
+          />
+          <PasswordField.Toggle class="input-group-action" aria-label="Show new password">
             <PasswordField.ToggleIndicator match="off" class="password-field-indicator">
               <PhEyeSlash :size="18" />
             </PasswordField.ToggleIndicator>
@@ -27,9 +30,12 @@ const revealed = ref(false)
     <Field.Root class="field">
       <Field.Label class="field-label">Confirm password</Field.Label>
       <PasswordField.Root v-model:revealed="revealed">
-        <PasswordField.Group class="password-field-group">
-          <PasswordField.Input class="password-field-input" autocomplete="new-password" />
-          <PasswordField.Toggle class="password-field-toggle" aria-label="Show confirmation">
+        <PasswordField.Group class="input-group">
+          <PasswordField.Input
+            class="input-group-control password-field-input"
+            autocomplete="new-password"
+          />
+          <PasswordField.Toggle class="input-group-action" aria-label="Show confirmation">
             <PasswordField.ToggleIndicator match="off" class="password-field-indicator">
               <PhEyeSlash :size="18" />
             </PasswordField.ToggleIndicator>

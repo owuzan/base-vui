@@ -13,11 +13,8 @@
 }
 
 .input-textarea {
-  height: auto;
   min-height: 96px;
-  padding: 8px 12px;
   line-height: 1.5;
-  resize: vertical;
 }
 
 .input-counter {
@@ -48,75 +45,6 @@
 
 .input-preview-host {
   color: var(--text-color-kumo-subtle);
-}
-
-.input-group {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  height: 36px;
-  padding-inline: 12px 4px;
-  border-radius: var(--radius-lg);
-  background: var(--color-kumo-control);
-  box-shadow:
-    0 0 0 1px var(--color-kumo-line),
-    var(--shadow-xs);
-  transition: box-shadow var(--duration);
-}
-
-.input-group:focus-within {
-  box-shadow:
-    0 0 0 1.5px color-mix(in oklch, var(--color-kumo-focus) 50%, transparent),
-    var(--shadow-xs);
-}
-
-.input-group-icon {
-  flex-shrink: 0;
-  color: var(--text-color-kumo-subtle);
-}
-
-.input-group-control {
-  flex: 1;
-  min-width: 0;
-  height: 100%;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--text-color-kumo-default);
-  font-size: var(--text-base);
-  outline: none;
-}
-
-.input-group-control::placeholder {
-  color: var(--text-color-kumo-placeholder);
-}
-
-.input-group-control::-webkit-search-cancel-button {
-  appearance: none;
-}
-
-.input-group-clear {
-  display: grid;
-  flex-shrink: 0;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: var(--radius-md);
-  color: var(--text-color-kumo-subtle);
-  cursor: pointer;
-  transition:
-    background-color var(--duration),
-    color var(--duration);
-}
-
-.input-group-clear:hover {
-  background: var(--color-kumo-tint);
-  color: var(--text-color-kumo-default);
-}
-
-.input-group-clear:focus-visible {
-  outline: none;
-  box-shadow: inset 0 0 0 2px var(--color-kumo-brand);
 }
 
 .input-results {

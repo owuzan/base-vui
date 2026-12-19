@@ -24,9 +24,12 @@ function validate(value: unknown) {
   <Field.Root validation-mode="onChange" :validate class="field password-field">
     <Field.Label class="field-label">Choose a password</Field.Label>
     <PasswordField.Root>
-      <PasswordField.Group class="password-field-group">
-        <PasswordField.Input class="password-field-input" autocomplete="new-password" />
-        <PasswordField.Toggle class="password-field-toggle" aria-label="Show password">
+      <PasswordField.Group class="input-group">
+        <PasswordField.Input
+          class="input-group-control password-field-input"
+          autocomplete="new-password"
+        />
+        <PasswordField.Toggle class="input-group-action" aria-label="Show password">
           <PasswordField.ToggleIndicator match="off" class="password-field-indicator">
             <PhEyeSlash :size="18" />
           </PasswordField.ToggleIndicator>

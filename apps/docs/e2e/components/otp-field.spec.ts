@@ -1,4 +1,4 @@
-import { expect, test, example } from '../fixtures'
+import { expect, test, example, exampleSection } from '../fixtures'
 
 test.describe('OTP Field page', () => {
   test('server HTML has the page content and no portaled popups', async ({ request }) => {
@@ -138,7 +138,7 @@ test.describe('OTP Field page', () => {
 
   test('examples show their template and the CSS they use', async ({ visit, press }) => {
     const page = await visit('/components/otp-field')
-    const demo = example(page, 'grouped')
+    const demo = exampleSection(page, 'grouped')
     await press(demo.getByRole('tab', { name: 'CSS' }))
     const css = demo.getByRole('tabpanel')
     await expect(css).toContainText('.otp-field-separator {')

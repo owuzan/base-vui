@@ -5,33 +5,6 @@
   color: var(--text-color-kumo-subtle);
 }
 
-.dialog-textarea {
-  height: auto;
-  padding: 8px 12px;
-  line-height: 20px;
-  resize: vertical;
-}
-
-.dialog-alert-header {
-  padding-bottom: 20px;
-}
-
-/* Dims a dialog while one opened from it sits on top. */
-.dialog-stack-popup::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--color-kumo-recessed);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity var(--duration);
-}
-
-.dialog-stack-popup[data-nested-dialog-open]::after {
-  opacity: 0.6;
-}
-
 .dialog-member-list {
   display: grid;
   margin: 0;
@@ -102,16 +75,6 @@
 .dialog-scroll-popup[data-ending-style] {
   opacity: 0;
   scale: 0.9;
-}
-
-.dialog-scroll-viewport {
-  max-height: min(60dvh, 420px);
-}
-
-.dialog-scroll-content {
-  display: grid;
-  gap: 20px;
-  padding: 16px 20px 20px;
 }
 
 .dialog-release-title {

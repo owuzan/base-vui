@@ -9,13 +9,13 @@ const id = useId()
   <div class="field password-field">
     <PasswordField.Root :id>
       <label :for="id" class="field-label">API key</label>
-      <PasswordField.Group class="password-field-group">
+      <PasswordField.Group class="input-group">
         <PasswordField.Input
-          class="password-field-input"
+          class="input-group-control password-field-input"
           autocomplete="off"
           default-value="sk_live_51Hq8vK2eZvKYlo2C"
         />
-        <PasswordField.Toggle class="password-field-toggle" aria-label="Show API key">
+        <PasswordField.Toggle class="input-group-action" aria-label="Show API key">
           <PasswordField.ToggleIndicator class="password-field-eye">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
               <mask :id="`${id}-mask`">

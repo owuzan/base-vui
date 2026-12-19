@@ -30,12 +30,12 @@ const fruits = [
   <Combobox.Root :items="fruits">
     <div class="combobox-field">
       <Combobox.Label class="field-label">Choose a fruit</Combobox.Label>
-      <Combobox.InputGroup class="combobox-input-group">
-        <Combobox.Input class="combobox-input" placeholder="e.g. Apple" />
-        <Combobox.Clear class="combobox-action" aria-label="Clear selection">
+      <Combobox.InputGroup class="input-group">
+        <Combobox.Input class="input-group-control" placeholder="e.g. Apple" />
+        <Combobox.Clear class="input-group-action" aria-label="Clear selection">
           <PhX :size="14" />
         </Combobox.Clear>
-        <Combobox.Trigger class="combobox-action" aria-label="Show fruits">
+        <Combobox.Trigger class="input-group-action" aria-label="Show fruits">
           <PhCaretUpDown :size="16" />
         </Combobox.Trigger>
       </Combobox.InputGroup>

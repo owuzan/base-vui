@@ -30,7 +30,7 @@ function send() {
           <form class="popover-form" @submit.prevent="send">
             <textarea
               v-model="message"
-              class="input popover-textarea"
+              class="input"
               aria-label="Feedback"
               placeholder="The examples could show…"
             />

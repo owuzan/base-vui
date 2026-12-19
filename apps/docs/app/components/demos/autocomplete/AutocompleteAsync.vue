@@ -68,14 +68,14 @@ const status = computed(() => {
     :filter="null"
     :item-to-string-value="(movie: Movie) => movie.title"
   >
-    <Autocomplete.InputGroup class="autocomplete-input-group">
-      <PhMagnifyingGlass :size="16" class="autocomplete-input-icon" />
+    <Autocomplete.InputGroup class="input-group autocomplete-input-group">
+      <PhMagnifyingGlass :size="16" class="input-group-icon" />
       <Autocomplete.Input
-        class="autocomplete-input"
+        class="input-group-control"
         placeholder="Search movies"
         aria-label="Search movies"
       />
-      <Autocomplete.Clear class="autocomplete-clear" aria-label="Clear search">
+      <Autocomplete.Clear class="input-group-action autocomplete-clear" aria-label="Clear search">
         <PhX :size="14" />
       </Autocomplete.Clear>
     </Autocomplete.InputGroup>

@@ -22,9 +22,9 @@ const timezones = [
   <Autocomplete.Root :items="timezones" open-on-input-click>
     <label class="field autocomplete-field">
       <span class="field-label">Time zone</span>
-      <Autocomplete.InputGroup class="autocomplete-input-group">
-        <Autocomplete.Input class="autocomplete-input" placeholder="Search cities" />
-        <Autocomplete.Trigger class="autocomplete-trigger" aria-label="Show time zones">
+      <Autocomplete.InputGroup class="input-group autocomplete-input-group">
+        <Autocomplete.Input class="input-group-control" placeholder="Search cities" />
+        <Autocomplete.Trigger class="input-group-action" aria-label="Show time zones">
           <PhCaretUpDown :size="16" />
         </Autocomplete.Trigger>
       </Autocomplete.InputGroup>

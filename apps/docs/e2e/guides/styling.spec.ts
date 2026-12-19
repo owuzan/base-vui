@@ -1,4 +1,4 @@
-import { expect, test, example } from '../fixtures'
+import { expect, test, exampleSection } from '../fixtures'
 
 test.describe('Styling guide', () => {
   test('server HTML has the guide content and no portaled popups', async ({ request }) => {
@@ -91,7 +91,7 @@ test.describe('Styling guide', () => {
 
   test('examples show the CSS from the site stylesheets', async ({ visit, press }) => {
     const page = await visit('/guides/styling')
-    const demo = example(page, 'keyframes')
+    const demo = exampleSection(page, 'keyframes')
     await press(demo.getByRole('tab', { name: 'CSS' }))
     const css = demo.getByRole('tabpanel')
     await expect(css).toContainText('.styling-share-popup[data-ending-style]')

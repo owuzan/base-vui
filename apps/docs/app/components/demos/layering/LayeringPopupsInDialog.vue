@@ -99,7 +99,7 @@ function onOpenChange(open: boolean, details: DialogOpenChangeDetails) {
                   </Tooltip.Trigger>
                   <Tooltip.Portal>
                     <Tooltip.Positioner class="positioner" :side-offset="6">
-                      <Tooltip.Popup class="layering-tooltip">Copy deploy hook</Tooltip.Popup>
+                      <Tooltip.Popup class="tooltip-popup">Copy deploy hook</Tooltip.Popup>
                     </Tooltip.Positioner>
                   </Tooltip.Portal>
                 </Tooltip.Root>

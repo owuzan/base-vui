@@ -20,9 +20,9 @@ const id = useId()
         :value="protocol.value"
         as="button"
         native-button
-        class="checkbox-group-checkbox"
+        class="checkbox"
       >
-        <Checkbox.Indicator class="checkbox-group-indicator">
+        <Checkbox.Indicator class="checkbox-indicator">
           <PhCheck :size="12" weight="bold" />
         </Checkbox.Indicator>
       </Checkbox.Root>

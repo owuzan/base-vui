@@ -26,7 +26,7 @@ const regions = [
     <PreviewCard.Portal>
       <PreviewCard.Positioner class="positioner preview-card-animated-positioner" :side-offset="8">
         <PreviewCard.Popup class="popup preview-card-popup preview-card-animated-popup">
-          <PreviewCard.Arrow class="preview-card-arrow preview-card-animated-arrow" />
+          <PreviewCard.Arrow class="popup-arrow preview-card-animated-arrow" />
           <PreviewCard.Viewport class="preview-card-viewport">
             <div v-if="payload === 'edge'" class="preview-card-panel">
               <span class="preview-card-title">Edge network</span>

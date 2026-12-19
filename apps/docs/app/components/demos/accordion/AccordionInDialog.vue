@@ -30,19 +30,19 @@ function save() {
       <Dialog.Trigger class="button">Notification settings</Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Backdrop class="dialog-backdrop" />
-        <Dialog.Popup class="dialog-popup accordion-dialog-popup">
+        <Dialog.Popup class="dialog-popup dialog-scroll">
           <div class="dialog-header">
             <Dialog.Title class="dialog-title">Notification settings</Dialog.Title>
             <Dialog.Description class="dialog-description">
               Choose how Acme reaches you about your projects.
             </Dialog.Description>
           </div>
-          <ScrollArea.Root class="scroll-area accordion-dialog-scroll">
+          <ScrollArea.Root class="scroll-area dialog-scroll-area">
             <ScrollArea.Viewport
-              class="scroll-area-viewport accordion-dialog-viewport"
+              class="scroll-area-viewport dialog-scroll-viewport"
               aria-label="Notification channels"
             >
-              <ScrollArea.Content class="accordion-dialog-content">
+              <ScrollArea.Content class="dialog-scroll-content">
                 <Accordion.Root :default-value="['email']" class="accordion">
                   <Accordion.Item value="email" class="accordion-item">
                     <Accordion.Header class="accordion-header">

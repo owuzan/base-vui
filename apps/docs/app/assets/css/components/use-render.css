@@ -48,10 +48,7 @@
 }
 
 .use-render-textarea {
-  height: auto;
   min-height: 60px;
-  padding: 8px 12px;
-  line-height: 20px;
   resize: none;
   overflow: hidden;
 }

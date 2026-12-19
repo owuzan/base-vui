@@ -38,7 +38,7 @@ function share() {
       <AlertDialog.Portal>
         <AlertDialog.Backdrop class="dialog-backdrop" />
         <AlertDialog.Popup class="dialog-popup">
-          <div class="dialog-header toggle-dialog-header">
+          <div class="dialog-header">
             <AlertDialog.Title class="dialog-title">Make the report public?</AlertDialog.Title>
             <AlertDialog.Description class="dialog-description">
               Anyone with the link can view Q3 revenue, including people outside your team.

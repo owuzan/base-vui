@@ -14,9 +14,9 @@ const timezones = [
   <Combobox.Root :items="timezones" auto-highlight>
     <div class="combobox-field">
       <Combobox.Label class="field-label">Time zone</Combobox.Label>
-      <Combobox.InputGroup class="combobox-input-group">
-        <Combobox.Input class="combobox-input" placeholder="Search cities" />
-        <Combobox.Trigger class="combobox-action" aria-label="Show time zones">
+      <Combobox.InputGroup class="input-group">
+        <Combobox.Input class="input-group-control" placeholder="Search cities" />
+        <Combobox.Trigger class="input-group-action" aria-label="Show time zones">
           <PhCaretUpDown :size="16" />
         </Combobox.Trigger>
       </Combobox.InputGroup>

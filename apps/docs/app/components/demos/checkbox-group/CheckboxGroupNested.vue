@@ -45,8 +45,8 @@ const usersId = useId()
     @update:model-value="onMainChange"
   >
     <label :id="rootId" class="checkbox-group-item checkbox-group-parent">
-      <Checkbox.Root parent :indeterminate="usersPartial" class="checkbox-group-checkbox">
-        <Checkbox.Indicator v-slot="{ indeterminate }" class="checkbox-group-indicator">
+      <Checkbox.Root parent :indeterminate="usersPartial" class="checkbox">
+        <Checkbox.Indicator v-slot="{ indeterminate }" class="checkbox-indicator">
           <PhMinus v-if="indeterminate" :size="12" weight="bold" />
           <PhCheck v-else :size="12" weight="bold" />
         </Checkbox.Indicator>
@@ -54,8 +54,8 @@ const usersId = useId()
       User permissions
     </label>
     <label v-for="permission in permissions" :key="permission.value" class="checkbox-group-item">
-      <Checkbox.Root :value="permission.value" class="checkbox-group-checkbox">
-        <Checkbox.Indicator class="checkbox-group-indicator">
+      <Checkbox.Root :value="permission.value" class="checkbox">
+        <Checkbox.Indicator class="checkbox-indicator">
           <PhCheck :size="12" weight="bold" />
         </Checkbox.Indicator>
       </Checkbox.Root>
@@ -69,8 +69,8 @@ const usersId = useId()
       @update:model-value="onUsersChange"
     >
       <label :id="usersId" class="checkbox-group-item checkbox-group-parent">
-        <Checkbox.Root parent class="checkbox-group-checkbox">
-          <Checkbox.Indicator v-slot="{ indeterminate }" class="checkbox-group-indicator">
+        <Checkbox.Root parent class="checkbox">
+          <Checkbox.Indicator v-slot="{ indeterminate }" class="checkbox-indicator">
             <PhMinus v-if="indeterminate" :size="12" weight="bold" />
             <PhCheck v-else :size="12" weight="bold" />
           </Checkbox.Indicator>
@@ -82,8 +82,8 @@ const usersId = useId()
         :key="permission.value"
         class="checkbox-group-item"
       >
-        <Checkbox.Root :value="permission.value" class="checkbox-group-checkbox">
-          <Checkbox.Indicator class="checkbox-group-indicator">
+        <Checkbox.Root :value="permission.value" class="checkbox">
+          <Checkbox.Indicator class="checkbox-indicator">
             <PhCheck :size="12" weight="bold" />
           </Checkbox.Indicator>
         </Checkbox.Root>

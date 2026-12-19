@@ -1,16 +1,8 @@
-.popover-trigger[data-popup-open] {
-  background: var(--color-kumo-tint);
-}
-
 .popover-popup {
   position: relative;
   width: 320px;
   max-width: var(--available-width);
   padding: 16px;
-}
-
-.popover-popup[data-instant] {
-  transition: none;
 }
 
 .popover-header {
@@ -53,56 +45,6 @@
   margin-inline-end: auto;
   font-size: var(--text-sm);
   color: var(--text-color-kumo-subtle);
-}
-
-/* A rotated square whose two outer edges continue the popup's border. */
-.popover-arrow {
-  width: 10px;
-  height: 10px;
-}
-
-.popover-arrow::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border: 1px solid var(--color-kumo-line);
-  border-right-color: transparent;
-  border-bottom-color: transparent;
-  border-top-left-radius: 2px;
-  background: var(--color-kumo-base);
-  background-clip: padding-box;
-}
-
-.popover-arrow[data-side='bottom'] {
-  top: -5px;
-}
-
-.popover-arrow[data-side='bottom']::before {
-  rotate: 45deg;
-}
-
-.popover-arrow[data-side='top'] {
-  bottom: -5px;
-}
-
-.popover-arrow[data-side='top']::before {
-  rotate: 225deg;
-}
-
-.popover-arrow[data-side='left'] {
-  right: -5px;
-}
-
-.popover-arrow[data-side='left']::before {
-  rotate: 135deg;
-}
-
-.popover-arrow[data-side='right'] {
-  left: -5px;
-}
-
-.popover-arrow[data-side='right']::before {
-  rotate: -45deg;
 }
 
 /* Notifications */
@@ -216,14 +158,6 @@
   display: grid;
   gap: 12px;
   margin-top: 12px;
-}
-
-.popover-textarea {
-  height: auto;
-  min-height: 88px;
-  padding: 8px 12px;
-  line-height: 20px;
-  resize: vertical;
 }
 
 /* Status */

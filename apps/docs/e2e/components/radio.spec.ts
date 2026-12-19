@@ -1,4 +1,4 @@
-import { expect, test, example } from '../fixtures'
+import { expect, test, exampleSection } from '../fixtures'
 
 test.describe('Radio page', () => {
   test('server HTML has the page content, checked radios and no portaled popups', async ({
@@ -103,7 +103,7 @@ test.describe('Radio page', () => {
 
   test('examples show their template and the CSS they use', async ({ visit, press }) => {
     const page = await visit('/components/radio')
-    const demo = example(page, 'scroll-area')
+    const demo = exampleSection(page, 'scroll-area')
     await press(demo.getByRole('tab', { name: 'CSS' }))
     const css = demo.getByRole('tabpanel')
     await expect(css).toContainText('.radio-option {')

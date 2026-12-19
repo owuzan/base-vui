@@ -22,7 +22,7 @@ const views = [
           </Tooltip.Trigger>
           <Tooltip.Portal>
             <Tooltip.Positioner class="positioner" :side-offset="8">
-              <Tooltip.Popup class="tabs-tooltip">{{ view.label }}</Tooltip.Popup>
+              <Tooltip.Popup class="tooltip-popup">{{ view.label }}</Tooltip.Popup>
             </Tooltip.Positioner>
           </Tooltip.Portal>
         </Tooltip.Root>

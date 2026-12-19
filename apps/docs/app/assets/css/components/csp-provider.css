@@ -53,57 +53,6 @@
   color: var(--text-color-kumo-subtle);
 }
 
-.csp-provider-password {
-  display: flex;
-  align-items: center;
-  height: 36px;
-  padding-inline-end: 4px;
-  border-radius: var(--radius-lg);
-  background: var(--color-kumo-control);
-  box-shadow:
-    0 0 0 1px var(--color-kumo-line),
-    var(--shadow-xs);
-}
-
-.csp-provider-password:focus-within {
-  box-shadow:
-    0 0 0 1.5px color-mix(in oklch, var(--color-kumo-focus) 50%, transparent),
-    var(--shadow-xs);
-}
-
-.csp-provider-password-input {
-  min-width: 0;
-  height: 100%;
-  flex: 1;
-  padding: 0 4px 0 12px;
-  border: 0;
-  background: transparent;
-  color: var(--text-color-kumo-default);
-  font-size: var(--text-base);
-  outline: none;
-}
-
-.csp-provider-password-toggle {
-  display: grid;
-  flex-shrink: 0;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: var(--radius-md);
-  color: var(--text-color-kumo-subtle);
-  cursor: pointer;
-}
-
-.csp-provider-password-toggle:hover {
-  background: var(--color-kumo-tint);
-  color: var(--text-color-kumo-default);
-}
-
-.csp-provider-password-toggle:focus-visible {
-  outline: none;
-  box-shadow: inset 0 0 0 2px var(--color-kumo-brand);
-}
-
 .csp-provider-tabs {
   display: grid;
   justify-items: center;

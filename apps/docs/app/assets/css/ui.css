@@ -90,6 +90,10 @@
   --button-ring: color-mix(in oklch, var(--color-kumo-focus) 25%, transparent);
 }
 
+.button[data-popup-open] {
+  background-color: var(--color-kumo-tint);
+}
+
 .button[data-variant='primary'],
 .button[data-variant='destructive'] {
   --emphasis: var(--color-kumo-brand);
@@ -146,6 +150,114 @@
   box-shadow: 0 0 0 1px var(--color-kumo-danger);
 }
 
+.input:disabled,
+.input[data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+textarea.input {
+  height: auto;
+  min-height: 88px;
+  padding-block: 8px;
+  line-height: 20px;
+  resize: vertical;
+}
+
+/* Input group: an input with icons and buttons inside one input-like frame. */
+
+.input-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 36px;
+  padding-inline: 12px 4px;
+  border-radius: var(--radius-lg);
+  background: var(--color-kumo-control);
+  color: var(--text-color-kumo-default);
+  box-shadow:
+    0 0 0 1px var(--color-kumo-line),
+    var(--shadow-xs);
+  cursor: text;
+  transition: box-shadow var(--duration);
+}
+
+.input-group:focus-within {
+  box-shadow:
+    0 0 0 1.5px color-mix(in oklch, var(--color-kumo-focus) 50%, transparent),
+    var(--shadow-xs);
+}
+
+.input-group[data-invalid] {
+  box-shadow: 0 0 0 1px var(--color-kumo-danger);
+}
+
+.input-group[data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.input-group-icon {
+  flex-shrink: 0;
+  margin-inline-end: 6px;
+  color: var(--text-color-kumo-subtle);
+}
+
+.input-group-control {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: var(--text-base);
+  outline: none;
+}
+
+.input-group-control::placeholder {
+  color: var(--text-color-kumo-placeholder);
+}
+
+.input-group-control::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.input-group-action {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-md);
+  color: var(--text-color-kumo-subtle);
+  cursor: pointer;
+  transition:
+    background-color var(--duration),
+    color var(--duration),
+    opacity var(--duration);
+}
+
+.input-group-action:hover:not(:disabled, [data-disabled]) {
+  background: var(--color-kumo-tint);
+  color: var(--text-color-kumo-default);
+}
+
+.input-group-action:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--color-kumo-brand);
+}
+
+.input-group-action:disabled,
+.input-group-action[data-disabled] {
+  cursor: not-allowed;
+}
+
+.input-group-action[data-starting-style],
+.input-group-action[data-ending-style] {
+  opacity: 0;
+}
+
 .field {
   display: grid;
   gap: 8px;
@@ -158,6 +270,10 @@
   user-select: none;
 }
 
+.field-label[data-disabled] {
+  color: var(--text-color-kumo-inactive);
+}
+
 .field-description {
   font-size: var(--text-sm);
   line-height: 1.4;
@@ -167,6 +283,151 @@
 .field-error {
   font-size: var(--text-sm);
   color: var(--text-color-kumo-danger);
+}
+
+/* Checkbox and radio controls. */
+
+.checkbox {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-kumo-control);
+  color: #fff;
+  box-shadow: 0 0 0 1px var(--color-kumo-line);
+  cursor: pointer;
+  transition:
+    background-color var(--duration),
+    box-shadow var(--duration);
+}
+
+.checkbox:hover:not([data-disabled], [data-readonly], [data-checked], [data-indeterminate]) {
+  box-shadow: 0 0 0 1px color-mix(in oklch, var(--color-kumo-focus) 50%, var(--color-kumo-line));
+}
+
+.checkbox:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--color-kumo-base),
+    0 0 0 4px var(--color-kumo-brand);
+}
+
+.checkbox[data-checked],
+.checkbox[data-indeterminate] {
+  background: var(--color-kumo-brand);
+  box-shadow: 0 0 0 1px var(--color-kumo-brand);
+}
+
+.checkbox[data-checked]:focus-visible,
+.checkbox[data-indeterminate]:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--color-kumo-base),
+    0 0 0 4px var(--color-kumo-brand);
+}
+
+.checkbox[data-readonly] {
+  cursor: default;
+}
+
+.checkbox[data-readonly][data-checked] {
+  background: var(--text-color-kumo-subtle);
+  box-shadow: 0 0 0 1px var(--text-color-kumo-subtle);
+}
+
+.checkbox[data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.checkbox[data-invalid] {
+  box-shadow: 0 0 0 1px var(--color-kumo-danger);
+}
+
+.checkbox-indicator {
+  display: flex;
+  transition:
+    opacity var(--duration),
+    scale var(--duration) var(--ease-out);
+}
+
+.checkbox-indicator[data-starting-style],
+.checkbox-indicator[data-ending-style] {
+  opacity: 0;
+  scale: 0.6;
+}
+
+.radio {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-kumo-control);
+  box-shadow:
+    0 0 0 1px color-mix(in oklch, var(--text-color-kumo-subtle) 45%, transparent),
+    var(--shadow-xs);
+  cursor: pointer;
+  outline: none;
+  transition:
+    background-color var(--duration),
+    box-shadow var(--duration);
+}
+
+.radio:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--color-kumo-base),
+    0 0 0 4px var(--color-kumo-brand);
+}
+
+.radio[data-checked] {
+  background: var(--color-kumo-brand);
+  box-shadow: 0 0 0 1px var(--color-kumo-brand);
+}
+
+.radio[data-checked]:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--color-kumo-base),
+    0 0 0 4px var(--color-kumo-brand);
+}
+
+.radio[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.radio[data-readonly] {
+  cursor: default;
+}
+
+.radio[data-readonly][data-checked] {
+  background: var(--text-color-kumo-subtle);
+  box-shadow: 0 0 0 1px var(--text-color-kumo-subtle);
+}
+
+.radio[data-invalid] {
+  box-shadow: 0 0 0 1px var(--color-kumo-danger);
+}
+
+.radio-indicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform var(--duration) var(--ease-out);
+}
+
+.radio-indicator[data-starting-style],
+.radio-indicator[data-ending-style] {
+  transform: scale(0);
 }
 
 /* Floating surfaces shared by selects, menus, comboboxes and popovers. */
@@ -197,6 +458,10 @@
   transform: scale(0.96);
 }
 
+.popup[data-instant] {
+  transition: none;
+}
+
 .popup-item {
   display: flex;
   align-items: center;
@@ -219,6 +484,35 @@
 .popup-item[data-disabled] {
   cursor: not-allowed;
   opacity: 0.5;
+}
+
+.popup-item:has(> .popup-item-icon) {
+  justify-content: flex-start;
+}
+
+.popup-item[data-popup-open]:not([data-highlighted]) {
+  background: var(--color-kumo-tint);
+}
+
+.popup-item[data-variant='danger'],
+.popup-item[data-variant='danger'] .popup-item-icon {
+  color: var(--text-color-kumo-danger);
+}
+
+.popup-item[data-variant='danger'][data-highlighted] {
+  background: var(--color-kumo-danger-tint);
+}
+
+.popup-item-icon {
+  flex-shrink: 0;
+  color: var(--text-color-kumo-subtle);
+}
+
+.popup-shortcut {
+  margin-inline-start: auto;
+  padding-inline-start: 16px;
+  font-size: var(--text-xs);
+  color: var(--text-color-kumo-subtle);
 }
 
 .popup-item-indicator {
@@ -268,6 +562,116 @@
 
 .popup-scroll .scrollbar[data-orientation='vertical'] {
   margin-block: 4px;
+}
+
+/* Tooltips: a small dark label with an optional arrow and shortcut hint. */
+
+.tooltip-popup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(280px, var(--available-width));
+  padding: 6px 10px;
+  border-radius: var(--radius-md);
+  background: var(--color-kumo-contrast);
+  color: var(--text-color-kumo-inverse);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 18px;
+  box-shadow: var(--shadow-lg);
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--duration),
+    transform var(--duration) var(--ease-out);
+}
+
+.tooltip-popup[data-starting-style],
+.tooltip-popup[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.94);
+}
+
+.tooltip-popup[data-instant] {
+  transition-duration: 0ms;
+}
+
+.tooltip-arrow {
+  width: 8px;
+  height: 8px;
+  background: inherit;
+  rotate: 45deg;
+}
+
+.tooltip-arrow[data-side='top'] {
+  bottom: -4px;
+}
+
+.tooltip-arrow[data-side='bottom'] {
+  top: -4px;
+}
+
+.tooltip-arrow[data-side='left'] {
+  right: -4px;
+}
+
+.tooltip-arrow[data-side='right'] {
+  left: -4px;
+}
+
+.tooltip-shortcut {
+  color: color-mix(in oklch, var(--text-color-kumo-inverse) 60%, transparent);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+/* Popup arrow: a rotated square whose two outer edges continue the popup's border. */
+.popup-arrow {
+  width: 10px;
+  height: 10px;
+}
+
+.popup-arrow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--color-kumo-line);
+  border-right-color: transparent;
+  border-bottom-color: transparent;
+  border-top-left-radius: 2px;
+  background: var(--color-kumo-base);
+  background-clip: padding-box;
+}
+
+.popup-arrow[data-side='bottom'] {
+  top: -5px;
+}
+
+.popup-arrow[data-side='bottom']::before {
+  rotate: 45deg;
+}
+
+.popup-arrow[data-side='top'] {
+  bottom: -5px;
+}
+
+.popup-arrow[data-side='top']::before {
+  rotate: 225deg;
+}
+
+.popup-arrow[data-side='left'] {
+  right: -5px;
+}
+
+.popup-arrow[data-side='left']::before {
+  rotate: 135deg;
+}
+
+.popup-arrow[data-side='right'] {
+  left: -5px;
+}
+
+.popup-arrow[data-side='right']::before {
+  rotate: -45deg;
 }
 
 /* Thin overlay scrollbars for ScrollArea, shown while the area is hovered or scrolling. */
@@ -418,6 +822,10 @@
   padding: 20px;
 }
 
+.dialog-header:has(+ .dialog-footer) {
+  padding-bottom: 20px;
+}
+
 .dialog-footer {
   display: flex;
   justify-content: flex-end;
@@ -425,6 +833,44 @@
   padding: 12px 20px;
   border-top: 1px solid var(--color-kumo-hairline);
   background: var(--color-kumo-elevated);
+}
+
+/* Dims a dialog while a dialog opened from it sits on top. */
+.dialog-popup::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-kumo-recessed);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration);
+}
+
+.dialog-popup[data-nested-dialog-open]::after {
+  opacity: 0.6;
+}
+
+/* A dialog whose header and footer stay put while the ScrollArea between them scrolls. */
+.dialog-popup.dialog-scroll {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.dialog-scroll-area {
+  flex: 1;
+  min-height: 0;
+}
+
+.dialog-scroll-viewport {
+  max-height: min(60dvh, 400px);
+}
+
+.dialog-scroll-content {
+  display: grid;
+  gap: 16px;
+  padding: 16px 20px 20px;
 }
 
 .drawer-backdrop {

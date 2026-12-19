@@ -57,8 +57,8 @@ function save() {
               class="checkbox-group checkbox-group-tree"
             >
               <label :id="parentId" class="checkbox-group-item checkbox-group-parent">
-                <Checkbox.Root parent class="checkbox-group-checkbox">
-                  <Checkbox.Indicator v-slot="{ indeterminate }" class="checkbox-group-indicator">
+                <Checkbox.Root parent class="checkbox">
+                  <Checkbox.Indicator v-slot="{ indeterminate }" class="checkbox-indicator">
                     <PhMinus v-if="indeterminate" :size="12" weight="bold" />
                     <PhCheck v-else :size="12" weight="bold" />
                   </Checkbox.Indicator>
@@ -66,8 +66,8 @@ function save() {
                 All events
               </label>
               <label v-for="event in events" :key="event.value" class="checkbox-group-item">
-                <Checkbox.Root :value="event.value" class="checkbox-group-checkbox">
-                  <Checkbox.Indicator class="checkbox-group-indicator">
+                <Checkbox.Root :value="event.value" class="checkbox">
+                  <Checkbox.Indicator class="checkbox-indicator">
                     <PhCheck :size="12" weight="bold" />
                   </Checkbox.Indicator>
                 </Checkbox.Root>

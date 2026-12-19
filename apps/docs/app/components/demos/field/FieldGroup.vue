@@ -25,8 +25,8 @@ const submitted = ref('')
             :disabled="region.disabled"
             class="field-item"
           >
-            <Radio.Root :value="region.value" class="field-radio">
-              <Radio.Indicator class="field-radio-indicator" />
+            <Radio.Root :value="region.value" class="radio">
+              <Radio.Indicator class="radio-indicator" />
             </Radio.Root>
             <div class="field-item-text">
               <Field.Label class="field-item-label">{{ region.label }}</Field.Label>

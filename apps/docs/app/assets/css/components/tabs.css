@@ -276,30 +276,6 @@
   padding: 0;
 }
 
-.tabs-tooltip {
-  padding: 4px 8px;
-  border-radius: var(--radius-md);
-  background: var(--color-kumo-contrast);
-  color: var(--text-color-kumo-inverse);
-  font-size: var(--text-xs);
-  font-weight: 500;
-  line-height: 16px;
-  transform-origin: var(--transform-origin);
-  transition:
-    opacity var(--duration),
-    scale var(--duration) var(--ease-out);
-}
-
-.tabs-tooltip[data-starting-style],
-.tabs-tooltip[data-ending-style] {
-  opacity: 0;
-  scale: 0.96;
-}
-
-.tabs-tooltip[data-instant] {
-  transition: none;
-}
-
 .tabs-form {
   display: grid;
   gap: 16px;

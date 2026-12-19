@@ -50,9 +50,9 @@ const shareActions = [
           </Tooltip.Trigger>
           <Tooltip.Portal>
             <Tooltip.Positioner class="positioner" :side-offset="8">
-              <Tooltip.Popup class="toolbar-tooltip">
+              <Tooltip.Popup class="tooltip-popup">
                 {{ done === 0 ? 'Nothing to undo' : 'Undo' }}
-                <span class="toolbar-tooltip-shortcut">⌘Z</span>
+                <span class="tooltip-shortcut">⌘Z</span>
               </Tooltip.Popup>
             </Tooltip.Positioner>
           </Tooltip.Portal>
@@ -72,9 +72,9 @@ const shareActions = [
           </Tooltip.Trigger>
           <Tooltip.Portal>
             <Tooltip.Positioner class="positioner" :side-offset="8">
-              <Tooltip.Popup class="toolbar-tooltip">
+              <Tooltip.Popup class="tooltip-popup">
                 {{ undone === 0 ? 'Nothing to redo' : 'Redo' }}
-                <span class="toolbar-tooltip-shortcut">⇧⌘Z</span>
+                <span class="tooltip-shortcut">⇧⌘Z</span>
               </Tooltip.Popup>
             </Tooltip.Positioner>
           </Tooltip.Portal>
@@ -95,9 +95,9 @@ const shareActions = [
           </Tooltip.Trigger>
           <Tooltip.Portal>
             <Tooltip.Positioner class="positioner" :side-offset="8">
-              <Tooltip.Popup class="toolbar-tooltip">
+              <Tooltip.Popup class="tooltip-popup">
                 {{ action.label }}
-                <span class="toolbar-tooltip-shortcut">{{ action.shortcut }}</span>
+                <span class="tooltip-shortcut">{{ action.shortcut }}</span>
               </Tooltip.Popup>
             </Tooltip.Positioner>
           </Tooltip.Portal>

@@ -50,19 +50,19 @@ function create() {
       <Dialog.Trigger class="button">Create API token</Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Backdrop class="dialog-backdrop" />
-        <Dialog.Popup class="dialog-popup collapsible-dialog-popup">
+        <Dialog.Popup class="dialog-popup dialog-scroll">
           <div class="dialog-header">
             <Dialog.Title class="dialog-title">Create API token</Dialog.Title>
             <Dialog.Description class="dialog-description">
               Tokens act on your behalf. Give them only the access they need.
             </Dialog.Description>
           </div>
-          <ScrollArea.Root class="scroll-area collapsible-dialog-scroll">
+          <ScrollArea.Root class="scroll-area dialog-scroll-area collapsible-dialog-scroll">
             <ScrollArea.Viewport
-              class="scroll-area-viewport collapsible-dialog-viewport"
+              class="scroll-area-viewport dialog-scroll-viewport"
               aria-label="Token settings"
             >
-              <ScrollArea.Content class="collapsible-dialog-content">
+              <ScrollArea.Content class="dialog-scroll-content">
                 <label class="field">
                   <span class="field-label">Name</span>
                   <input v-model="name" class="input" autocomplete="off" />

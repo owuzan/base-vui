@@ -50,10 +50,10 @@ const lastAction = ref('none')
               <Menu.Item
                 v-for="folder in folders"
                 :key="folder"
-                class="popup-item toolbar-menu-item"
+                class="popup-item"
                 @click="lastAction = `Moved to ${folder}`"
               >
-                <PhFolderSimple :size="16" class="toolbar-menu-item-icon" />
+                <PhFolderSimple :size="16" class="popup-item-icon" />
                 {{ folder }}
               </Menu.Item>
             </Menu.Popup>
@@ -70,20 +70,17 @@ const lastAction = ref('none')
         <Menu.Portal>
           <Menu.Positioner class="positioner" :side-offset="6" align="end">
             <Menu.Popup class="popup toolbar-menu-popup">
-              <Menu.Item
-                class="popup-item toolbar-menu-item"
-                @click="lastAction = 'Marked as unread'"
-              >
-                <PhEnvelopeOpen :size="16" class="toolbar-menu-item-icon" />
+              <Menu.Item class="popup-item" @click="lastAction = 'Marked as unread'">
+                <PhEnvelopeOpen :size="16" class="popup-item-icon" />
                 Mark as unread
               </Menu.Item>
-              <Menu.Item class="popup-item toolbar-menu-item" @click="lastAction = 'Starred'">
-                <PhStar :size="16" class="toolbar-menu-item-icon" />
+              <Menu.Item class="popup-item" @click="lastAction = 'Starred'">
+                <PhStar :size="16" class="popup-item-icon" />
                 Star
               </Menu.Item>
               <Menu.Separator class="popup-separator" />
-              <Menu.Item class="popup-item toolbar-menu-item" disabled>
-                <PhTag :size="16" class="toolbar-menu-item-icon" />
+              <Menu.Item class="popup-item" disabled>
+                <PhTag :size="16" class="popup-item-icon" />
                 Add label
               </Menu.Item>
             </Menu.Popup>

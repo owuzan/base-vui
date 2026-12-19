@@ -1,4 +1,4 @@
-import { expect, test, example } from '../fixtures'
+import { expect, test, exampleSection } from '../fixtures'
 
 test.describe('Combobox page', () => {
   test('server HTML has the page content and no portaled popups', async ({ request }) => {
@@ -135,7 +135,7 @@ test.describe('Combobox page', () => {
 
   test('examples show their template and the CSS they use', async ({ visit, press }) => {
     const page = await visit('/components/combobox')
-    const demo = example(page, 'multiple')
+    const demo = exampleSection(page, 'multiple')
     await press(demo.getByRole('tab', { name: 'CSS' }))
     const css = demo.getByRole('tabpanel')
     await expect(css).toContainText('.combobox-chip {')

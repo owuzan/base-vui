@@ -20,8 +20,8 @@ const submitted = ref('')
         <RadioGroup default-value="ssd" class="fieldset-root fieldset-options">
           <Fieldset.Legend class="fieldset-legend">Storage type</Fieldset.Legend>
           <Field.Item v-for="type in storageTypes" :key="type.value" class="fieldset-option">
-            <Radio.Root :value="type.value" class="fieldset-radio">
-              <Radio.Indicator class="fieldset-radio-indicator" />
+            <Radio.Root :value="type.value" class="radio">
+              <Radio.Indicator class="radio-indicator" />
             </Radio.Root>
             <div class="fieldset-option-text">
               <Field.Label class="fieldset-option-label">{{ type.label }}</Field.Label>

@@ -41,16 +41,16 @@ function download() {
       <Dialog.Trigger class="button">Review terms</Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Backdrop class="dialog-backdrop" />
-        <Dialog.Popup class="dialog-popup scroll-area-dialog">
+        <Dialog.Popup class="dialog-popup dialog-scroll">
           <div class="dialog-header">
             <Dialog.Title class="dialog-title">Terms of service</Dialog.Title>
             <Dialog.Description class="dialog-description">
               Please read them before you continue.
             </Dialog.Description>
           </div>
-          <ScrollArea.Root class="scroll-area scroll-area-dialog-scroll">
+          <ScrollArea.Root class="scroll-area dialog-scroll-area scroll-area-dialog-scroll">
             <ScrollArea.Viewport
-              class="scroll-area-viewport scroll-area-dialog-viewport"
+              class="scroll-area-viewport dialog-scroll-viewport"
               aria-label="Terms"
             >
               <ScrollArea.Content class="scroll-area-prose">

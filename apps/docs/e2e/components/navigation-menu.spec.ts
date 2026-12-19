@@ -1,4 +1,4 @@
-import { expect, test, example } from '../fixtures'
+import { expect, test, example, exampleSection } from '../fixtures'
 import type { Page } from '@playwright/test'
 
 const popupLink = (page: Page, name: string | RegExp) =>
@@ -156,7 +156,7 @@ test.describe('Navigation Menu page', () => {
 
   test('examples show their template and the CSS they use', async ({ visit, press }) => {
     const page = await visit('/components/navigation-menu')
-    const demo = example(page, 'large-menus')
+    const demo = exampleSection(page, 'large-menus')
     await press(demo.getByRole('tab', { name: 'CSS' }))
     const css = demo.getByRole('tabpanel')
     await expect(css).toContainText('.navigation-menu-scroll-viewport {')

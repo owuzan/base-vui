@@ -43,12 +43,9 @@ const passwordId = useId()
       <div class="field">
         <label :for="passwordId" class="field-label">Confirm with your password</label>
         <PasswordField.Root :id="passwordId">
-          <PasswordField.Group class="csp-provider-password">
-            <PasswordField.Input
-              class="csp-provider-password-input"
-              autocomplete="current-password"
-            />
-            <PasswordField.Toggle class="csp-provider-password-toggle" aria-label="Show password">
+          <PasswordField.Group class="input-group">
+            <PasswordField.Input class="input-group-control" autocomplete="current-password" />
+            <PasswordField.Toggle class="input-group-action" aria-label="Show password">
               <PasswordField.ToggleIndicator match="off"
                 ><PhEyeSlash :size="18"
               /></PasswordField.ToggleIndicator>

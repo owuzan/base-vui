@@ -61,7 +61,7 @@ function markAllRead() {
     <Popover.Portal>
       <Popover.Positioner class="positioner" :side-offset="10">
         <Popover.Popup class="popup popover-popup popover-notifications">
-          <Popover.Arrow class="popover-arrow" />
+          <Popover.Arrow class="popup-arrow" />
           <div class="popover-header">
             <div>
               <Popover.Title class="popover-title">Notifications</Popover.Title>

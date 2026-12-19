@@ -25,11 +25,6 @@
   color: var(--text-color-kumo-inactive);
 }
 
-.fieldset-root[data-disabled] .input {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
 .fieldset-root[data-disabled] .field-label {
   color: var(--text-color-kumo-inactive);
 }
@@ -116,6 +111,10 @@
     box-shadow var(--duration);
 }
 
+.fieldset-option .radio {
+  margin-top: 2px;
+}
+
 .fieldset-option:has([data-checked]) {
   background: var(--color-kumo-tint);
   box-shadow: 0 0 0 1px var(--color-kumo-brand);
@@ -130,41 +129,6 @@
   font-size: var(--text-base);
   font-weight: 500;
   cursor: pointer;
-}
-
-.fieldset-radio {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 16px;
-  height: 16px;
-  margin-top: 2px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: var(--color-kumo-control);
-  box-shadow: 0 0 0 1px var(--color-kumo-line);
-  cursor: pointer;
-}
-
-.fieldset-radio:focus-visible {
-  outline: none;
-  box-shadow:
-    0 0 0 2px var(--color-kumo-base),
-    0 0 0 4px var(--color-kumo-brand);
-}
-
-.fieldset-radio[data-checked] {
-  background: var(--color-kumo-brand);
-  box-shadow: 0 0 0 1px var(--color-kumo-brand);
-}
-
-.fieldset-radio-indicator {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #fff;
 }
 
 .fieldset-dialog {

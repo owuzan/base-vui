@@ -46,10 +46,6 @@
   padding: 12px 16px 12px 12px;
 }
 
-.preview-card-popup[data-instant] {
-  transition: none;
-}
-
 .preview-card-heading {
   display: flex;
   align-items: center;
@@ -126,56 +122,6 @@
   height: 10px;
   border-radius: 999px;
   background: var(--color-kumo-info);
-}
-
-/* A rotated square whose two outer edges continue the popup's border. */
-.preview-card-arrow {
-  width: 10px;
-  height: 10px;
-}
-
-.preview-card-arrow::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border: 1px solid var(--color-kumo-line);
-  border-right-color: transparent;
-  border-bottom-color: transparent;
-  border-top-left-radius: 2px;
-  background: var(--color-kumo-base);
-  background-clip: padding-box;
-}
-
-.preview-card-arrow[data-side='bottom'] {
-  top: -5px;
-}
-
-.preview-card-arrow[data-side='bottom']::before {
-  rotate: 45deg;
-}
-
-.preview-card-arrow[data-side='top'] {
-  bottom: -5px;
-}
-
-.preview-card-arrow[data-side='top']::before {
-  rotate: 225deg;
-}
-
-.preview-card-arrow[data-side='left'] {
-  right: -5px;
-}
-
-.preview-card-arrow[data-side='left']::before {
-  rotate: 135deg;
-}
-
-.preview-card-arrow[data-side='right'] {
-  left: -5px;
-}
-
-.preview-card-arrow[data-side='right']::before {
-  rotate: -45deg;
 }
 
 /* Controlled */

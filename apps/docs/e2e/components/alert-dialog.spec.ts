@@ -1,4 +1,4 @@
-import { expect, test, example } from '../fixtures'
+import { expect, test, exampleSection } from '../fixtures'
 
 test.describe('Alert Dialog page', () => {
   test('server HTML has the page content and no portaled popups', async ({ request }) => {
@@ -153,7 +153,7 @@ test.describe('Alert Dialog page', () => {
 
   test('examples show their template and the CSS they use', async ({ visit, press }) => {
     const page = await visit('/components/alert-dialog')
-    const demo = example(page, 'detached-triggers')
+    const demo = exampleSection(page, 'detached-triggers')
     await press(demo.getByRole('tab', { name: 'CSS' }))
     const css = demo.getByRole('tabpanel')
     await expect(css).toContainText('.alert-dialog-key-list {')

@@ -54,7 +54,7 @@ const releases = [
               Changes shipped in the last three months.
             </Dialog.Description>
           </div>
-          <ScrollArea.Root class="scroll-area">
+          <ScrollArea.Root class="scroll-area dialog-scroll-area">
             <ScrollArea.Viewport
               class="scroll-area-viewport dialog-scroll-viewport"
               aria-label="Release notes"

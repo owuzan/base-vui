@@ -65,7 +65,7 @@ function publish() {
                   </Tooltip.Trigger>
                   <Tooltip.Portal>
                     <Tooltip.Positioner class="positioner" :side-offset="6">
-                      <Tooltip.Popup class="toggle-tooltip">{{ option.label }}</Tooltip.Popup>
+                      <Tooltip.Popup class="tooltip-popup">{{ option.label }}</Tooltip.Popup>
                     </Tooltip.Positioner>
                   </Tooltip.Portal>
                 </Tooltip.Root>

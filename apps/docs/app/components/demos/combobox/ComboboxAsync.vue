@@ -81,9 +81,9 @@ async function onQueryChange(value: string, details: ComboboxChangeEventDetails)
   >
     <div class="combobox-field">
       <Combobox.Label class="field-label">Package</Combobox.Label>
-      <Combobox.InputGroup class="combobox-input-group">
-        <Combobox.Input class="combobox-input" placeholder="Search the registry" />
-        <Combobox.Clear class="combobox-action" aria-label="Clear package">
+      <Combobox.InputGroup class="input-group">
+        <Combobox.Input class="input-group-control" placeholder="Search the registry" />
+        <Combobox.Clear class="input-group-action" aria-label="Clear package">
           <PhX :size="14" />
         </Combobox.Clear>
       </Combobox.InputGroup>

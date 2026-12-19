@@ -48,7 +48,7 @@ const pageCard = PreviewCard.createHandle<Page>()
     <PreviewCard.Portal>
       <PreviewCard.Positioner class="positioner" :side-offset="8">
         <PreviewCard.Popup class="popup preview-card-popup">
-          <PreviewCard.Arrow class="preview-card-arrow" />
+          <PreviewCard.Arrow class="popup-arrow" />
           <div class="preview-card-page-thumb" aria-hidden="true">
             <span />
             <span />

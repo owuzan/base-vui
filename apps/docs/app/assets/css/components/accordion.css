@@ -126,26 +126,3 @@
   justify-self: stretch;
   color: var(--text-color-kumo-default);
 }
-
-.dialog-popup.accordion-dialog-popup {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-.accordion-dialog-scroll {
-  min-height: 0;
-  flex: 1;
-}
-
-.accordion-dialog-viewport {
-  max-height: min(60dvh, 360px);
-}
-
-.accordion-dialog-content {
-  padding: 16px 20px 20px;
-}
-
-.accordion-dialog-content .accordion {
-  width: 100%;
-}

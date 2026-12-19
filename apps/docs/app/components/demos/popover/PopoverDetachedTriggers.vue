@@ -61,7 +61,7 @@ const memberCard = Popover.createHandle<Member>()
     <Popover.Portal>
       <Popover.Positioner class="positioner" :side-offset="10">
         <Popover.Popup class="popup popover-popup">
-          <Popover.Arrow class="popover-arrow" />
+          <Popover.Arrow class="popup-arrow" />
           <div class="popover-profile">
             <span class="popover-avatar" data-size="lg" aria-hidden="true">
               {{ payload?.initials }}
