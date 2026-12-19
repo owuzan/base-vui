@@ -1,5 +1,8 @@
 import { readFile } from 'node:fs/promises'
 import { extname } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import postcss, { type AtRule, type Rule } from 'postcss'
+import { format } from 'prettier'
 import { createHighlighter, type Highlighter } from 'shiki'
 import type { Plugin } from 'vite'
 
@@ -21,6 +24,46 @@ export async function highlight(code: string, lang: string) {
   return shiki.codeToHtml(code, { lang, themes: THEMES, defaultColor: false })
 }
 
+const STYLESHEETS = ['ui.css', 'docs.css'].map((name) =>
+  fileURLToPath(new URL(`app/assets/css/${name}`, import.meta.url)),
+)
+const CLASS_ATTR = /\bclass="([^"]+)"/g
+const VARIANT_ATTR = /\[(data-(?:variant|size|shape))='([^']+)'\]/g
+
+/**
+ * The rules from the site stylesheets that style a demo: every selector must only use classes
+ * the demo renders, and variant attributes such as `[data-variant='primary']` it sets.
+ */
+async function demoStyles(source: string) {
+  const classes = new Set(
+    [...source.matchAll(CLASS_ATTR)].flatMap(([, list]) => list!.split(/\s+/)),
+  )
+  const matches = (selector: string) => {
+    if (selector.includes(':root')) return false
+    const used = [...selector.matchAll(/\.([\w-]+)/g)].map(([, name]) => name!)
+    if (!used.length || !used.every((name) => classes.has(name))) return false
+    return [...selector.matchAll(VARIANT_ATTR)].every(([, attr, value]) =>
+      source.includes(`${attr}="${value}"`),
+    )
+  }
+  const out = postcss.root()
+  for (const file of STYLESHEETS) {
+    const sheet = postcss.parse(await readFile(file, 'utf8'))
+    sheet.walkRules((rule: Rule) => {
+      const selectors = rule.selectors.filter(matches)
+      if (!selectors.length) return
+      const copy = rule.clone({ selectors })
+      const media = rule.parent?.type === 'atrule' ? (rule.parent as AtRule) : undefined
+      if (!media) return void out.append(copy)
+      const last = out.last
+      if (last?.type === 'atrule' && last.params === media.params) last.append(copy)
+      else out.append(media.clone({ nodes: [copy] }))
+    })
+  }
+  out.walkComments((comment) => void comment.remove())
+  return out.nodes.length ? format(out.toString(), { parser: 'css', singleQuote: true }) : ''
+}
+
 const FENCE = /^```(\w+)\s+([\w-]+)\n([\s\S]*?)^```$/gm
 
 async function highlightSnippets(source: string) {
@@ -36,6 +79,7 @@ async function highlightSnippets(source: string) {
  * `import x from './Demo.vue?highlight'` gives `{ code, lang, html }` for the file, and
  * `import s from './page.md?highlight'` gives one entry per fenced block named after its language
  * (```` ```ts usage ````). Highlighting runs at build time, so Shiki never reaches the browser.
+ * Vue files also get `css`: the site styles their template uses.
  */
 export function highlightPlugin(): Plugin {
   return {
@@ -55,7 +99,13 @@ export function highlightPlugin(): Plugin {
       if (ext === 'md') return `export default ${JSON.stringify(await highlightSnippets(source))}`
       const code = source.trimEnd()
       const html = await highlight(code, ext)
-      return `export default ${JSON.stringify({ code, lang: ext, html })}`
+      const snippet: Record<string, unknown> = { code, lang: ext, html }
+      if (ext === 'vue') {
+        for (const sheet of STYLESHEETS) this.addWatchFile(sheet)
+        const css = (await demoStyles(source)).trimEnd()
+        if (css) snippet.css = { code: css, lang: 'css', html: await highlight(css, 'css') }
+      }
+      return `export default ${JSON.stringify(snippet)}`
     },
   }
 }

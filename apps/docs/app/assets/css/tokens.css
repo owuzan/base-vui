@@ -52,8 +52,9 @@
   --text-color-kumo-default: light-dark(oklch(21% 0.006 285.885), oklch(97% 0 0));
   --text-color-kumo-inverse: light-dark(oklch(97% 0 0), oklch(20.5% 0 0));
   --text-color-kumo-strong: light-dark(oklch(14.5% 0 0), oklch(98.5% 0 0));
-  --text-color-kumo-subtle: light-dark(oklch(55.6% 0 0), oklch(70.8% 0 0));
+  --text-color-kumo-subtle: light-dark(oklch(52% 0 0), oklch(70.8% 0 0));
   --text-color-kumo-inactive: light-dark(oklch(87% 0 0), oklch(43.9% 0 0));
+  --text-color-kumo-pending: light-dark(oklch(63% 0 0), oklch(53% 0 0));
   --text-color-kumo-placeholder: light-dark(oklch(70.8% 0 0), oklch(55.6% 0 0));
   --text-color-kumo-link: light-dark(oklch(42.4% 0.199 265.638), oklch(70.7% 0.165 254.624));
   --text-color-kumo-info: light-dark(oklch(42.4% 0.199 265.638), oklch(70.7% 0.165 254.624));

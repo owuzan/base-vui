@@ -1,7 +1,7 @@
 import { site } from './app/site'
+import { themeScript } from './app/utils/theme'
+import { componentApiPlugin } from './api/plugin'
 import { highlightPlugin } from './highlight'
-
-const themeScript = `(()=>{try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.mode=t}catch(e){document.documentElement.dataset.mode='dark'}})()`
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-01',
@@ -28,7 +28,7 @@ export default defineNuxtConfig({
       script: [{ innerHTML: themeScript, tagPosition: 'head' }],
     },
   },
-  vite: { plugins: [highlightPlugin()] },
+  vite: { plugins: [highlightPlugin(), componentApiPlugin()] },
   nitro: {
     // `nuxt generate` prerenders every page reachable from these routes into `.output/public`,
     // a static site Cloudflare Pages serves for free.

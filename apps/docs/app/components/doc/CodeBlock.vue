@@ -23,7 +23,7 @@ onBeforeUnmount(() => clearTimeout(timer))
 </script>
 
 <template>
-  <div class="code-block">
+  <div class="code-block" data-pagefind-ignore>
     <div class="code-block-scroll" v-html="snippet.html" />
     <button
       type="button"

@@ -16,7 +16,7 @@ import selectPlaceholder from '~/components/demos/select/SelectPlaceholder.vue?h
 import snippets from '~/snippets/select.md?highlight'
 import install from '~/snippets/install.md?highlight'
 import { site } from '~/site'
-import { selectApi } from '~/utils/select-api'
+import selectApi from 'virtual:component-api/select'
 
 const description = 'Choose one or more values from a list of options, opened from a button.'
 
@@ -135,11 +135,7 @@ const toc = [
       <div class="prose">
         <DocHeading id="api-reference">API reference</DocHeading>
       </div>
-      <div v-for="part in selectApi" :id="part.id" :key="part.id" class="props-part">
-        <h3 class="props-part-title">{{ part.name }}</h3>
-        <p class="props-part-description">{{ part.description }}</p>
-        <PropsTable :rows="part.rows" :caption="`Select.${part.name} props`" />
-      </div>
+      <ApiReference namespace="Select" :parts="selectApi" />
     </section>
   </DocPage>
 </template>

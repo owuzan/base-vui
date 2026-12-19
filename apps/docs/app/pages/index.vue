@@ -102,7 +102,10 @@ const principles = [
           <NuxtLink v-if="item.to" :to="item.to" class="home-component">
             {{ item.label }}
           </NuxtLink>
-          <span v-else class="home-component" data-pending>{{ item.label }}</span>
+          <span v-else class="home-component" role="link" aria-disabled="true" data-pending>
+            {{ item.label }}
+            <span class="badge-soon">Soon</span>
+          </span>
         </li>
       </ul>
     </section>

@@ -5,7 +5,7 @@ defineProps<{ title: string; description: string; toc: TocItem[] }>()
 </script>
 
 <template>
-  <article class="doc">
+  <article class="doc" data-pagefind-body>
     <header class="doc-header">
       <div class="doc-header-inner">
         <div class="doc-title-row">
@@ -19,7 +19,7 @@ defineProps<{ title: string; description: string; toc: TocItem[] }>()
       <div class="doc-content">
         <slot />
       </div>
-      <aside class="doc-aside">
+      <aside class="doc-aside" data-pagefind-ignore>
         <DocToc :items="toc" />
       </aside>
     </div>

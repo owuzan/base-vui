@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PhGithubLogo, PhMagnifyingGlass } from '@phosphor-icons/vue'
+import { PhGithubLogo } from '@phosphor-icons/vue'
 import { site } from '~/site'
 
 defineProps<{ withNav?: boolean }>()
@@ -13,11 +13,7 @@ defineProps<{ withNav?: boolean }>()
       <span class="badge site-header-version">preview</span>
     </div>
     <div class="site-header-end">
-      <button type="button" class="site-search" aria-label="Search documentation" disabled>
-        <PhMagnifyingGlass :size="16" />
-        <span class="site-search-label">Search docs</span>
-        <kbd class="kbd">⌘K</kbd>
-      </button>
+      <SearchDialog />
       <a
         :href="site.github"
         class="button"

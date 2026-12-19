@@ -1,27 +1,22 @@
 <script setup lang="ts">
-export interface PropRow {
-  name: string
-  type: string
-  default?: string
-  description: string
-}
+import type { ApiEvent, ApiProp } from '~/types/api'
 
-defineProps<{ rows: PropRow[]; caption: string }>()
+defineProps<{ rows: (ApiProp | ApiEvent)[]; caption: string; kind?: 'prop' | 'event' }>()
 </script>
 
 <template>
   <div class="props-table">
     <table>
-      <caption class="sr-only">
+      <caption class="sr-only" data-pagefind-ignore>
         {{
           caption
         }}
       </caption>
-      <thead>
+      <thead data-pagefind-ignore>
         <tr>
-          <th scope="col">Prop</th>
-          <th scope="col">Type</th>
-          <th scope="col">Default</th>
+          <th scope="col" data-col="name">{{ kind === 'event' ? 'Event' : 'Prop' }}</th>
+          <th scope="col" data-col="type">{{ kind === 'event' ? 'Payload' : 'Type' }}</th>
+          <th v-if="kind !== 'event'" scope="col" data-col="default">Default</th>
           <th scope="col">Description</th>
         </tr>
       </thead>
@@ -33,11 +28,13 @@ defineProps<{ rows: PropRow[]; caption: string }>()
           <td>
             <code class="props-type">{{ row.type }}</code>
           </td>
-          <td>
-            <code v-if="row.default" class="props-default">{{ row.default }}</code>
-            <span v-else class="props-empty">-</span>
+          <td v-if="kind !== 'event'">
+            <code v-if="'default' in row && row.default" class="props-default">{{
+              row.default
+            }}</code>
+            <span v-else class="props-empty" aria-label="No default">-</span>
           </td>
-          <td class="props-description">{{ row.description }}</td>
+          <td class="props-description"><InlineMarkdown :text="row.description" /></td>
         </tr>
       </tbody>
     </table>
