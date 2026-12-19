@@ -131,10 +131,6 @@ html[data-base-ui-scroll-locked] .back-to-top {
 ```
 
 ```css z-index
-#__nuxt {
-  isolation: isolate;
-}
-
 /* Dialogs, drawers and their backdrops */
 .dialog-backdrop,
 .dialog-popup {

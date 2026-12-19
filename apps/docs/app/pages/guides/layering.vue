@@ -282,7 +282,10 @@ const modalDefaults = [
         break the order: the toast viewport and any popup with <code>keep-mounted</code> sit before
         layers opened later, so give them a higher value.
       </p>
-      <p>This site isolates the app root and uses three values:</p>
+      <p>
+        With the app root isolated as shown under Portals, three values are enough. This site uses
+        them for its dialogs, positioners and toasts:
+      </p>
       <CodeBlock :snippet="snippets['z-index']!" />
       <div class="callout">
         <p class="callout-title">Third-party overlays</p>

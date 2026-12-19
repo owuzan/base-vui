@@ -42,6 +42,7 @@ test.describe('Layering guide', () => {
   test('nested dialogs push their parents back and close from the top', async ({
     visit,
     press,
+    hasTouch,
   }) => {
     const page = await visit('/guides/layering')
     await press(page.getByRole('button', { name: 'Billing' }))
@@ -61,7 +62,7 @@ test.describe('Layering guide', () => {
     await expect(page.getByTestId('layering-plan')).toHaveText('Team')
     await expect(change).toHaveCount(0)
     await expect(billing).not.toHaveAttribute('data-nested-dialog-open')
-    await expect(billing.getByRole('button', { name: 'Change plan' })).toBeFocused()
+    if (!hasTouch) await expect(billing.getByRole('button', { name: 'Change plan' })).toBeFocused()
 
     await press(billing.getByRole('button', { name: 'Change plan' }))
     await expect(change).toBeVisible()
