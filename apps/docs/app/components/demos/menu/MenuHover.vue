@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Menu } from 'base-vui'
+import { Menu, ScrollArea } from 'base-vui'
 import {
   PhArrowSquareOut,
   PhBookOpenText,
@@ -24,18 +24,25 @@ const links = [
     <Menu.Portal>
       <Menu.Positioner class="positioner" align="start" :side-offset="6">
         <Menu.Popup class="popup menu-popup">
-          <Menu.LinkItem
-            v-for="link in links"
-            :key="link.href"
-            :href="link.href"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="popup-item menu-item"
-          >
-            <component :is="link.icon" :size="16" class="menu-item-icon" />
-            {{ link.label }}
-            <PhArrowSquareOut :size="14" class="menu-item-end" />
-          </Menu.LinkItem>
+          <ScrollArea.Root class="popup-scroll">
+            <ScrollArea.Viewport class="popup-viewport">
+              <Menu.LinkItem
+                v-for="link in links"
+                :key="link.href"
+                :href="link.href"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="popup-item menu-item"
+              >
+                <component :is="link.icon" :size="16" class="menu-item-icon" />
+                {{ link.label }}
+                <PhArrowSquareOut :size="14" class="menu-item-end" />
+              </Menu.LinkItem>
+            </ScrollArea.Viewport>
+            <ScrollArea.Scrollbar class="scrollbar">
+              <ScrollArea.Thumb class="scrollbar-thumb" />
+            </ScrollArea.Scrollbar>
+          </ScrollArea.Root>
         </Menu.Popup>
       </Menu.Positioner>
     </Menu.Portal>

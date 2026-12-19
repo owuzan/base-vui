@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ContextMenu, Dialog, Menu } from 'base-vui'
+import { ContextMenu, Dialog, Menu, ScrollArea } from 'base-vui'
 import {
   PhArrowSquareOut,
   PhCopy,
@@ -59,24 +59,31 @@ function remove() {
           <Menu.Portal>
             <Menu.Positioner class="positioner" align="end" :side-offset="4">
               <Menu.Popup class="popup context-menu-popup">
-                <Menu.Item
-                  v-for="action in actions"
-                  :key="action.label"
-                  class="popup-item context-menu-item"
-                  @click="lastAction = `${action.label} ${file.name}`"
-                >
-                  <component :is="action.icon" :size="16" class="context-menu-item-icon" />
-                  {{ action.label }}
-                </Menu.Item>
-                <Menu.Separator class="popup-separator" />
-                <Menu.Item
-                  class="popup-item context-menu-item"
-                  data-variant="danger"
-                  @click="askToDelete(file.name)"
-                >
-                  <PhTrash :size="16" class="context-menu-item-icon" />
-                  Delete…
-                </Menu.Item>
+                <ScrollArea.Root class="popup-scroll">
+                  <ScrollArea.Viewport class="popup-viewport">
+                    <Menu.Item
+                      v-for="action in actions"
+                      :key="action.label"
+                      class="popup-item context-menu-item"
+                      @click="lastAction = `${action.label} ${file.name}`"
+                    >
+                      <component :is="action.icon" :size="16" class="context-menu-item-icon" />
+                      {{ action.label }}
+                    </Menu.Item>
+                    <Menu.Separator class="popup-separator" />
+                    <Menu.Item
+                      class="popup-item context-menu-item"
+                      data-variant="danger"
+                      @click="askToDelete(file.name)"
+                    >
+                      <PhTrash :size="16" class="context-menu-item-icon" />
+                      Delete…
+                    </Menu.Item>
+                  </ScrollArea.Viewport>
+                  <ScrollArea.Scrollbar class="scrollbar">
+                    <ScrollArea.Thumb class="scrollbar-thumb" />
+                  </ScrollArea.Scrollbar>
+                </ScrollArea.Root>
               </Menu.Popup>
             </Menu.Positioner>
           </Menu.Portal>
@@ -85,24 +92,31 @@ function remove() {
       <ContextMenu.Portal>
         <ContextMenu.Positioner class="positioner">
           <ContextMenu.Popup class="popup context-menu-popup">
-            <ContextMenu.Item
-              v-for="action in actions"
-              :key="action.label"
-              class="popup-item context-menu-item"
-              @click="lastAction = `${action.label} ${file.name}`"
-            >
-              <component :is="action.icon" :size="16" class="context-menu-item-icon" />
-              {{ action.label }}
-            </ContextMenu.Item>
-            <ContextMenu.Separator class="popup-separator" />
-            <ContextMenu.Item
-              class="popup-item context-menu-item"
-              data-variant="danger"
-              @click="askToDelete(file.name)"
-            >
-              <PhTrash :size="16" class="context-menu-item-icon" />
-              Delete…
-            </ContextMenu.Item>
+            <ScrollArea.Root class="popup-scroll">
+              <ScrollArea.Viewport class="popup-viewport">
+                <ContextMenu.Item
+                  v-for="action in actions"
+                  :key="action.label"
+                  class="popup-item context-menu-item"
+                  @click="lastAction = `${action.label} ${file.name}`"
+                >
+                  <component :is="action.icon" :size="16" class="context-menu-item-icon" />
+                  {{ action.label }}
+                </ContextMenu.Item>
+                <ContextMenu.Separator class="popup-separator" />
+                <ContextMenu.Item
+                  class="popup-item context-menu-item"
+                  data-variant="danger"
+                  @click="askToDelete(file.name)"
+                >
+                  <PhTrash :size="16" class="context-menu-item-icon" />
+                  Delete…
+                </ContextMenu.Item>
+              </ScrollArea.Viewport>
+              <ScrollArea.Scrollbar class="scrollbar">
+                <ScrollArea.Thumb class="scrollbar-thumb" />
+              </ScrollArea.Scrollbar>
+            </ScrollArea.Root>
           </ContextMenu.Popup>
         </ContextMenu.Positioner>
       </ContextMenu.Portal>

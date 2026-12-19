@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Menu } from 'base-vui'
+import { Menu, ScrollArea } from 'base-vui'
 import { PhDotsThree, PhDownloadSimple, PhPencilSimple, PhTrash } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 
@@ -46,23 +46,30 @@ function act(action: string, payload: unknown) {
     <Menu.Portal>
       <Menu.Positioner class="positioner" align="end" :side-offset="4">
         <Menu.Popup class="popup menu-popup">
-          <Menu.Item class="popup-item menu-item" @click="act('Rename', payload)">
-            <PhPencilSimple :size="16" class="menu-item-icon" />
-            Rename
-          </Menu.Item>
-          <Menu.Item class="popup-item menu-item" @click="act('Download', payload)">
-            <PhDownloadSimple :size="16" class="menu-item-icon" />
-            Download
-          </Menu.Item>
-          <Menu.Separator class="popup-separator" />
-          <Menu.Item
-            class="popup-item menu-item"
-            data-variant="danger"
-            @click="act('Delete', payload)"
-          >
-            <PhTrash :size="16" class="menu-item-icon" />
-            Delete
-          </Menu.Item>
+          <ScrollArea.Root class="popup-scroll">
+            <ScrollArea.Viewport class="popup-viewport">
+              <Menu.Item class="popup-item menu-item" @click="act('Rename', payload)">
+                <PhPencilSimple :size="16" class="menu-item-icon" />
+                Rename
+              </Menu.Item>
+              <Menu.Item class="popup-item menu-item" @click="act('Download', payload)">
+                <PhDownloadSimple :size="16" class="menu-item-icon" />
+                Download
+              </Menu.Item>
+              <Menu.Separator class="popup-separator" />
+              <Menu.Item
+                class="popup-item menu-item"
+                data-variant="danger"
+                @click="act('Delete', payload)"
+              >
+                <PhTrash :size="16" class="menu-item-icon" />
+                Delete
+              </Menu.Item>
+            </ScrollArea.Viewport>
+            <ScrollArea.Scrollbar class="scrollbar">
+              <ScrollArea.Thumb class="scrollbar-thumb" />
+            </ScrollArea.Scrollbar>
+          </ScrollArea.Root>
         </Menu.Popup>
       </Menu.Positioner>
     </Menu.Portal>

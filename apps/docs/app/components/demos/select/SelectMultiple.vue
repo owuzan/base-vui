@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Select } from 'base-vui'
+import { ScrollArea, Select } from 'base-vui'
 import { PhCaretUpDown, PhCheck } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 
@@ -18,14 +18,21 @@ const selected = ref<string[]>(['TypeScript'])
     <Select.Portal>
       <Select.Positioner class="positioner">
         <Select.Popup class="popup select-popup">
-          <Select.List class="select-list">
-            <Select.Item v-for="item in languages" :key="item" :value="item" class="popup-item">
-              <Select.ItemText>{{ item }}</Select.ItemText>
-              <Select.ItemIndicator class="popup-item-indicator">
-                <PhCheck :size="16" />
-              </Select.ItemIndicator>
-            </Select.Item>
-          </Select.List>
+          <ScrollArea.Root class="popup-scroll">
+            <Select.List as-child>
+              <ScrollArea.Viewport class="popup-viewport">
+                <Select.Item v-for="item in languages" :key="item" :value="item" class="popup-item">
+                  <Select.ItemText>{{ item }}</Select.ItemText>
+                  <Select.ItemIndicator class="popup-item-indicator">
+                    <PhCheck :size="16" />
+                  </Select.ItemIndicator>
+                </Select.Item>
+              </ScrollArea.Viewport>
+            </Select.List>
+            <ScrollArea.Scrollbar class="scrollbar">
+              <ScrollArea.Thumb class="scrollbar-thumb" />
+            </ScrollArea.Scrollbar>
+          </ScrollArea.Root>
         </Select.Popup>
       </Select.Positioner>
     </Select.Portal>

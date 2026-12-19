@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Autocomplete } from 'base-vui'
+import { Autocomplete, ScrollArea } from 'base-vui'
 import { PhMagnifyingGlass, PhSpinnerGap, PhX } from '@phosphor-icons/vue'
 import { computed, onWatcherCleanup, ref, shallowRef, watch } from 'vue'
 
@@ -86,12 +86,19 @@ const status = computed(() => {
             <PhSpinnerGap v-if="loading" :size="14" class="autocomplete-spinner" />
             {{ status }}
           </Autocomplete.Status>
-          <Autocomplete.List v-slot="{ item }" class="autocomplete-list">
-            <Autocomplete.Item :value="item" class="popup-item">
-              {{ item.title }}
-              <span class="autocomplete-item-meta">{{ item.year }}</span>
-            </Autocomplete.Item>
-          </Autocomplete.List>
+          <ScrollArea.Root class="scroll-area autocomplete-scroll">
+            <ScrollArea.Viewport class="scroll-area-viewport autocomplete-viewport">
+              <Autocomplete.List v-slot="{ item }" class="autocomplete-list">
+                <Autocomplete.Item :value="item" class="popup-item">
+                  {{ item.title }}
+                  <span class="autocomplete-item-meta">{{ item.year }}</span>
+                </Autocomplete.Item>
+              </Autocomplete.List>
+            </ScrollArea.Viewport>
+            <ScrollArea.Scrollbar orientation="vertical" class="scrollbar">
+              <ScrollArea.Thumb class="scrollbar-thumb" />
+            </ScrollArea.Scrollbar>
+          </ScrollArea.Root>
         </Autocomplete.Popup>
       </Autocomplete.Positioner>
     </Autocomplete.Portal>

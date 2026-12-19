@@ -239,6 +239,37 @@
   background: var(--color-kumo-hairline);
 }
 
+/* Popup lists scroll inside a ScrollArea. The viewport takes over the popup's padding so items
+   scroll up to its edge, and shrinks to fit when the popup holds more than the list. */
+
+.popup:has(> .popup-scroll) {
+  display: flex;
+  flex-direction: column;
+  max-height: var(--available-height);
+  padding-block: 0;
+}
+
+.popup-scroll {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-radius: inherit;
+}
+
+.popup-viewport {
+  min-height: 0;
+  max-height: min(var(--popup-max-height, 100dvh), var(--available-height));
+  padding-block: 6px;
+  border-radius: inherit;
+  outline: none;
+  overscroll-behavior: contain;
+  scroll-padding-block: 6px;
+}
+
+.popup-scroll .scrollbar[data-orientation='vertical'] {
+  margin-block: 4px;
+}
+
 /* Thin overlay scrollbars for ScrollArea, shown while the area is hovered or scrolling. */
 
 .scroll-area {

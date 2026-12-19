@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Menu, Menubar, Switch } from 'base-vui'
+import { Menu, Menubar, ScrollArea, Switch } from 'base-vui'
 import { ref } from 'vue'
 
 const locked = ref(false)
@@ -18,9 +18,16 @@ const menus = [
         <Menu.Portal>
           <Menu.Positioner class="positioner" :side-offset="6">
             <Menu.Popup class="popup menubar-popup">
-              <Menu.Item v-for="item in menu.items" :key="item" class="popup-item menubar-item">
-                {{ item }}
-              </Menu.Item>
+              <ScrollArea.Root class="popup-scroll">
+                <ScrollArea.Viewport class="popup-viewport">
+                  <Menu.Item v-for="item in menu.items" :key="item" class="popup-item menubar-item">
+                    {{ item }}
+                  </Menu.Item>
+                </ScrollArea.Viewport>
+                <ScrollArea.Scrollbar class="scrollbar">
+                  <ScrollArea.Thumb class="scrollbar-thumb" />
+                </ScrollArea.Scrollbar>
+              </ScrollArea.Root>
             </Menu.Popup>
           </Menu.Positioner>
         </Menu.Portal>

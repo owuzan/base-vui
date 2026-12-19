@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Select } from 'base-vui'
+import { ScrollArea, Select } from 'base-vui'
 import { PhCaretUpDown, PhCheck } from '@phosphor-icons/vue'
 
 const groups = [
@@ -18,26 +18,35 @@ const outOfStock = ['Banana', 'Leek']
     <Select.Portal>
       <Select.Positioner class="positioner">
         <Select.Popup class="popup select-popup">
-          <Select.List class="select-list">
-            <template v-for="(group, index) in groups" :key="group.label">
-              <Select.Separator v-if="index > 0" class="popup-separator" />
-              <Select.Group>
-                <Select.GroupLabel class="popup-group-label">{{ group.label }}</Select.GroupLabel>
-                <Select.Item
-                  v-for="item in group.items"
-                  :key="item"
-                  :value="item"
-                  :disabled="outOfStock.includes(item)"
-                  class="popup-item"
-                >
-                  <Select.ItemText>{{ item }}</Select.ItemText>
-                  <Select.ItemIndicator class="popup-item-indicator">
-                    <PhCheck :size="16" />
-                  </Select.ItemIndicator>
-                </Select.Item>
-              </Select.Group>
-            </template>
-          </Select.List>
+          <ScrollArea.Root class="popup-scroll">
+            <Select.List as-child>
+              <ScrollArea.Viewport class="popup-viewport">
+                <template v-for="(group, index) in groups" :key="group.label">
+                  <Select.Separator v-if="index > 0" class="popup-separator" />
+                  <Select.Group>
+                    <Select.GroupLabel class="popup-group-label">{{
+                      group.label
+                    }}</Select.GroupLabel>
+                    <Select.Item
+                      v-for="item in group.items"
+                      :key="item"
+                      :value="item"
+                      :disabled="outOfStock.includes(item)"
+                      class="popup-item"
+                    >
+                      <Select.ItemText>{{ item }}</Select.ItemText>
+                      <Select.ItemIndicator class="popup-item-indicator">
+                        <PhCheck :size="16" />
+                      </Select.ItemIndicator>
+                    </Select.Item>
+                  </Select.Group>
+                </template>
+              </ScrollArea.Viewport>
+            </Select.List>
+            <ScrollArea.Scrollbar class="scrollbar">
+              <ScrollArea.Thumb class="scrollbar-thumb" />
+            </ScrollArea.Scrollbar>
+          </ScrollArea.Root>
         </Select.Popup>
       </Select.Positioner>
     </Select.Portal>

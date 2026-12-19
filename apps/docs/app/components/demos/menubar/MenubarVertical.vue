@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Menu, Menubar } from 'base-vui'
+import { Menu, Menubar, ScrollArea } from 'base-vui'
 import { PhCaretRight, PhCreditCard, PhFolderSimple, PhUsers } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 
@@ -26,14 +26,21 @@ const lastCommand = ref('none')
       <Menu.Portal>
         <Menu.Positioner class="positioner" :side-offset="8" :align-offset="-4">
           <Menu.Popup class="popup menubar-popup">
-            <Menu.Item
-              v-for="item in section.items"
-              :key="item"
-              class="popup-item menubar-item"
-              @click="lastCommand = item"
-            >
-              {{ item }}
-            </Menu.Item>
+            <ScrollArea.Root class="popup-scroll">
+              <ScrollArea.Viewport class="popup-viewport">
+                <Menu.Item
+                  v-for="item in section.items"
+                  :key="item"
+                  class="popup-item menubar-item"
+                  @click="lastCommand = item"
+                >
+                  {{ item }}
+                </Menu.Item>
+              </ScrollArea.Viewport>
+              <ScrollArea.Scrollbar class="scrollbar">
+                <ScrollArea.Thumb class="scrollbar-thumb" />
+              </ScrollArea.Scrollbar>
+            </ScrollArea.Root>
           </Menu.Popup>
         </Menu.Positioner>
       </Menu.Portal>

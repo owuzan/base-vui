@@ -49,8 +49,29 @@ test.describe('Select page', () => {
     const dialog = page.getByRole('dialog', { name: 'Invite teammate' })
     await dialog.getByRole('combobox', { name: 'Role' }).click()
     await expect(positioner).toHaveAttribute('data-side', 'none')
-    const list = page.locator('.select-list')
+    const list = page.getByRole('listbox')
     await expect(page.getByRole('option', { name: 'Admin' })).toBeInViewport({ ratio: 1 })
     expect(await list.evaluate((el) => el.scrollHeight - el.clientHeight)).toBe(0)
+  })
+
+  test('the list scrolls inside a ScrollArea and keeps the highlighted item in view', async ({
+    visit,
+  }) => {
+    const page = await visit('/components/select')
+    await page.setViewportSize({ width: 1280, height: 150 })
+    const trigger = page.getByRole('combobox', { name: 'Fruit' })
+    await trigger.scrollIntoViewIfNeeded()
+    await trigger.focus()
+    await page.keyboard.press('ArrowDown')
+    const list = page.getByRole('listbox')
+    await expect(list).toHaveAttribute('data-has-overflow-y', '')
+    await page.keyboard.press('End')
+    await expect(page.getByRole('option', { name: 'Mango' })).toBeFocused()
+    await expect.poll(() => list.evaluate((el) => el.scrollTop)).toBeGreaterThan(0)
+    const [item, viewport] = await Promise.all([
+      page.getByRole('option', { name: 'Mango' }).boundingBox(),
+      list.boundingBox(),
+    ])
+    expect(item!.y + item!.height).toBeLessThanOrEqual(viewport!.y + viewport!.height + 2)
   })
 })

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Autocomplete } from 'base-vui'
+import { Autocomplete, ScrollArea } from 'base-vui'
 
 const languages = [
   'JavaScript',
@@ -24,9 +24,16 @@ const languages = [
     <Autocomplete.Portal>
       <Autocomplete.Positioner class="positioner" :side-offset="6">
         <Autocomplete.Popup class="popup autocomplete-popup">
-          <Autocomplete.List v-slot="{ item }" class="autocomplete-list">
-            <Autocomplete.Item :value="item" class="popup-item">{{ item }}</Autocomplete.Item>
-          </Autocomplete.List>
+          <ScrollArea.Root class="scroll-area autocomplete-scroll">
+            <ScrollArea.Viewport class="scroll-area-viewport autocomplete-viewport">
+              <Autocomplete.List v-slot="{ item }" class="autocomplete-list">
+                <Autocomplete.Item :value="item" class="popup-item">{{ item }}</Autocomplete.Item>
+              </Autocomplete.List>
+            </ScrollArea.Viewport>
+            <ScrollArea.Scrollbar orientation="vertical" class="scrollbar">
+              <ScrollArea.Thumb class="scrollbar-thumb" />
+            </ScrollArea.Scrollbar>
+          </ScrollArea.Root>
         </Autocomplete.Popup>
       </Autocomplete.Positioner>
     </Autocomplete.Portal>

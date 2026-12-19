@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ContextMenu, Switch, type ContextMenuOpenChangeDetails } from 'base-vui'
+import { ContextMenu, ScrollArea, Switch, type ContextMenuOpenChangeDetails } from 'base-vui'
 import { PhClipboardText, PhCopy, PhScissors } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 
@@ -29,21 +29,28 @@ function onOpenChange(_open: boolean, details: ContextMenuOpenChangeDetails) {
     <ContextMenu.Portal>
       <ContextMenu.Positioner class="positioner">
         <ContextMenu.Popup class="popup context-menu-popup">
-          <ContextMenu.Item class="popup-item context-menu-item">
-            <PhScissors :size="16" class="context-menu-item-icon" />
-            Cut
-            <span class="context-menu-shortcut">⌘X</span>
-          </ContextMenu.Item>
-          <ContextMenu.Item class="popup-item context-menu-item">
-            <PhCopy :size="16" class="context-menu-item-icon" />
-            Copy
-            <span class="context-menu-shortcut">⌘C</span>
-          </ContextMenu.Item>
-          <ContextMenu.Item class="popup-item context-menu-item" disabled>
-            <PhClipboardText :size="16" class="context-menu-item-icon" />
-            Paste
-            <span class="context-menu-shortcut">⌘V</span>
-          </ContextMenu.Item>
+          <ScrollArea.Root class="popup-scroll">
+            <ScrollArea.Viewport class="popup-viewport">
+              <ContextMenu.Item class="popup-item context-menu-item">
+                <PhScissors :size="16" class="context-menu-item-icon" />
+                Cut
+                <span class="context-menu-shortcut">⌘X</span>
+              </ContextMenu.Item>
+              <ContextMenu.Item class="popup-item context-menu-item">
+                <PhCopy :size="16" class="context-menu-item-icon" />
+                Copy
+                <span class="context-menu-shortcut">⌘C</span>
+              </ContextMenu.Item>
+              <ContextMenu.Item class="popup-item context-menu-item" disabled>
+                <PhClipboardText :size="16" class="context-menu-item-icon" />
+                Paste
+                <span class="context-menu-shortcut">⌘V</span>
+              </ContextMenu.Item>
+            </ScrollArea.Viewport>
+            <ScrollArea.Scrollbar class="scrollbar">
+              <ScrollArea.Thumb class="scrollbar-thumb" />
+            </ScrollArea.Scrollbar>
+          </ScrollArea.Root>
         </ContextMenu.Popup>
       </ContextMenu.Positioner>
     </ContextMenu.Portal>

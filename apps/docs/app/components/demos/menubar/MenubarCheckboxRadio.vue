@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Menu, Menubar } from 'base-vui'
+import { Menu, Menubar, ScrollArea } from 'base-vui'
 import { PhCaretRight, PhCheck } from '@phosphor-icons/vue'
 import { computed, ref } from 'vue'
 
@@ -23,63 +23,80 @@ const themes = { light: 'Light', dark: 'Dark', system: 'Match system' }
       <Menu.Portal>
         <Menu.Positioner class="positioner" :side-offset="6">
           <Menu.Popup class="popup menubar-popup">
-            <Menu.Group>
-              <Menu.GroupLabel class="popup-group-label">Panels</Menu.GroupLabel>
-              <Menu.CheckboxItem
-                v-model:checked="panels.toolbar"
-                class="popup-item menubar-item menubar-check-item"
-              >
-                <Menu.CheckboxItemIndicator class="menubar-check-indicator" keep-mounted>
-                  <PhCheck :size="16" />
-                </Menu.CheckboxItemIndicator>
-                <span class="menubar-check-label">Toolbar</span>
-              </Menu.CheckboxItem>
-              <Menu.CheckboxItem
-                v-model:checked="panels.sidebar"
-                class="popup-item menubar-item menubar-check-item"
-              >
-                <Menu.CheckboxItemIndicator class="menubar-check-indicator" keep-mounted>
-                  <PhCheck :size="16" />
-                </Menu.CheckboxItemIndicator>
-                <span class="menubar-check-label">Sidebar</span>
-              </Menu.CheckboxItem>
-              <Menu.CheckboxItem
-                v-model:checked="panels.statusBar"
-                class="popup-item menubar-item menubar-check-item"
-              >
-                <Menu.CheckboxItemIndicator class="menubar-check-indicator" keep-mounted>
-                  <PhCheck :size="16" />
-                </Menu.CheckboxItemIndicator>
-                <span class="menubar-check-label">Status bar</span>
-              </Menu.CheckboxItem>
-            </Menu.Group>
-            <Menu.Separator class="popup-separator" />
-            <Menu.SubmenuRoot>
-              <Menu.SubmenuTrigger class="popup-item menubar-item menubar-submenu-trigger">
-                Zoom
-                <span class="menubar-item-value">{{ zoom }}</span>
-                <PhCaretRight :size="14" class="menubar-item-end" />
-              </Menu.SubmenuTrigger>
-              <Menu.Portal>
-                <Menu.Positioner class="positioner" :align-offset="-6">
-                  <Menu.Popup class="popup menubar-popup">
-                    <Menu.RadioGroup v-model="zoom">
-                      <Menu.RadioItem
-                        v-for="level in zoomLevels"
-                        :key="level"
-                        :value="level"
-                        class="popup-item menubar-item menubar-check-item"
-                      >
-                        <Menu.RadioItemIndicator class="menubar-check-indicator" keep-mounted>
-                          <span class="menubar-radio-dot" />
-                        </Menu.RadioItemIndicator>
-                        <span class="menubar-check-label">{{ level }}</span>
-                      </Menu.RadioItem>
-                    </Menu.RadioGroup>
-                  </Menu.Popup>
-                </Menu.Positioner>
-              </Menu.Portal>
-            </Menu.SubmenuRoot>
+            <ScrollArea.Root class="popup-scroll">
+              <ScrollArea.Viewport class="popup-viewport">
+                <Menu.Group>
+                  <Menu.GroupLabel class="popup-group-label">Panels</Menu.GroupLabel>
+                  <Menu.CheckboxItem
+                    v-model:checked="panels.toolbar"
+                    class="popup-item menubar-item menubar-check-item"
+                  >
+                    <Menu.CheckboxItemIndicator class="menubar-check-indicator" keep-mounted>
+                      <PhCheck :size="16" />
+                    </Menu.CheckboxItemIndicator>
+                    <span class="menubar-check-label">Toolbar</span>
+                  </Menu.CheckboxItem>
+                  <Menu.CheckboxItem
+                    v-model:checked="panels.sidebar"
+                    class="popup-item menubar-item menubar-check-item"
+                  >
+                    <Menu.CheckboxItemIndicator class="menubar-check-indicator" keep-mounted>
+                      <PhCheck :size="16" />
+                    </Menu.CheckboxItemIndicator>
+                    <span class="menubar-check-label">Sidebar</span>
+                  </Menu.CheckboxItem>
+                  <Menu.CheckboxItem
+                    v-model:checked="panels.statusBar"
+                    class="popup-item menubar-item menubar-check-item"
+                  >
+                    <Menu.CheckboxItemIndicator class="menubar-check-indicator" keep-mounted>
+                      <PhCheck :size="16" />
+                    </Menu.CheckboxItemIndicator>
+                    <span class="menubar-check-label">Status bar</span>
+                  </Menu.CheckboxItem>
+                </Menu.Group>
+                <Menu.Separator class="popup-separator" />
+                <Menu.SubmenuRoot>
+                  <Menu.SubmenuTrigger class="popup-item menubar-item menubar-submenu-trigger">
+                    Zoom
+                    <span class="menubar-item-value">{{ zoom }}</span>
+                    <PhCaretRight :size="14" class="menubar-item-end" />
+                  </Menu.SubmenuTrigger>
+                  <Menu.Portal>
+                    <Menu.Positioner class="positioner" :align-offset="-6">
+                      <Menu.Popup class="popup menubar-popup">
+                        <ScrollArea.Root class="popup-scroll">
+                          <ScrollArea.Viewport class="popup-viewport">
+                            <Menu.RadioGroup v-model="zoom">
+                              <Menu.RadioItem
+                                v-for="level in zoomLevels"
+                                :key="level"
+                                :value="level"
+                                class="popup-item menubar-item menubar-check-item"
+                              >
+                                <Menu.RadioItemIndicator
+                                  class="menubar-check-indicator"
+                                  keep-mounted
+                                >
+                                  <span class="menubar-radio-dot" />
+                                </Menu.RadioItemIndicator>
+                                <span class="menubar-check-label">{{ level }}</span>
+                              </Menu.RadioItem>
+                            </Menu.RadioGroup>
+                          </ScrollArea.Viewport>
+                          <ScrollArea.Scrollbar class="scrollbar">
+                            <ScrollArea.Thumb class="scrollbar-thumb" />
+                          </ScrollArea.Scrollbar>
+                        </ScrollArea.Root>
+                      </Menu.Popup>
+                    </Menu.Positioner>
+                  </Menu.Portal>
+                </Menu.SubmenuRoot>
+              </ScrollArea.Viewport>
+              <ScrollArea.Scrollbar class="scrollbar">
+                <ScrollArea.Thumb class="scrollbar-thumb" />
+              </ScrollArea.Scrollbar>
+            </ScrollArea.Root>
           </Menu.Popup>
         </Menu.Positioner>
       </Menu.Portal>
@@ -90,20 +107,27 @@ const themes = { light: 'Light', dark: 'Dark', system: 'Match system' }
       <Menu.Portal>
         <Menu.Positioner class="positioner" :side-offset="6">
           <Menu.Popup class="popup menubar-popup">
-            <Menu.RadioGroup v-model="theme">
-              <Menu.GroupLabel class="popup-group-label">Editor theme</Menu.GroupLabel>
-              <Menu.RadioItem
-                v-for="(label, value) in themes"
-                :key="value"
-                :value
-                class="popup-item menubar-item menubar-check-item"
-              >
-                <Menu.RadioItemIndicator class="menubar-check-indicator" keep-mounted>
-                  <span class="menubar-radio-dot" />
-                </Menu.RadioItemIndicator>
-                <span class="menubar-check-label">{{ label }}</span>
-              </Menu.RadioItem>
-            </Menu.RadioGroup>
+            <ScrollArea.Root class="popup-scroll">
+              <ScrollArea.Viewport class="popup-viewport">
+                <Menu.RadioGroup v-model="theme">
+                  <Menu.GroupLabel class="popup-group-label">Editor theme</Menu.GroupLabel>
+                  <Menu.RadioItem
+                    v-for="(label, value) in themes"
+                    :key="value"
+                    :value
+                    class="popup-item menubar-item menubar-check-item"
+                  >
+                    <Menu.RadioItemIndicator class="menubar-check-indicator" keep-mounted>
+                      <span class="menubar-radio-dot" />
+                    </Menu.RadioItemIndicator>
+                    <span class="menubar-check-label">{{ label }}</span>
+                  </Menu.RadioItem>
+                </Menu.RadioGroup>
+              </ScrollArea.Viewport>
+              <ScrollArea.Scrollbar class="scrollbar">
+                <ScrollArea.Thumb class="scrollbar-thumb" />
+              </ScrollArea.Scrollbar>
+            </ScrollArea.Root>
           </Menu.Popup>
         </Menu.Positioner>
       </Menu.Portal>

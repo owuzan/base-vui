@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { createToastManager, Dialog, Menu, Toast } from 'base-vui'
+import { Dialog, Menu, ScrollArea, Toast, createToastManager } from 'base-vui'
 import { PhCaretRight, PhCheck, PhDotsThree, PhLink, PhUserMinus } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 
@@ -53,47 +53,66 @@ function remove(email: string) {
                   <Menu.Portal>
                     <Menu.Positioner class="positioner" align="end" :side-offset="4">
                       <Menu.Popup class="popup menu-popup">
-                        <Menu.SubmenuRoot>
-                          <Menu.SubmenuTrigger class="popup-item menu-item menu-submenu-trigger">
-                            Change role
-                            <PhCaretRight :size="14" class="menu-item-end" />
-                          </Menu.SubmenuTrigger>
-                          <Menu.Portal>
-                            <Menu.Positioner class="positioner" :align-offset="-6">
-                              <Menu.Popup class="popup menu-popup">
-                                <Menu.RadioGroup v-model="member.role">
-                                  <Menu.RadioItem
-                                    v-for="role in roles"
-                                    :key="role"
-                                    :value="role"
-                                    class="popup-item menu-item menu-check-item"
-                                  >
-                                    <Menu.RadioItemIndicator
-                                      class="menu-check-indicator"
-                                      keep-mounted
-                                    >
-                                      <PhCheck :size="16" />
-                                    </Menu.RadioItemIndicator>
-                                    <span class="menu-check-label">{{ role }}</span>
-                                  </Menu.RadioItem>
-                                </Menu.RadioGroup>
-                              </Menu.Popup>
-                            </Menu.Positioner>
-                          </Menu.Portal>
-                        </Menu.SubmenuRoot>
-                        <Menu.Item class="popup-item menu-item" @click="copyInvite(member.name)">
-                          <PhLink :size="16" class="menu-item-icon" />
-                          Copy invite link
-                        </Menu.Item>
-                        <Menu.Separator class="popup-separator" />
-                        <Menu.Item
-                          class="popup-item menu-item"
-                          data-variant="danger"
-                          @click="remove(member.email)"
-                        >
-                          <PhUserMinus :size="16" class="menu-item-icon" />
-                          Remove
-                        </Menu.Item>
+                        <ScrollArea.Root class="popup-scroll">
+                          <ScrollArea.Viewport class="popup-viewport">
+                            <Menu.SubmenuRoot>
+                              <Menu.SubmenuTrigger
+                                class="popup-item menu-item menu-submenu-trigger"
+                              >
+                                Change role
+                                <PhCaretRight :size="14" class="menu-item-end" />
+                              </Menu.SubmenuTrigger>
+                              <Menu.Portal>
+                                <Menu.Positioner class="positioner" :align-offset="-6">
+                                  <Menu.Popup class="popup menu-popup">
+                                    <ScrollArea.Root class="popup-scroll">
+                                      <ScrollArea.Viewport class="popup-viewport">
+                                        <Menu.RadioGroup v-model="member.role">
+                                          <Menu.RadioItem
+                                            v-for="role in roles"
+                                            :key="role"
+                                            :value="role"
+                                            class="popup-item menu-item menu-check-item"
+                                          >
+                                            <Menu.RadioItemIndicator
+                                              class="menu-check-indicator"
+                                              keep-mounted
+                                            >
+                                              <PhCheck :size="16" />
+                                            </Menu.RadioItemIndicator>
+                                            <span class="menu-check-label">{{ role }}</span>
+                                          </Menu.RadioItem>
+                                        </Menu.RadioGroup>
+                                      </ScrollArea.Viewport>
+                                      <ScrollArea.Scrollbar class="scrollbar">
+                                        <ScrollArea.Thumb class="scrollbar-thumb" />
+                                      </ScrollArea.Scrollbar>
+                                    </ScrollArea.Root>
+                                  </Menu.Popup>
+                                </Menu.Positioner>
+                              </Menu.Portal>
+                            </Menu.SubmenuRoot>
+                            <Menu.Item
+                              class="popup-item menu-item"
+                              @click="copyInvite(member.name)"
+                            >
+                              <PhLink :size="16" class="menu-item-icon" />
+                              Copy invite link
+                            </Menu.Item>
+                            <Menu.Separator class="popup-separator" />
+                            <Menu.Item
+                              class="popup-item menu-item"
+                              data-variant="danger"
+                              @click="remove(member.email)"
+                            >
+                              <PhUserMinus :size="16" class="menu-item-icon" />
+                              Remove
+                            </Menu.Item>
+                          </ScrollArea.Viewport>
+                          <ScrollArea.Scrollbar class="scrollbar">
+                            <ScrollArea.Thumb class="scrollbar-thumb" />
+                          </ScrollArea.Scrollbar>
+                        </ScrollArea.Root>
                       </Menu.Popup>
                     </Menu.Positioner>
                   </Menu.Portal>

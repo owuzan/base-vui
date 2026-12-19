@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Menu, Menubar } from 'base-vui'
+import { Menu, Menubar, ScrollArea } from 'base-vui'
 import { ref } from 'vue'
 
 const note = ref('Meeting notes\n\n')
@@ -23,14 +23,21 @@ function insert(text: string) {
         <Menu.Portal>
           <Menu.Positioner class="positioner" :side-offset="6">
             <Menu.Popup class="popup menubar-popup">
-              <Menu.Item
-                v-for="(text, label) in snippets"
-                :key="label"
-                class="popup-item menubar-item"
-                @click="insert(text)"
-              >
-                {{ label }}
-              </Menu.Item>
+              <ScrollArea.Root class="popup-scroll">
+                <ScrollArea.Viewport class="popup-viewport">
+                  <Menu.Item
+                    v-for="(text, label) in snippets"
+                    :key="label"
+                    class="popup-item menubar-item"
+                    @click="insert(text)"
+                  >
+                    {{ label }}
+                  </Menu.Item>
+                </ScrollArea.Viewport>
+                <ScrollArea.Scrollbar class="scrollbar">
+                  <ScrollArea.Thumb class="scrollbar-thumb" />
+                </ScrollArea.Scrollbar>
+              </ScrollArea.Root>
             </Menu.Popup>
           </Menu.Positioner>
         </Menu.Portal>
@@ -40,7 +47,16 @@ function insert(text: string) {
         <Menu.Portal>
           <Menu.Positioner class="positioner" :side-offset="6">
             <Menu.Popup class="popup menubar-popup">
-              <Menu.Item class="popup-item menubar-item" @click="note = ''">Clear note</Menu.Item>
+              <ScrollArea.Root class="popup-scroll">
+                <ScrollArea.Viewport class="popup-viewport">
+                  <Menu.Item class="popup-item menubar-item" @click="note = ''"
+                    >Clear note</Menu.Item
+                  >
+                </ScrollArea.Viewport>
+                <ScrollArea.Scrollbar class="scrollbar">
+                  <ScrollArea.Thumb class="scrollbar-thumb" />
+                </ScrollArea.Scrollbar>
+              </ScrollArea.Root>
             </Menu.Popup>
           </Menu.Positioner>
         </Menu.Portal>

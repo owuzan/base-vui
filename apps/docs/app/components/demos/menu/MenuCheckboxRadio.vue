@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Menu } from 'base-vui'
+import { Menu, ScrollArea } from 'base-vui'
 import { PhCaretDown, PhCheck } from '@phosphor-icons/vue'
 import { computed, ref } from 'vue'
 
@@ -23,51 +23,58 @@ const densities = { compact: 'Compact', comfortable: 'Comfortable', spacious: 'S
     <Menu.Portal>
       <Menu.Positioner class="positioner" :side-offset="6">
         <Menu.Popup class="popup menu-popup">
-          <Menu.Group>
-            <Menu.GroupLabel class="popup-group-label">Panels</Menu.GroupLabel>
-            <Menu.CheckboxItem
-              v-model:checked="panels.minimap"
-              class="popup-item menu-item menu-check-item"
-            >
-              <Menu.CheckboxItemIndicator class="menu-check-indicator" keep-mounted>
-                <PhCheck :size="16" />
-              </Menu.CheckboxItemIndicator>
-              <span class="menu-check-label">Minimap</span>
-            </Menu.CheckboxItem>
-            <Menu.CheckboxItem
-              v-model:checked="panels.breadcrumbs"
-              class="popup-item menu-item menu-check-item"
-            >
-              <Menu.CheckboxItemIndicator class="menu-check-indicator" keep-mounted>
-                <PhCheck :size="16" />
-              </Menu.CheckboxItemIndicator>
-              <span class="menu-check-label">Breadcrumbs</span>
-            </Menu.CheckboxItem>
-            <Menu.CheckboxItem
-              v-model:checked="panels.statusBar"
-              class="popup-item menu-item menu-check-item"
-            >
-              <Menu.CheckboxItemIndicator class="menu-check-indicator" keep-mounted>
-                <PhCheck :size="16" />
-              </Menu.CheckboxItemIndicator>
-              <span class="menu-check-label">Status bar</span>
-            </Menu.CheckboxItem>
-          </Menu.Group>
-          <Menu.Separator class="popup-separator" />
-          <Menu.RadioGroup v-model="density">
-            <Menu.GroupLabel class="popup-group-label">Density</Menu.GroupLabel>
-            <Menu.RadioItem
-              v-for="(label, value) in densities"
-              :key="value"
-              :value
-              class="popup-item menu-item menu-check-item"
-            >
-              <Menu.RadioItemIndicator class="menu-check-indicator" keep-mounted>
-                <span class="menu-radio-dot" />
-              </Menu.RadioItemIndicator>
-              <span class="menu-check-label">{{ label }}</span>
-            </Menu.RadioItem>
-          </Menu.RadioGroup>
+          <ScrollArea.Root class="popup-scroll">
+            <ScrollArea.Viewport class="popup-viewport">
+              <Menu.Group>
+                <Menu.GroupLabel class="popup-group-label">Panels</Menu.GroupLabel>
+                <Menu.CheckboxItem
+                  v-model:checked="panels.minimap"
+                  class="popup-item menu-item menu-check-item"
+                >
+                  <Menu.CheckboxItemIndicator class="menu-check-indicator" keep-mounted>
+                    <PhCheck :size="16" />
+                  </Menu.CheckboxItemIndicator>
+                  <span class="menu-check-label">Minimap</span>
+                </Menu.CheckboxItem>
+                <Menu.CheckboxItem
+                  v-model:checked="panels.breadcrumbs"
+                  class="popup-item menu-item menu-check-item"
+                >
+                  <Menu.CheckboxItemIndicator class="menu-check-indicator" keep-mounted>
+                    <PhCheck :size="16" />
+                  </Menu.CheckboxItemIndicator>
+                  <span class="menu-check-label">Breadcrumbs</span>
+                </Menu.CheckboxItem>
+                <Menu.CheckboxItem
+                  v-model:checked="panels.statusBar"
+                  class="popup-item menu-item menu-check-item"
+                >
+                  <Menu.CheckboxItemIndicator class="menu-check-indicator" keep-mounted>
+                    <PhCheck :size="16" />
+                  </Menu.CheckboxItemIndicator>
+                  <span class="menu-check-label">Status bar</span>
+                </Menu.CheckboxItem>
+              </Menu.Group>
+              <Menu.Separator class="popup-separator" />
+              <Menu.RadioGroup v-model="density">
+                <Menu.GroupLabel class="popup-group-label">Density</Menu.GroupLabel>
+                <Menu.RadioItem
+                  v-for="(label, value) in densities"
+                  :key="value"
+                  :value
+                  class="popup-item menu-item menu-check-item"
+                >
+                  <Menu.RadioItemIndicator class="menu-check-indicator" keep-mounted>
+                    <span class="menu-radio-dot" />
+                  </Menu.RadioItemIndicator>
+                  <span class="menu-check-label">{{ label }}</span>
+                </Menu.RadioItem>
+              </Menu.RadioGroup>
+            </ScrollArea.Viewport>
+            <ScrollArea.Scrollbar class="scrollbar">
+              <ScrollArea.Thumb class="scrollbar-thumb" />
+            </ScrollArea.Scrollbar>
+          </ScrollArea.Root>
         </Menu.Popup>
       </Menu.Positioner>
     </Menu.Portal>

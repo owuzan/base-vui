@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ContextMenu } from 'base-vui'
+import { ContextMenu, ScrollArea } from 'base-vui'
 import { PhCheck } from '@phosphor-icons/vue'
 import { ref } from 'vue'
 
@@ -19,43 +19,56 @@ const zoomLevels = ['Fit', '50%', '100%', '200%']
     <ContextMenu.Portal>
       <ContextMenu.Positioner class="positioner">
         <ContextMenu.Popup class="popup context-menu-popup">
-          <ContextMenu.Group>
-            <ContextMenu.GroupLabel class="popup-group-label">View</ContextMenu.GroupLabel>
-            <ContextMenu.CheckboxItem
-              v-model:checked="grid"
-              class="popup-item context-menu-item context-menu-check-item"
-            >
-              <ContextMenu.CheckboxItemIndicator class="context-menu-check-indicator" keep-mounted>
-                <PhCheck :size="16" />
-              </ContextMenu.CheckboxItemIndicator>
-              <span class="context-menu-check-label">Show grid</span>
-              <span class="context-menu-shortcut">⌘'</span>
-            </ContextMenu.CheckboxItem>
-            <ContextMenu.CheckboxItem
-              v-model:checked="snap"
-              class="popup-item context-menu-item context-menu-check-item"
-            >
-              <ContextMenu.CheckboxItemIndicator class="context-menu-check-indicator" keep-mounted>
-                <PhCheck :size="16" />
-              </ContextMenu.CheckboxItemIndicator>
-              <span class="context-menu-check-label">Snap to grid</span>
-            </ContextMenu.CheckboxItem>
-          </ContextMenu.Group>
-          <ContextMenu.Separator class="popup-separator" />
-          <ContextMenu.RadioGroup v-model="zoom">
-            <ContextMenu.GroupLabel class="popup-group-label">Zoom</ContextMenu.GroupLabel>
-            <ContextMenu.RadioItem
-              v-for="level in zoomLevels"
-              :key="level"
-              :value="level"
-              class="popup-item context-menu-item context-menu-check-item"
-            >
-              <ContextMenu.RadioItemIndicator class="context-menu-check-indicator" keep-mounted>
-                <span class="context-menu-radio-dot" />
-              </ContextMenu.RadioItemIndicator>
-              <span class="context-menu-check-label">{{ level }}</span>
-            </ContextMenu.RadioItem>
-          </ContextMenu.RadioGroup>
+          <ScrollArea.Root class="popup-scroll">
+            <ScrollArea.Viewport class="popup-viewport">
+              <ContextMenu.Group>
+                <ContextMenu.GroupLabel class="popup-group-label">View</ContextMenu.GroupLabel>
+                <ContextMenu.CheckboxItem
+                  v-model:checked="grid"
+                  class="popup-item context-menu-item context-menu-check-item"
+                >
+                  <ContextMenu.CheckboxItemIndicator
+                    class="context-menu-check-indicator"
+                    keep-mounted
+                  >
+                    <PhCheck :size="16" />
+                  </ContextMenu.CheckboxItemIndicator>
+                  <span class="context-menu-check-label">Show grid</span>
+                  <span class="context-menu-shortcut">⌘'</span>
+                </ContextMenu.CheckboxItem>
+                <ContextMenu.CheckboxItem
+                  v-model:checked="snap"
+                  class="popup-item context-menu-item context-menu-check-item"
+                >
+                  <ContextMenu.CheckboxItemIndicator
+                    class="context-menu-check-indicator"
+                    keep-mounted
+                  >
+                    <PhCheck :size="16" />
+                  </ContextMenu.CheckboxItemIndicator>
+                  <span class="context-menu-check-label">Snap to grid</span>
+                </ContextMenu.CheckboxItem>
+              </ContextMenu.Group>
+              <ContextMenu.Separator class="popup-separator" />
+              <ContextMenu.RadioGroup v-model="zoom">
+                <ContextMenu.GroupLabel class="popup-group-label">Zoom</ContextMenu.GroupLabel>
+                <ContextMenu.RadioItem
+                  v-for="level in zoomLevels"
+                  :key="level"
+                  :value="level"
+                  class="popup-item context-menu-item context-menu-check-item"
+                >
+                  <ContextMenu.RadioItemIndicator class="context-menu-check-indicator" keep-mounted>
+                    <span class="context-menu-radio-dot" />
+                  </ContextMenu.RadioItemIndicator>
+                  <span class="context-menu-check-label">{{ level }}</span>
+                </ContextMenu.RadioItem>
+              </ContextMenu.RadioGroup>
+            </ScrollArea.Viewport>
+            <ScrollArea.Scrollbar class="scrollbar">
+              <ScrollArea.Thumb class="scrollbar-thumb" />
+            </ScrollArea.Scrollbar>
+          </ScrollArea.Root>
         </ContextMenu.Popup>
       </ContextMenu.Positioner>
     </ContextMenu.Portal>

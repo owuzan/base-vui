@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { createToastManager, Dialog, Menu, Menubar, Toast } from 'base-vui'
+import { Dialog, Menu, Menubar, ScrollArea, Toast, createToastManager } from 'base-vui'
 import {
   PhArrowClockwise,
   PhArrowCounterClockwise,
@@ -62,28 +62,38 @@ function copy() {
                 <Menu.Portal>
                   <Menu.Positioner class="positioner" :side-offset="6">
                     <Menu.Popup class="popup menubar-popup">
-                      <Menu.Item class="popup-item menubar-item" @click="rotate(-90)">
-                        <PhArrowCounterClockwise :size="16" class="menubar-item-icon" />
-                        Rotate left
-                      </Menu.Item>
-                      <Menu.Item class="popup-item menubar-item" @click="rotate(90)">
-                        <PhArrowClockwise :size="16" class="menubar-item-icon" />
-                        Rotate right
-                      </Menu.Item>
-                      <Menu.CheckboxItem
-                        v-model:checked="flipped"
-                        class="popup-item menubar-item menubar-check-item"
-                      >
-                        <Menu.CheckboxItemIndicator class="menubar-check-indicator" keep-mounted>
-                          <PhCheck :size="16" />
-                        </Menu.CheckboxItemIndicator>
-                        <span class="menubar-check-label">Flip horizontally</span>
-                      </Menu.CheckboxItem>
-                      <Menu.Separator class="popup-separator" />
-                      <Menu.Item class="popup-item menubar-item" @click="openResize">
-                        <PhFrameCorners :size="16" class="menubar-item-icon" />
-                        Resize…
-                      </Menu.Item>
+                      <ScrollArea.Root class="popup-scroll">
+                        <ScrollArea.Viewport class="popup-viewport">
+                          <Menu.Item class="popup-item menubar-item" @click="rotate(-90)">
+                            <PhArrowCounterClockwise :size="16" class="menubar-item-icon" />
+                            Rotate left
+                          </Menu.Item>
+                          <Menu.Item class="popup-item menubar-item" @click="rotate(90)">
+                            <PhArrowClockwise :size="16" class="menubar-item-icon" />
+                            Rotate right
+                          </Menu.Item>
+                          <Menu.CheckboxItem
+                            v-model:checked="flipped"
+                            class="popup-item menubar-item menubar-check-item"
+                          >
+                            <Menu.CheckboxItemIndicator
+                              class="menubar-check-indicator"
+                              keep-mounted
+                            >
+                              <PhCheck :size="16" />
+                            </Menu.CheckboxItemIndicator>
+                            <span class="menubar-check-label">Flip horizontally</span>
+                          </Menu.CheckboxItem>
+                          <Menu.Separator class="popup-separator" />
+                          <Menu.Item class="popup-item menubar-item" @click="openResize">
+                            <PhFrameCorners :size="16" class="menubar-item-icon" />
+                            Resize…
+                          </Menu.Item>
+                        </ScrollArea.Viewport>
+                        <ScrollArea.Scrollbar class="scrollbar">
+                          <ScrollArea.Thumb class="scrollbar-thumb" />
+                        </ScrollArea.Scrollbar>
+                      </ScrollArea.Root>
                     </Menu.Popup>
                   </Menu.Positioner>
                 </Menu.Portal>
@@ -93,33 +103,47 @@ function copy() {
                 <Menu.Portal>
                   <Menu.Positioner class="positioner" :side-offset="6">
                     <Menu.Popup class="popup menubar-popup">
-                      <Menu.Item class="popup-item menubar-item" @click="copy">
-                        <PhCopy :size="16" class="menubar-item-icon" />
-                        Copy to clipboard
-                      </Menu.Item>
-                      <Menu.SubmenuRoot>
-                        <Menu.SubmenuTrigger
-                          class="popup-item menubar-item menubar-submenu-trigger"
-                        >
-                          <PhDownloadSimple :size="16" class="menubar-item-icon" />
-                          Download as
-                          <PhCaretRight :size="14" class="menubar-item-end" />
-                        </Menu.SubmenuTrigger>
-                        <Menu.Portal>
-                          <Menu.Positioner class="positioner" :align-offset="-6">
-                            <Menu.Popup class="popup menubar-popup">
-                              <Menu.Item
-                                v-for="format in ['PNG', 'JPEG', 'WebP']"
-                                :key="format"
-                                class="popup-item menubar-item"
-                                @click="exportAs(format)"
-                              >
-                                {{ format }}
-                              </Menu.Item>
-                            </Menu.Popup>
-                          </Menu.Positioner>
-                        </Menu.Portal>
-                      </Menu.SubmenuRoot>
+                      <ScrollArea.Root class="popup-scroll">
+                        <ScrollArea.Viewport class="popup-viewport">
+                          <Menu.Item class="popup-item menubar-item" @click="copy">
+                            <PhCopy :size="16" class="menubar-item-icon" />
+                            Copy to clipboard
+                          </Menu.Item>
+                          <Menu.SubmenuRoot>
+                            <Menu.SubmenuTrigger
+                              class="popup-item menubar-item menubar-submenu-trigger"
+                            >
+                              <PhDownloadSimple :size="16" class="menubar-item-icon" />
+                              Download as
+                              <PhCaretRight :size="14" class="menubar-item-end" />
+                            </Menu.SubmenuTrigger>
+                            <Menu.Portal>
+                              <Menu.Positioner class="positioner" :align-offset="-6">
+                                <Menu.Popup class="popup menubar-popup">
+                                  <ScrollArea.Root class="popup-scroll">
+                                    <ScrollArea.Viewport class="popup-viewport">
+                                      <Menu.Item
+                                        v-for="format in ['PNG', 'JPEG', 'WebP']"
+                                        :key="format"
+                                        class="popup-item menubar-item"
+                                        @click="exportAs(format)"
+                                      >
+                                        {{ format }}
+                                      </Menu.Item>
+                                    </ScrollArea.Viewport>
+                                    <ScrollArea.Scrollbar class="scrollbar">
+                                      <ScrollArea.Thumb class="scrollbar-thumb" />
+                                    </ScrollArea.Scrollbar>
+                                  </ScrollArea.Root>
+                                </Menu.Popup>
+                              </Menu.Positioner>
+                            </Menu.Portal>
+                          </Menu.SubmenuRoot>
+                        </ScrollArea.Viewport>
+                        <ScrollArea.Scrollbar class="scrollbar">
+                          <ScrollArea.Thumb class="scrollbar-thumb" />
+                        </ScrollArea.Scrollbar>
+                      </ScrollArea.Root>
                     </Menu.Popup>
                   </Menu.Positioner>
                 </Menu.Portal>
