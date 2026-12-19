@@ -210,16 +210,119 @@ test.describe('documentation site', () => {
     await expect(dialog).toBeVisible()
   })
 
-  test('theme toggle switches and persists the color mode', async ({ visit, press }) => {
+  test('theme toggle cycles light, dark and system and persists the choice', async ({
+    visit,
+    press,
+  }) => {
     const page = await visit('/guides/installation')
     const html = page.locator('html')
-    const initial = await html.getAttribute('data-mode')
-    expect(['light', 'dark']).toContain(initial)
-    await press(page.getByRole('button', { name: 'Toggle color theme' }))
-    const next = initial === 'dark' ? 'light' : 'dark'
-    await expect(html).toHaveAttribute('data-mode', next)
+    const toggle = page.getByRole('button', { name: /^Color theme/ })
+    await expect(toggle).toHaveAccessibleName('Color theme: system. Switch to light')
+    await press(toggle)
+    await expect(html).toHaveAttribute('data-mode', 'light')
+    await expect(toggle).toHaveAccessibleName('Color theme: light. Switch to dark')
+    await press(toggle)
+    await expect(html).toHaveAttribute('data-mode', 'dark')
     await page.reload()
-    await expect(html).toHaveAttribute('data-mode', next)
+    await expect(html).toHaveAttribute('data-theme', 'dark')
+    await expect(html).toHaveAttribute('data-mode', 'dark')
+    await expect(page.locator('html[data-hydrated]')).toHaveCount(1)
+    await expect(toggle).toHaveAccessibleName('Color theme: dark. Switch to system')
+    await press(toggle)
+    await expect(html).toHaveAttribute('data-theme', 'system')
+    expect(await page.evaluate(() => localStorage.getItem('theme'))).toBeNull()
+  })
+
+  test('skip link moves focus to the main content', async ({ visit, browserName }) => {
+    test.skip(browserName === 'webkit', 'Safari does not Tab to links by default')
+    const page = await visit('/components/select')
+    await page.keyboard.press('Tab')
+    const skip = page.getByRole('link', { name: 'Skip to content' })
+    await expect(skip).toBeFocused()
+    await expect(skip).toBeInViewport()
+    await page.keyboard.press('Enter')
+    await expect(page.locator('main#main')).toBeFocused()
+  })
+
+  test('search finds sections of the prerendered pages', async ({ visit, press }) => {
+    const page = await visit('/guides/installation')
+    await press(page.getByRole('button', { name: 'Search documentation' }))
+    const dialog = page.getByRole('dialog', { name: 'Search documentation' })
+    await expect(dialog).toBeVisible()
+    await dialog.getByRole('combobox', { name: 'Search' }).fill('positioner')
+    const result = dialog.getByRole('option', { name: /^Positioner/ })
+    await expect(result).toBeVisible()
+    await press(result)
+    await expect(dialog).toBeHidden()
+    await expect(page).toHaveURL(/\/components\/select#api-positioner$/)
+    await expect(page.getByRole('heading', { level: 1, name: 'Select' })).toBeVisible()
+  })
+
+  test('the search shortcut opens the dialog and Enter opens the highlighted result', async ({
+    visit,
+    isMobile,
+  }) => {
+    test.skip(isMobile, 'no keyboard shortcut on touch devices')
+    const page = await visit('/')
+    await page.keyboard.press('ControlOrMeta+k')
+    const dialog = page.getByRole('dialog', { name: 'Search documentation' })
+    await expect(dialog.getByRole('combobox', { name: 'Search' })).toBeFocused()
+    await page.keyboard.type('installation')
+    await expect(dialog.getByRole('option').first()).toBeVisible()
+    await page.keyboard.press('Enter')
+    await expect(page.getByRole('heading', { level: 1, name: 'Installation' })).toBeVisible()
+  })
+
+  test('pending entries are marked as disabled and the active link is in view', async ({
+    visit,
+  }) => {
+    const page = await visit('/components/select')
+    const sidebar = page.locator('.shell-sidebar')
+    const pending = sidebar.locator('[data-pending]', { hasText: 'Tooltip' })
+    await expect(pending).toHaveAttribute('role', 'link')
+    await expect(pending).toHaveAttribute('aria-disabled', 'true')
+    await expect(pending.getByText('Soon')).toHaveCount(1)
+    if (await sidebar.isVisible()) {
+      await expect(sidebar.getByRole('link', { name: 'Select', exact: true })).toBeInViewport()
+    }
+  })
+
+  test('examples show their template and the CSS they use', async ({ visit, press }) => {
+    const page = await visit('/components/select')
+    const example = page.locator('section.example', { has: page.locator('#groups') })
+    await press(example.getByRole('tab', { name: 'CSS' }))
+    const css = example.getByRole('tabpanel')
+    await expect(css).toContainText('.select-group-label {')
+    await expect(css).not.toContainText('.dialog-popup')
+  })
+
+  test('selects overlap their trigger by default, in the page and in a dialog', async ({
+    visit,
+    hasTouch,
+  }) => {
+    test.skip(hasTouch, 'touch input always uses anchored positioning')
+    const page = await visit('/components/select')
+    await page.getByRole('combobox', { name: 'Region' }).click()
+    const positioner = page.locator('.select-positioner')
+    await expect(positioner).toHaveAttribute('data-side', 'none')
+    await page.keyboard.press('Escape')
+
+    await page.getByRole('button', { name: 'Invite teammate' }).click()
+    const dialog = page.getByRole('dialog', { name: 'Invite teammate' })
+    await dialog.getByRole('combobox', { name: 'Role' }).click()
+    await expect(positioner).toHaveAttribute('data-side', 'none')
+    const list = page.locator('.select-list')
+    await expect(page.getByRole('option', { name: 'Admin' })).toBeInViewport({ ratio: 1 })
+    expect(await list.evaluate((el) => el.scrollHeight - el.clientHeight)).toBe(0)
+  })
+
+  test('opening a modal dialog keeps the page scroll position', async ({ visit, press }) => {
+    const page = await visit('/')
+    await page.evaluate(() => window.scrollTo(0, 200))
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(200)
+    await press(page.getByRole('button', { name: 'Deploy', exact: true }))
+    await expect(page.getByRole('dialog', { name: 'Deploy to production' })).toBeVisible()
+    expect(await page.evaluate(() => scrollY)).toBe(200)
   })
 
   test('mobile navigation opens in a drawer and navigates', async ({ visit, press }) => {

@@ -91,11 +91,11 @@ function go(result: SearchResult | undefined) {
   void navigateTo(result.url)
 }
 
-// Choosing a result (Enter or click) navigates instead of filling the input.
-function onValueChange(_: string, details: { reason: string; cancel: () => void }) {
+// Choosing a result navigates instead of filling the input: Enter here, clicks on the item.
+function onValueChange(_: string, details: { reason: string; event?: Event; cancel: () => void }) {
   if (details.reason !== 'item-press') return
   details.cancel()
-  go(highlighted.value)
+  if (details.event instanceof KeyboardEvent) go(highlighted.value)
 }
 
 const message = computed(() => {

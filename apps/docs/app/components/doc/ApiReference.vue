@@ -20,7 +20,11 @@ defineProps<{ namespace: string; parts: ApiPart[] }>()
         :caption="`${namespace}.${part.name} events`"
         kind="event"
       />
-      <dl v-if="part.dataAttributes.length || part.cssVariables.length" class="api-attributes">
+      <dl
+        v-if="part.dataAttributes.length || part.cssVariables.length"
+        class="api-attributes"
+        data-pagefind-ignore
+      >
         <template v-if="part.dataAttributes.length">
           <dt>Data attributes</dt>
           <dd>
