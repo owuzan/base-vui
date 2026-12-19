@@ -1,0 +1,314 @@
+.toggle-group {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--radius-lg);
+  background: var(--color-kumo-recessed);
+  box-shadow: 0 0 0 1px color-mix(in oklch, var(--color-kumo-hairline) 70%, transparent);
+}
+
+.toggle-group[data-orientation='vertical'] {
+  flex-direction: column;
+}
+
+.toggle-group[data-disabled] {
+  cursor: not-allowed;
+}
+
+.toggle-group-item {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 2px);
+  background: transparent;
+  color: var(--text-color-kumo-subtle);
+  font-size: var(--text-base);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  transition:
+    background-color var(--duration),
+    color var(--duration),
+    box-shadow var(--duration);
+}
+
+.toggle-group-item[data-shape='square'] {
+  width: 32px;
+  padding: 0;
+}
+
+.toggle-group-item:hover:not([data-disabled]) {
+  color: var(--text-color-kumo-default);
+}
+
+.toggle-group-item[data-pressed] {
+  background: var(--color-kumo-base);
+  color: var(--text-color-kumo-strong);
+  box-shadow:
+    0 0 0 1px var(--color-kumo-line),
+    var(--shadow-xs);
+}
+
+.toggle-group-item:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-kumo-brand);
+}
+
+.toggle-group-item[data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.toggle-group-item-badge {
+  padding: 0 5px;
+  border-radius: var(--radius-sm);
+  background: var(--color-kumo-fill);
+  color: var(--text-color-kumo-subtle);
+  font-size: var(--text-xs);
+  line-height: 18px;
+}
+
+.toggle-group-stack {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  width: 100%;
+  max-width: 460px;
+}
+
+.toggle-group-preview {
+  margin: 0;
+  color: var(--text-color-kumo-default);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.toggle-group-preview[data-bold] {
+  font-weight: 600;
+}
+
+.toggle-group-preview[data-italic] {
+  font-style: italic;
+}
+
+.toggle-group-preview[data-underline] {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.toggle-group-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  justify-self: stretch;
+}
+
+.toggle-group-issues {
+  display: grid;
+  justify-self: stretch;
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+  border-radius: var(--radius-lg);
+  background: var(--color-kumo-base);
+  box-shadow:
+    0 0 0 1px var(--color-kumo-line),
+    var(--shadow-xs);
+}
+
+.toggle-group-issue {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 8px 12px;
+  color: var(--text-color-kumo-default);
+  font-size: var(--text-base);
+}
+
+.toggle-group-issue + .toggle-group-issue {
+  border-top: 1px solid var(--color-kumo-hairline);
+}
+
+.toggle-group-issue-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toggle-group-issue-status {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+}
+
+.toggle-group-issue-status[data-status='open'] {
+  background: var(--color-kumo-success);
+}
+
+.toggle-group-issue-status[data-status='review'] {
+  background: var(--color-kumo-warning);
+}
+
+.toggle-group-issue-status[data-status='closed'] {
+  background: var(--color-kumo-interact);
+}
+
+.toggle-group-empty {
+  padding: 16px 12px;
+  color: var(--text-color-kumo-subtle);
+  font-size: var(--text-base);
+  text-align: center;
+}
+
+.toggle-group-files {
+  display: grid;
+  justify-self: stretch;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toggle-group-files[data-view='grid'] {
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+}
+
+.toggle-group-file {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 8px 12px;
+  border-radius: var(--radius-lg);
+  background: var(--color-kumo-base);
+  box-shadow:
+    0 0 0 1px var(--color-kumo-line),
+    var(--shadow-xs);
+  color: var(--text-color-kumo-default);
+  font-size: var(--text-base);
+}
+
+.toggle-group-files[data-view='grid'] .toggle-group-file {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px;
+}
+
+.toggle-group-file-icon {
+  flex-shrink: 0;
+  color: var(--text-color-kumo-subtle);
+}
+
+.toggle-group-file-name {
+  overflow: hidden;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toggle-group-file-meta {
+  margin-inline-start: auto;
+  color: var(--text-color-kumo-subtle);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+.toggle-group-files[data-view='grid'] .toggle-group-file-meta {
+  margin-inline-start: 0;
+}
+
+.toggle-group-editor {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.toggle-group-canvas {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  align-self: stretch;
+  min-height: 180px;
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  background: var(--color-kumo-base);
+  box-shadow:
+    0 0 0 1px var(--color-kumo-line),
+    var(--shadow-xs);
+  color: var(--text-color-kumo-subtle);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+.toggle-group-tooltip {
+  padding: 4px 8px;
+  border-radius: var(--radius-md);
+  background: var(--color-kumo-contrast);
+  color: var(--text-color-kumo-inverse);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 18px;
+  box-shadow: var(--shadow-sm);
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--duration),
+    transform var(--duration) var(--ease-out);
+}
+
+.toggle-group-tooltip[data-starting-style],
+.toggle-group-tooltip[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+.toggle-group-tooltip[data-instant] {
+  transition: none;
+}
+
+.toggle-group-tooltip-key {
+  margin-inline-start: 8px;
+  color: color-mix(in oklch, var(--text-color-kumo-inverse) 60%, transparent);
+  font-weight: 400;
+}
+
+.toggle-group-switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-color-kumo-default);
+  font-size: var(--text-base);
+}
+
+.toggle-group-settings {
+  display: grid;
+  gap: 16px;
+}
+
+.toggle-group-setting {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+
+.toggle-group-dialog-footer {
+  justify-content: space-between;
+}
+
+.toggle-group-dialog-actions {
+  display: flex;
+  gap: 8px;
+}
