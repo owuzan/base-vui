@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useHead } from '#imports'
 import { PhBookOpenText, PhGithubLogo } from '@phosphor-icons/vue'
 import ProgressControlled from '~/components/demos/progress/ProgressControlled.vue'
 import progressControlled from '~/components/demos/progress/ProgressControlled.vue?highlight'
@@ -18,10 +17,6 @@ import install from '~/snippets/install.md?highlight'
 import { site } from '~/site'
 import progressApi from 'virtual:component-api/progress'
 
-const description = 'Displays the status of a task that takes a long time.'
-
-useHead({ title: 'Progress', meta: [{ name: 'description', content: description }] })
-
 const toc = [
   { id: 'installation', label: 'Installation' },
   { id: 'usage', label: 'Usage' },
@@ -36,7 +31,7 @@ const toc = [
 </script>
 
 <template>
-  <DocPage title="Progress" :description="description" :toc="toc">
+  <DocPage :toc="toc">
     <template #links>
       <a
         :href="`${site.sourceBase}/progress`"

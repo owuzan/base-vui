@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useHead } from '#imports'
 import { PhBookOpenText, PhGithubLogo } from '@phosphor-icons/vue'
 import DialogCloseConfirmation from '~/components/demos/dialog/DialogCloseConfirmation.vue'
 import dialogCloseConfirmation from '~/components/demos/dialog/DialogCloseConfirmation.vue?highlight'
@@ -21,10 +20,6 @@ import snippets from '~/snippets/dialog.md?highlight'
 import install from '~/snippets/install.md?highlight'
 import { site } from '~/site'
 import dialogApi from 'virtual:component-api/dialog'
-
-const description = 'A popup that opens on top of the page and takes focus until it is dismissed.'
-
-useHead({ title: 'Dialog', meta: [{ name: 'description', content: description }] })
 
 const toc = [
   { id: 'installation', label: 'Installation' },
@@ -78,7 +73,7 @@ const handleMembers = [
 </script>
 
 <template>
-  <DocPage title="Dialog" :description="description" :toc="toc">
+  <DocPage :toc="toc">
     <template #links>
       <a
         :href="`${site.sourceBase}/dialog`"

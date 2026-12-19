@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useHead } from '#imports'
 import { PhBookOpenText, PhGithubLogo } from '@phosphor-icons/vue'
 import ScrollAreaBothScrollbars from '~/components/demos/scroll-area/ScrollAreaBothScrollbars.vue'
 import scrollAreaBothScrollbars from '~/components/demos/scroll-area/ScrollAreaBothScrollbars.vue?highlight'
@@ -20,10 +19,6 @@ import install from '~/snippets/install.md?highlight'
 import { site } from '~/site'
 import scrollAreaApi from 'virtual:component-api/scroll-area'
 
-const description = 'A native scroll container with custom scrollbars.'
-
-useHead({ title: 'Scroll Area', meta: [{ name: 'description', content: description }] })
-
 const toc = [
   { id: 'installation', label: 'Installation' },
   { id: 'usage', label: 'Usage' },
@@ -39,7 +34,7 @@ const toc = [
 </script>
 
 <template>
-  <DocPage title="Scroll Area" :description="description" :toc="toc">
+  <DocPage :toc="toc">
     <template #links>
       <a
         :href="`${site.sourceBase}/scroll-area`"

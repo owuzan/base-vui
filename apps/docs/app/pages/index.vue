@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { definePageMeta, useHead } from '#imports'
+import { definePageMeta } from '#imports'
 import {
   PhCheck,
   PhCopy,
@@ -12,11 +12,12 @@ import {
 import { onBeforeUnmount, ref } from 'vue'
 import HomeAlerts from '~/components/demos/home/HomeAlerts.vue'
 import snippets from '~/snippets/home.md?highlight'
+import { useHomeSeo } from '~/composables/usePageSeo'
 import { site } from '~/site'
 import { componentNav } from '~/utils/navigation'
 
 definePageMeta({ layout: 'home' })
-useHead({ title: '', meta: [{ name: 'description', content: site.description }] })
+useHomeSeo()
 
 const installCommand = `pnpm add ${site.packageName}`
 const componentCount = componentNav.length

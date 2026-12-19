@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useHead } from '#imports'
 import { PhBookOpenText, PhGithubLogo } from '@phosphor-icons/vue'
 import CollapsibleControlled from '~/components/demos/collapsible/CollapsibleControlled.vue'
 import collapsibleControlled from '~/components/demos/collapsible/CollapsibleControlled.vue?highlight'
@@ -20,10 +19,6 @@ import install from '~/snippets/install.md?highlight'
 import { site } from '~/site'
 import collapsibleApi from 'virtual:component-api/collapsible'
 
-const description = 'A panel whose content can be shown and hidden with a button.'
-
-useHead({ title: 'Collapsible', meta: [{ name: 'description', content: description }] })
-
 const toc = [
   { id: 'installation', label: 'Installation' },
   { id: 'usage', label: 'Usage' },
@@ -39,7 +34,7 @@ const toc = [
 </script>
 
 <template>
-  <DocPage title="Collapsible" :description="description" :toc="toc">
+  <DocPage :toc="toc">
     <template #links>
       <a
         :href="`${site.sourceBase}/collapsible`"

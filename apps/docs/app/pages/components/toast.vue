@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useHead } from '#imports'
 import { PhBookOpenText, PhGithubLogo } from '@phosphor-icons/vue'
 import ToastAnchored from '~/components/demos/toast/ToastAnchored.vue'
 import toastAnchored from '~/components/demos/toast/ToastAnchored.vue?highlight'
@@ -20,10 +19,6 @@ import snippets from '~/snippets/toast.md?highlight'
 import install from '~/snippets/install.md?highlight'
 import { site } from '~/site'
 import toastApi from 'virtual:component-api/toast'
-
-const description = 'Show short, temporary notifications that stack, pause on hover and swipe away.'
-
-useHead({ title: 'Toast', meta: [{ name: 'description', content: description }] })
 
 const toc = [
   { id: 'installation', label: 'Installation' },
@@ -118,7 +113,7 @@ const toastOptions = [
 </script>
 
 <template>
-  <DocPage title="Toast" :description="description" :toc="toc">
+  <DocPage :toc="toc">
     <template #links>
       <a
         :href="`${site.sourceBase}/toast`"

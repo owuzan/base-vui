@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useHead } from '#imports'
 import { PhBookOpenText, PhGithubLogo } from '@phosphor-icons/vue'
 import AvatarAccountMenu from '~/components/demos/avatar/AvatarAccountMenu.vue'
 import avatarAccountMenu from '~/components/demos/avatar/AvatarAccountMenu.vue?highlight'
@@ -20,10 +19,6 @@ import install from '~/snippets/install.md?highlight'
 import { site } from '~/site'
 import avatarApi from 'virtual:component-api/avatar'
 
-const description = 'An image that represents a user or entity, with a fallback while it loads.'
-
-useHead({ title: 'Avatar', meta: [{ name: 'description', content: description }] })
-
 const toc = [
   { id: 'installation', label: 'Installation' },
   { id: 'usage', label: 'Usage' },
@@ -39,7 +34,7 @@ const toc = [
 </script>
 
 <template>
-  <DocPage title="Avatar" :description="description" :toc="toc">
+  <DocPage :toc="toc">
     <template #links>
       <a
         :href="`${site.sourceBase}/avatar`"

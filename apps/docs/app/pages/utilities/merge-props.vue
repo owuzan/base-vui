@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useHead } from '#imports'
 import { PhBookOpenText, PhGithubLogo } from '@phosphor-icons/vue'
 import MergePropsFunction from '~/components/demos/merge-props/MergePropsFunction.vue'
 import mergePropsFunction from '~/components/demos/merge-props/MergePropsFunction.vue?highlight'
@@ -12,11 +11,6 @@ import mergePropsUseRender from '~/components/demos/merge-props/MergePropsUseRen
 import snippets from '~/snippets/merge-props.md?highlight'
 import install from '~/snippets/install.md?highlight'
 import { site } from '~/site'
-
-const description =
-  'Merges several sets of props into one, combining classes, styles and event handlers.'
-
-useHead({ title: 'mergeProps', meta: [{ name: 'description', content: description }] })
 
 const toc = [
   { id: 'installation', label: 'Installation' },
@@ -93,7 +87,7 @@ const baseUIEventRows = [
 </script>
 
 <template>
-  <DocPage title="mergeProps" :description="description" :toc="toc">
+  <DocPage :toc="toc">
     <template #links>
       <a
         :href="`${site.sourceRoot}/utils/mergeProps.ts`"

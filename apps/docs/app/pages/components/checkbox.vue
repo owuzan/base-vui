@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useHead } from '#imports'
 import { PhBookOpenText, PhGithubLogo } from '@phosphor-icons/vue'
 import CheckboxControlled from '~/components/demos/checkbox/CheckboxControlled.vue'
 import checkboxControlled from '~/components/demos/checkbox/CheckboxControlled.vue?highlight'
@@ -20,10 +19,6 @@ import install from '~/snippets/install.md?highlight'
 import { site } from '~/site'
 import checkboxApi from 'virtual:component-api/checkbox'
 
-const description = 'A control that the user can toggle on and off, or show in a mixed state.'
-
-useHead({ title: 'Checkbox', meta: [{ name: 'description', content: description }] })
-
 const toc = [
   { id: 'installation', label: 'Installation' },
   { id: 'usage', label: 'Usage' },
@@ -39,7 +34,7 @@ const toc = [
 </script>
 
 <template>
-  <DocPage title="Checkbox" :description="description" :toc="toc">
+  <DocPage :toc="toc">
     <template #links>
       <a
         :href="`${site.sourceBase}/checkbox`"

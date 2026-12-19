@@ -1,12 +1,5 @@
-import { readdirSync } from 'node:fs'
 import { example, exampleSection, expect, test } from './fixtures'
-
-// Every docs page is checked as soon as its file exists.
-const docPages = readdirSync(new URL('../app/pages', import.meta.url), { recursive: true })
-  .map(String)
-  .filter((file) => /^(components|guides|utilities)\/[\w-]+\.vue$/.test(file))
-  .map((file) => `/${file.replace(/\.vue$/, '')}`)
-  .sort()
+import { docPages } from './pages'
 
 const pages = [
   '/',

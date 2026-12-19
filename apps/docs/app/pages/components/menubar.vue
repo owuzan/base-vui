@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useHead } from '#imports'
 import { PhBookOpenText, PhGithubLogo } from '@phosphor-icons/vue'
 import MenubarCheckboxRadio from '~/components/demos/menubar/MenubarCheckboxRadio.vue'
 import menubarCheckboxRadio from '~/components/demos/menubar/MenubarCheckboxRadio.vue?highlight'
@@ -18,10 +17,6 @@ import install from '~/snippets/install.md?highlight'
 import { site } from '~/site'
 import menubarApi from 'virtual:component-api/menubar'
 
-const description = 'A bar of menus that gives quick access to the commands of an application.'
-
-useHead({ title: 'Menubar', meta: [{ name: 'description', content: description }] })
-
 const toc = [
   { id: 'installation', label: 'Installation' },
   { id: 'usage', label: 'Usage' },
@@ -36,7 +31,7 @@ const toc = [
 </script>
 
 <template>
-  <DocPage title="Menubar" :description="description" :toc="toc">
+  <DocPage :toc="toc">
     <template #links>
       <a
         :href="`${site.sourceBase}/menubar`"

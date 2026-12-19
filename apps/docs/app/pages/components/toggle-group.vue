@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useHead } from '#imports'
 import { PhBookOpenText, PhGithubLogo } from '@phosphor-icons/vue'
 import ToggleGroupControlled from '~/components/demos/toggle-group/ToggleGroupControlled.vue'
 import toggleGroupControlled from '~/components/demos/toggle-group/ToggleGroupControlled.vue?highlight'
@@ -20,10 +19,6 @@ import install from '~/snippets/install.md?highlight'
 import { site } from '~/site'
 import toggleGroupApi from 'virtual:component-api/toggle-group'
 
-const description = 'Provides a shared state to a series of toggle buttons.'
-
-useHead({ title: 'Toggle Group', meta: [{ name: 'description', content: description }] })
-
 const toc = [
   { id: 'installation', label: 'Installation' },
   { id: 'usage', label: 'Usage' },
@@ -39,7 +34,7 @@ const toc = [
 </script>
 
 <template>
-  <DocPage title="Toggle Group" :description="description" :toc="toc">
+  <DocPage :toc="toc">
     <template #links>
       <a
         :href="`${site.sourceBase}/toggle-group`"

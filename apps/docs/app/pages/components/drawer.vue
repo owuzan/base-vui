@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useHead } from '#imports'
 import { PhBookOpenText, PhGithubLogo } from '@phosphor-icons/vue'
 import DrawerControlled from '~/components/demos/drawer/DrawerControlled.vue'
 import drawerControlled from '~/components/demos/drawer/DrawerControlled.vue?highlight'
@@ -28,11 +27,6 @@ import install from '~/snippets/install.md?highlight'
 import { site } from '~/site'
 import drawerApi from 'virtual:component-api/drawer'
 
-const description =
-  'A panel that slides in from the edge of the screen and can be swiped away, with snap points and nesting.'
-
-useHead({ title: 'Drawer', meta: [{ name: 'description', content: description }] })
-
 const toc = [
   { id: 'installation', label: 'Installation' },
   { id: 'usage', label: 'Usage' },
@@ -52,7 +46,7 @@ const toc = [
 </script>
 
 <template>
-  <DocPage title="Drawer" :description="description" :toc="toc">
+  <DocPage :toc="toc">
     <template #links>
       <a
         :href="`${site.sourceBase}/drawer`"

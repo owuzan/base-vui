@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useHead } from '#imports'
 import { PhBookOpenText, PhGithubLogo } from '@phosphor-icons/vue'
 import ContextMenuCheckboxRadio from '~/components/demos/context-menu/ContextMenuCheckboxRadio.vue'
 import contextMenuCheckboxRadio from '~/components/demos/context-menu/ContextMenuCheckboxRadio.vue?highlight'
@@ -18,10 +17,6 @@ import install from '~/snippets/install.md?highlight'
 import { site } from '~/site'
 import contextMenuApi from 'virtual:component-api/context-menu'
 
-const description = 'A menu that appears at the pointer on right click or long press.'
-
-useHead({ title: 'Context Menu', meta: [{ name: 'description', content: description }] })
-
 const toc = [
   { id: 'installation', label: 'Installation' },
   { id: 'usage', label: 'Usage' },
@@ -36,7 +31,7 @@ const toc = [
 </script>
 
 <template>
-  <DocPage title="Context Menu" :description="description" :toc="toc">
+  <DocPage :toc="toc">
     <template #links>
       <a
         :href="`${site.sourceBase}/context-menu`"

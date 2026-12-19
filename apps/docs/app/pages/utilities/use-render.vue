@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useHead } from '#imports'
 import { PhBookOpenText, PhGithubLogo } from '@phosphor-icons/vue'
 import UseRenderCallback from '~/components/demos/use-render/UseRenderCallback.vue'
 import useRenderCallback from '~/components/demos/use-render/UseRenderCallback.vue?highlight'
@@ -14,11 +13,6 @@ import useRenderMergingRefs from '~/components/demos/use-render/UseRenderMerging
 import snippets from '~/snippets/use-render.md?highlight'
 import install from '~/snippets/install.md?highlight'
 import { site } from '~/site'
-
-const description =
-  'Builds custom components that support render, as and as-child like the components in base-vui.'
-
-useHead({ title: 'useRender', meta: [{ name: 'description', content: description }] })
 
 const toc = [
   { id: 'installation', label: 'Installation' },
@@ -117,7 +111,7 @@ const types = [
 </script>
 
 <template>
-  <DocPage title="useRender" :description="description" :toc="toc">
+  <DocPage :toc="toc">
     <template #links>
       <a
         :href="`${site.sourceRoot}/internal/primitive/useRender.ts`"

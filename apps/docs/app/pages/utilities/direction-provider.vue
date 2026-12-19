@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useHead } from '#imports'
 import { PhBookOpenText, PhGithubLogo } from '@phosphor-icons/vue'
 import DirectionProviderHero from '~/components/demos/direction-provider/DirectionProviderHero.vue'
 import directionProviderHero from '~/components/demos/direction-provider/DirectionProviderHero.vue?highlight'
@@ -11,10 +10,6 @@ import snippets from '~/snippets/direction-provider.md?highlight'
 import install from '~/snippets/install.md?highlight'
 import { site } from '~/site'
 import directionProviderApi from 'virtual:component-api/direction-provider'
-
-const description = 'Enables right-to-left behavior for the components inside it.'
-
-useHead({ title: 'Direction Provider', meta: [{ name: 'description', content: description }] })
 
 const toc = [
   { id: 'installation', label: 'Installation' },
@@ -33,7 +28,7 @@ const useDirectionReturns = {
 </script>
 
 <template>
-  <DocPage title="Direction Provider" :description="description" :toc="toc">
+  <DocPage :toc="toc">
     <template #links>
       <a
         :href="`${site.sourceBase}/direction-provider`"

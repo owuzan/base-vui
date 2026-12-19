@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useHead } from '#imports'
 import { PhBookOpenText, PhGithubLogo } from '@phosphor-icons/vue'
 import ListboxControlled from '~/components/demos/listbox/ListboxControlled.vue'
 import listboxControlled from '~/components/demos/listbox/ListboxControlled.vue?highlight'
@@ -22,10 +21,6 @@ import install from '~/snippets/install.md?highlight'
 import { site } from '~/site'
 import listboxApi from 'virtual:component-api/listbox'
 
-const description = 'An always-visible list for selecting one or more options.'
-
-useHead({ title: 'Listbox', meta: [{ name: 'description', content: description }] })
-
 const toc = [
   { id: 'installation', label: 'Installation' },
   { id: 'usage', label: 'Usage' },
@@ -42,7 +37,7 @@ const toc = [
 </script>
 
 <template>
-  <DocPage title="Listbox" :description="description" :toc="toc">
+  <DocPage :toc="toc">
     <template #links>
       <a
         :href="`${site.sourceBase}/listbox`"

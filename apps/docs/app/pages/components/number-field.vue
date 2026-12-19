@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useHead } from '#imports'
 import { PhBookOpenText, PhGithubLogo } from '@phosphor-icons/vue'
 import NumberFieldControlled from '~/components/demos/number-field/NumberFieldControlled.vue'
 import numberFieldControlled from '~/components/demos/number-field/NumberFieldControlled.vue?highlight'
@@ -20,11 +19,6 @@ import install from '~/snippets/install.md?highlight'
 import { site } from '~/site'
 import numberFieldApi from 'virtual:component-api/number-field'
 
-const description =
-  'A numeric input with increment and decrement buttons, a scrub area and locale-aware formatting.'
-
-useHead({ title: 'Number Field', meta: [{ name: 'description', content: description }] })
-
 const toc = [
   { id: 'installation', label: 'Installation' },
   { id: 'usage', label: 'Usage' },
@@ -40,7 +34,7 @@ const toc = [
 </script>
 
 <template>
-  <DocPage title="Number Field" :description="description" :toc="toc">
+  <DocPage :toc="toc">
     <template #links>
       <a
         :href="`${site.sourceBase}/number-field`"

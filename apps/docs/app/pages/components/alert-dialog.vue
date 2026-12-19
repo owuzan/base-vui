@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useHead } from '#imports'
 import { PhBookOpenText, PhGithubLogo } from '@phosphor-icons/vue'
 import AlertDialogControlled from '~/components/demos/alert-dialog/AlertDialogControlled.vue'
 import alertDialogControlled from '~/components/demos/alert-dialog/AlertDialogControlled.vue?highlight'
@@ -17,10 +16,6 @@ import snippets from '~/snippets/alert-dialog.md?highlight'
 import install from '~/snippets/install.md?highlight'
 import { site } from '~/site'
 import alertDialogApi from 'virtual:component-api/alert-dialog'
-
-const description = 'A dialog that requires a user response to proceed.'
-
-useHead({ title: 'Alert Dialog', meta: [{ name: 'description', content: description }] })
 
 const toc = [
   { id: 'installation', label: 'Installation' },
@@ -72,7 +67,7 @@ const handleMembers = [
 </script>
 
 <template>
-  <DocPage title="Alert Dialog" :description="description" :toc="toc">
+  <DocPage :toc="toc">
     <template #links>
       <a
         :href="`${site.sourceBase}/alert-dialog`"

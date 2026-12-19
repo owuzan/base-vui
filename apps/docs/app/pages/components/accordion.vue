@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useHead } from '#imports'
 import { PhBookOpenText, PhGithubLogo } from '@phosphor-icons/vue'
 import AccordionControlled from '~/components/demos/accordion/AccordionControlled.vue'
 import accordionControlled from '~/components/demos/accordion/AccordionControlled.vue?highlight'
@@ -18,10 +17,6 @@ import install from '~/snippets/install.md?highlight'
 import { site } from '~/site'
 import accordionApi from 'virtual:component-api/accordion'
 
-const description = 'A set of collapsible panels with headings.'
-
-useHead({ title: 'Accordion', meta: [{ name: 'description', content: description }] })
-
 const toc = [
   { id: 'installation', label: 'Installation' },
   { id: 'usage', label: 'Usage' },
@@ -36,7 +31,7 @@ const toc = [
 </script>
 
 <template>
-  <DocPage title="Accordion" :description="description" :toc="toc">
+  <DocPage :toc="toc">
     <template #links>
       <a
         :href="`${site.sourceBase}/accordion`"

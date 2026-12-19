@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useHead } from '#imports'
 import { PhBookOpenText, PhGithubLogo } from '@phosphor-icons/vue'
 import ToolbarDisabled from '~/components/demos/toolbar/ToolbarDisabled.vue'
 import toolbarDisabled from '~/components/demos/toolbar/ToolbarDisabled.vue?highlight'
@@ -22,10 +21,6 @@ import install from '~/snippets/install.md?highlight'
 import { site } from '~/site'
 import toolbarApi from 'virtual:component-api/toolbar'
 
-const description = 'A container for grouping a set of buttons and controls.'
-
-useHead({ title: 'Toolbar', meta: [{ name: 'description', content: description }] })
-
 const toc = [
   { id: 'installation', label: 'Installation' },
   { id: 'usage', label: 'Usage' },
@@ -42,7 +37,7 @@ const toc = [
 </script>
 
 <template>
-  <DocPage title="Toolbar" :description="description" :toc="toc">
+  <DocPage :toc="toc">
     <template #links>
       <a
         :href="`${site.sourceBase}/toolbar`"

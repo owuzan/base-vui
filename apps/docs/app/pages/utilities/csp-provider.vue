@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useHead } from '#imports'
 import { PhBookOpenText, PhGithubLogo } from '@phosphor-icons/vue'
 import CspProviderDisableStyles from '~/components/demos/csp-provider/CspProviderDisableStyles.vue'
 import cspProviderDisableStyles from '~/components/demos/csp-provider/CspProviderDisableStyles.vue?highlight'
@@ -11,11 +10,6 @@ import snippets from '~/snippets/csp-provider.md?highlight'
 import install from '~/snippets/install.md?highlight'
 import { site } from '~/site'
 import cspProviderApi from 'virtual:component-api/csp-provider'
-
-const description =
-  'Configures the inline style and script elements that components render under a Content Security Policy.'
-
-useHead({ title: 'CSP Provider', meta: [{ name: 'description', content: description }] })
 
 const toc = [
   { id: 'installation', label: 'Installation' },
@@ -31,7 +25,7 @@ const toc = [
 </script>
 
 <template>
-  <DocPage title="CSP Provider" :description="description" :toc="toc">
+  <DocPage :toc="toc">
     <template #links>
       <a
         :href="`${site.sourceBase}/csp-provider`"

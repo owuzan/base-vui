@@ -1,0 +1,87 @@
+/* Site pages outside the docs template: the components overview and the error page. */
+.component-index {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.component-index-link {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 100%;
+  padding: 14px 16px;
+  border-radius: var(--radius-lg);
+  background: var(--color-kumo-elevated);
+  box-shadow: 0 0 0 1px var(--color-kumo-hairline);
+  text-decoration: none;
+  transition:
+    background-color 150ms,
+    box-shadow 150ms;
+}
+
+.component-index-link:hover {
+  background: var(--color-kumo-tint);
+}
+
+.component-index-link:focus-visible {
+  outline: 2px solid var(--color-kumo-focus);
+  outline-offset: 2px;
+}
+
+.component-index-name {
+  font-weight: 600;
+  color: var(--text-color-kumo-strong);
+}
+
+.component-index-description {
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--text-color-kumo-subtle);
+  text-wrap: pretty;
+}
+
+/* Error page */
+
+.error-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 70vh;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 120px 24px 140px;
+  text-align: center;
+}
+
+.error-page-code {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-color-kumo-subtle);
+}
+
+.error-page-title {
+  font-size: 36px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--text-color-kumo-strong);
+}
+
+.error-page-text {
+  font-size: var(--text-lg);
+  color: var(--text-color-kumo-subtle);
+  text-wrap: pretty;
+}
+
+.error-page-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}

@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useHead } from '#imports'
 import { PhBookOpenText, PhGithubLogo } from '@phosphor-icons/vue'
 import ButtonCustomElement from '~/components/demos/button/ButtonCustomElement.vue'
 import buttonCustomElement from '~/components/demos/button/ButtonCustomElement.vue?highlight'
@@ -16,11 +15,6 @@ import install from '~/snippets/install.md?highlight'
 import { site } from '~/site'
 import buttonApi from 'virtual:component-api/button'
 
-const description =
-  'A button that can be rendered as another element and stay focusable while disabled.'
-
-useHead({ title: 'Button', meta: [{ name: 'description', content: description }] })
-
 const toc = [
   { id: 'installation', label: 'Installation' },
   { id: 'usage', label: 'Usage' },
@@ -34,7 +28,7 @@ const toc = [
 </script>
 
 <template>
-  <DocPage title="Button" :description="description" :toc="toc">
+  <DocPage :toc="toc">
     <template #links>
       <a
         :href="`${site.sourceBase}/button`"

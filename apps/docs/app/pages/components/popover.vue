@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useHead } from '#imports'
 import { PhBookOpenText, PhGithubLogo } from '@phosphor-icons/vue'
 import PopoverAnimated from '~/components/demos/popover/PopoverAnimated.vue'
 import popoverAnimated from '~/components/demos/popover/PopoverAnimated.vue?highlight'
@@ -21,10 +20,6 @@ import snippets from '~/snippets/popover.md?highlight'
 import install from '~/snippets/install.md?highlight'
 import { site } from '~/site'
 import popoverApi from 'virtual:component-api/popover'
-
-const description = 'An accessible popup anchored to a button, for content and controls.'
-
-useHead({ title: 'Popover', meta: [{ name: 'description', content: description }] })
 
 const toc = [
   { id: 'installation', label: 'Installation' },
@@ -73,7 +68,7 @@ const handleMembers = [
 </script>
 
 <template>
-  <DocPage title="Popover" :description="description" :toc="toc">
+  <DocPage :toc="toc">
     <template #links>
       <a
         :href="`${site.sourceBase}/popover`"

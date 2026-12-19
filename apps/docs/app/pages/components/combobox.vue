@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useHead } from '#imports'
 import { PhBookOpenText, PhGithubLogo } from '@phosphor-icons/vue'
 import ComboboxAsync from '~/components/demos/combobox/ComboboxAsync.vue'
 import comboboxAsync from '~/components/demos/combobox/ComboboxAsync.vue?highlight'
@@ -22,10 +21,6 @@ import install from '~/snippets/install.md?highlight'
 import { site } from '~/site'
 import comboboxApi from 'virtual:component-api/combobox'
 
-const description = 'An input combined with a list of predefined items to filter and select.'
-
-useHead({ title: 'Combobox', meta: [{ name: 'description', content: description }] })
-
 const toc = [
   { id: 'installation', label: 'Installation' },
   { id: 'usage', label: 'Usage' },
@@ -42,7 +37,7 @@ const toc = [
 </script>
 
 <template>
-  <DocPage title="Combobox" :description="description" :toc="toc">
+  <DocPage :toc="toc">
     <template #links>
       <a
         :href="`${site.sourceBase}/combobox`"

@@ -5,6 +5,8 @@ export const site = {
   name: 'base-vui',
   packageName: 'base-vui',
   description: 'Unstyled, accessible Vue 3 components. An unofficial Vue port of Base UI.',
+  /** Production origin. Override at build time with `NUXT_PUBLIC_SITE_URL`, see SEO.md. */
+  url: 'https://base-vui.pages.dev',
   github,
   /** The library's `src` folder; GitHub redirects file paths under it to the blob view. */
   sourceRoot,

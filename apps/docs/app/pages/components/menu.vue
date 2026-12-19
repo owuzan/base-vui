@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useHead } from '#imports'
 import { PhBookOpenText, PhGithubLogo } from '@phosphor-icons/vue'
 import MenuCheckboxRadio from '~/components/demos/menu/MenuCheckboxRadio.vue'
 import menuCheckboxRadio from '~/components/demos/menu/MenuCheckboxRadio.vue?highlight'
@@ -22,10 +21,6 @@ import install from '~/snippets/install.md?highlight'
 import { site } from '~/site'
 import menuApi from 'virtual:component-api/menu'
 
-const description = 'A list of actions in a popup, opened from a button.'
-
-useHead({ title: 'Menu', meta: [{ name: 'description', content: description }] })
-
 const toc = [
   { id: 'installation', label: 'Installation' },
   { id: 'usage', label: 'Usage' },
@@ -42,7 +37,7 @@ const toc = [
 </script>
 
 <template>
-  <DocPage title="Menu" :description="description" :toc="toc">
+  <DocPage :toc="toc">
     <template #links>
       <a
         :href="`${site.sourceBase}/menu`"

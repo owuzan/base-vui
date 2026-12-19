@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useHead } from '#imports'
 import { PhBookOpenText, PhGithubLogo } from '@phosphor-icons/vue'
 import StylingComposition from '~/components/demos/styling/StylingComposition.vue'
 import stylingComposition from '~/components/demos/styling/StylingComposition.vue?highlight'
@@ -13,11 +12,6 @@ import StylingTransitions from '~/components/demos/styling/StylingTransitions.vu
 import stylingTransitions from '~/components/demos/styling/StylingTransitions.vue?highlight'
 import snippets from '~/snippets/styling.md?highlight'
 import { site } from '~/site'
-
-const description =
-  'Style unstyled parts with classes, the data attributes and CSS variables they expose, and the element you render.'
-
-useHead({ title: 'Styling', meta: [{ name: 'description', content: description }] })
 
 const toc = [
   { id: 'classes', label: 'Classes' },
@@ -36,7 +30,7 @@ const toc = [
 </script>
 
 <template>
-  <DocPage title="Styling" :description="description" :toc="toc" class="styling-guide">
+  <DocPage :toc="toc" class="styling-guide">
     <template #links>
       <a
         :href="`${site.github}/tree/main/apps/docs/app/assets/css`"

@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useHead } from '#imports'
 import { PhBookOpenText, PhGithubLogo } from '@phosphor-icons/vue'
 import SelectField from '~/components/demos/select/SelectField.vue'
 import selectField from '~/components/demos/select/SelectField.vue?highlight'
@@ -18,10 +17,6 @@ import install from '~/snippets/install.md?highlight'
 import { site } from '~/site'
 import selectApi from 'virtual:component-api/select'
 
-const description = 'Choose one or more values from a list of options, opened from a button.'
-
-useHead({ title: 'Select', meta: [{ name: 'description', content: description }] })
-
 const toc = [
   { id: 'installation', label: 'Installation' },
   { id: 'usage', label: 'Usage' },
@@ -36,7 +31,7 @@ const toc = [
 </script>
 
 <template>
-  <DocPage title="Select" :description="description" :toc="toc">
+  <DocPage :toc="toc">
     <template #links>
       <a
         :href="`${site.sourceBase}/select`"

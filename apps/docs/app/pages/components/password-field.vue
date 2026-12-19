@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useHead } from '#imports'
 import { PhBookOpenText, PhGithubLogo } from '@phosphor-icons/vue'
 import PasswordFieldAnimatedIcon from '~/components/demos/password-field/PasswordFieldAnimatedIcon.vue'
 import passwordFieldAnimatedIcon from '~/components/demos/password-field/PasswordFieldAnimatedIcon.vue?highlight'
@@ -18,10 +17,6 @@ import install from '~/snippets/install.md?highlight'
 import { site } from '~/site'
 import passwordFieldApi from 'virtual:component-api/password-field'
 
-const description = 'A password input with a button to reveal or hide its value.'
-
-useHead({ title: 'Password Field', meta: [{ name: 'description', content: description }] })
-
 const toc = [
   { id: 'installation', label: 'Installation' },
   { id: 'usage', label: 'Usage' },
@@ -36,7 +31,7 @@ const toc = [
 </script>
 
 <template>
-  <DocPage title="Password Field" :description="description" :toc="toc">
+  <DocPage :toc="toc">
     <template #links>
       <a
         :href="`${site.sourceBase}/password-field`"

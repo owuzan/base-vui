@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useHead } from '#imports'
 import { PhBookOpenText, PhGithubLogo } from '@phosphor-icons/vue'
 import RadioControlled from '~/components/demos/radio/RadioControlled.vue'
 import radioControlled from '~/components/demos/radio/RadioControlled.vue?highlight'
@@ -23,10 +22,6 @@ import { site } from '~/site'
 import radioApi from 'virtual:component-api/radio'
 import radioGroupApi from 'virtual:component-api/radio-group'
 
-const description = 'An easily stylable radio button, grouped by RadioGroup to pick one value.'
-
-useHead({ title: 'Radio', meta: [{ name: 'description', content: description }] })
-
 const toc = [
   { id: 'installation', label: 'Installation' },
   { id: 'usage', label: 'Usage' },
@@ -43,7 +38,7 @@ const toc = [
 </script>
 
 <template>
-  <DocPage title="Radio" :description="description" :toc="toc">
+  <DocPage :toc="toc">
     <template #links>
       <a
         :href="`${site.sourceBase}/radio`"

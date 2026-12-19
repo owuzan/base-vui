@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useHead } from '#imports'
 import { PhBookOpenText, PhGithubLogo } from '@phosphor-icons/vue'
 import NavigationMenuAnimated from '~/components/demos/navigation-menu/NavigationMenuAnimated.vue'
 import navigationMenuAnimated from '~/components/demos/navigation-menu/NavigationMenuAnimated.vue?highlight'
@@ -22,10 +21,6 @@ import install from '~/snippets/install.md?highlight'
 import { site } from '~/site'
 import navigationMenuApi from 'virtual:component-api/navigation-menu'
 
-const description = 'A collection of links and menus for website navigation.'
-
-useHead({ title: 'Navigation Menu', meta: [{ name: 'description', content: description }] })
-
 const toc = [
   { id: 'installation', label: 'Installation' },
   { id: 'usage', label: 'Usage' },
@@ -42,7 +37,7 @@ const toc = [
 </script>
 
 <template>
-  <DocPage title="Navigation Menu" :description="description" :toc="toc">
+  <DocPage :toc="toc">
     <template #links>
       <a
         :href="`${site.sourceBase}/navigation-menu`"

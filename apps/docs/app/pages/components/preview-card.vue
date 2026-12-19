@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useHead } from '#imports'
 import { PhBookOpenText, PhGithubLogo } from '@phosphor-icons/vue'
 import PreviewCardAnimated from '~/components/demos/preview-card/PreviewCardAnimated.vue'
 import previewCardAnimated from '~/components/demos/preview-card/PreviewCardAnimated.vue?highlight'
@@ -17,10 +16,6 @@ import snippets from '~/snippets/preview-card.md?highlight'
 import install from '~/snippets/install.md?highlight'
 import { site } from '~/site'
 import previewCardApi from 'virtual:component-api/preview-card'
-
-const description = 'A popup that shows a preview of a link when you hover or focus it.'
-
-useHead({ title: 'Preview Card', meta: [{ name: 'description', content: description }] })
 
 const toc = [
   { id: 'installation', label: 'Installation' },
@@ -67,7 +62,7 @@ const handleMembers = [
 </script>
 
 <template>
-  <DocPage title="Preview Card" :description="description" :toc="toc">
+  <DocPage :toc="toc">
     <template #links>
       <a
         :href="`${site.sourceBase}/preview-card`"

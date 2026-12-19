@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useHead } from '#imports'
 import { PhBookOpenText, PhGithubLogo } from '@phosphor-icons/vue'
 import MeterFormat from '~/components/demos/meter/MeterFormat.vue'
 import meterFormat from '~/components/demos/meter/MeterFormat.vue?highlight'
@@ -16,10 +15,6 @@ import install from '~/snippets/install.md?highlight'
 import { site } from '~/site'
 import meterApi from 'virtual:component-api/meter'
 
-const description = 'A graphical display of a numeric value within a known range.'
-
-useHead({ title: 'Meter', meta: [{ name: 'description', content: description }] })
-
 const toc = [
   { id: 'installation', label: 'Installation' },
   { id: 'usage', label: 'Usage' },
@@ -33,7 +28,7 @@ const toc = [
 </script>
 
 <template>
-  <DocPage title="Meter" :description="description" :toc="toc">
+  <DocPage :toc="toc">
     <template #links>
       <a
         :href="`${site.sourceBase}/meter`"

@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useHead } from '#imports'
 import { PhGithubLogo } from '@phosphor-icons/vue'
 import SsrAndNuxtAvatar from '~/components/demos/ssr-and-nuxt/SsrAndNuxtAvatar.vue'
 import ssrAndNuxtAvatar from '~/components/demos/ssr-and-nuxt/SsrAndNuxtAvatar.vue?highlight'
@@ -12,11 +11,6 @@ import ssrAndNuxtValues from '~/components/demos/ssr-and-nuxt/SsrAndNuxtValues.v
 import snippets from '~/snippets/ssr-and-nuxt.md?highlight'
 import install from '~/snippets/install.md?highlight'
 import { site } from '~/site'
-
-const description =
-  'Render every component on the server, hydrate without mismatches and set the package up in Nuxt.'
-
-useHead({ title: 'SSR and Nuxt', meta: [{ name: 'description', content: description }] })
 
 const toc = [
   { id: 'nuxt-setup', label: 'Nuxt setup' },
@@ -35,7 +29,7 @@ const toc = [
 </script>
 
 <template>
-  <DocPage title="SSR and Nuxt" :description="description" :toc="toc">
+  <DocPage :toc="toc">
     <template #links>
       <a
         :href="`${site.github}/tree/main/packages/vue-base/tests/ssr`"

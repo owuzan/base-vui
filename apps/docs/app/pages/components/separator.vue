@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useHead } from '#imports'
 import { PhBookOpenText, PhGithubLogo } from '@phosphor-icons/vue'
 import SeparatorHero from '~/components/demos/separator/SeparatorHero.vue'
 import separatorHero from '~/components/demos/separator/SeparatorHero.vue?highlight'
@@ -16,10 +15,6 @@ import install from '~/snippets/install.md?highlight'
 import { site } from '~/site'
 import separatorApi from 'virtual:component-api/separator'
 
-const description = 'A separator element accessible to screen readers.'
-
-useHead({ title: 'Separator', meta: [{ name: 'description', content: description }] })
-
 const toc = [
   { id: 'installation', label: 'Installation' },
   { id: 'usage', label: 'Usage' },
@@ -33,7 +28,7 @@ const toc = [
 </script>
 
 <template>
-  <DocPage title="Separator" :description="description" :toc="toc">
+  <DocPage :toc="toc">
     <template #links>
       <a
         :href="`${site.sourceBase}/separator`"

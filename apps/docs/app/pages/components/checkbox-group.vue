@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useHead } from '#imports'
 import { PhBookOpenText, PhGithubLogo } from '@phosphor-icons/vue'
 import CheckboxGroupDisabled from '~/components/demos/checkbox-group/CheckboxGroupDisabled.vue'
 import checkboxGroupDisabled from '~/components/demos/checkbox-group/CheckboxGroupDisabled.vue?highlight'
@@ -20,10 +19,6 @@ import install from '~/snippets/install.md?highlight'
 import { site } from '~/site'
 import checkboxGroupApi from 'virtual:component-api/checkbox-group'
 
-const description = 'Provides shared state to a series of checkboxes.'
-
-useHead({ title: 'Checkbox Group', meta: [{ name: 'description', content: description }] })
-
 const toc = [
   { id: 'installation', label: 'Installation' },
   { id: 'usage', label: 'Usage' },
@@ -39,7 +34,7 @@ const toc = [
 </script>
 
 <template>
-  <DocPage title="Checkbox Group" :description="description" :toc="toc">
+  <DocPage :toc="toc">
     <template #links>
       <a
         :href="`${site.sourceBase}/checkbox-group`"

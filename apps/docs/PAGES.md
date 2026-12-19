@@ -17,11 +17,11 @@ For a component with slug `<slug>` (kebab-case, e.g. `number-field`) and name `<
 | `app/assets/css/components/<slug>.css`    | The demo skins for this component. Loaded automatically (restart `nuxt dev` after creating). |
 | `e2e/components/<slug>.spec.ts`           | Playwright checks for the page. Picked up automatically.                                     |
 
-Guides use `app/pages/guides/<slug>.vue` and `e2e/guides/<slug>.spec.ts`; utilities use `app/pages/utilities/<slug>.vue` and `e2e/utilities/<slug>.spec.ts`. The nav slug is the label in kebab-case (`Direction Provider` -> `direction-provider`, `mergeProps` -> `merge-props`), see `app/utils/navigation.ts`. Demo, snippet, CSS and description files for guides and utilities follow the same naming.
+Guides use `app/pages/guides/<slug>.vue` and `e2e/guides/<slug>.spec.ts`; utilities use `app/pages/utilities/<slug>.vue` and `e2e/utilities/<slug>.spec.ts`. The nav slug is the label in kebab-case (`Direction Provider` -> `direction-provider`, `mergeProps` -> `merge-props`), see `app/utils/navigation.ts`. Demo, snippet, CSS and description files for guides and utilities follow the same naming. Each entry in `navigation.ts` carries the page's `description` (components also a `group` for the `/components` overview); fill it in when you add the page.
 
 ## Page structure
 
-1. `DocPage` with `title`, a one-sentence `description` (also used for the meta description via `useHead`), a `toc` and the `#links` slot: GitHub source (`${site.sourceBase}/<slug>`) and Base UI docs (`${site.baseUiDocs}/<slug>`; utility pages link `${site.baseUiUtils}/<slug>`, and sources outside `components/` use `${site.sourceRoot}/<path>`).
+1. `DocPage` with a `toc` and the `#links` slot. Its title and one-sentence description come from the page's entry in `app/utils/navigation.ts`, which also sets every head tag (see [SEO.md](SEO.md)); do not call `useHead` in a page. The `#links` slot holds the GitHub source (`${site.sourceBase}/<slug>`) and Base UI docs (`${site.baseUiDocs}/<slug>`; utility pages link `${site.baseUiUtils}/<slug>`, and sources outside `components/` use `${site.sourceRoot}/<path>`).
 2. Hero: a `ComponentExample` without title, showing the component in its most typical form.
 3. **Installation**: one sentence, `install.pnpm` from `~/snippets/install.md?highlight`, then your `import` snippet.
 4. **Usage**: a short paragraph, the `anatomy` snippet (every part, nested as they must be), then how to style it: the data attributes and CSS variables that matter, with a small `styling` snippet.
@@ -105,7 +105,7 @@ Pages are written in parallel on separate branches. Do not edit these; if your p
 
 - `app/assets/css/ui.css`, `docs.css`, `tokens.css`, `base.css`
 - `app/components/doc/*`, `app/components/site/*`, `app/layouts/*`, `app/app.vue`
-- `app/utils/navigation.ts`, `app/site.ts`, `app/types/*`, `app/snippets/install.md`, `app/snippets.d.ts`
+- `app/utils/navigation.ts` (except your page's own entry), `app/site.ts`, `app/composables/*`, `app/types/*`, `app/snippets/install.md`, `app/snippets.d.ts`
 - `api/plugin.ts`, `api/shared.ts`, `highlight.ts`, `nuxt.config.ts`, `playwright.config.ts`
 - `e2e/fixtures.ts`, `e2e/hydration.spec.ts`, `e2e/serve.mjs`
 - Other pages' files, and anything in `packages/vue-base` (report library bugs with a reproduction)

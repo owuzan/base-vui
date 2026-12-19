@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useHead } from '#imports'
 import { PhBookOpenText, PhGithubLogo } from '@phosphor-icons/vue'
 import SwitchConfirm from '~/components/demos/switch/SwitchConfirm.vue'
 import switchConfirm from '~/components/demos/switch/SwitchConfirm.vue?highlight'
@@ -24,10 +23,6 @@ import install from '~/snippets/install.md?highlight'
 import { site } from '~/site'
 import switchApi from 'virtual:component-api/switch'
 
-const description = 'A control that turns a setting on or off right away.'
-
-useHead({ title: 'Switch', meta: [{ name: 'description', content: description }] })
-
 const toc = [
   { id: 'installation', label: 'Installation' },
   { id: 'usage', label: 'Usage' },
@@ -45,7 +40,7 @@ const toc = [
 </script>
 
 <template>
-  <DocPage title="Switch" :description="description" :toc="toc">
+  <DocPage :toc="toc">
     <template #links>
       <a
         :href="`${site.sourceBase}/switch`"

@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useHead } from '#imports'
 import { PhBookOpenText, PhGithubLogo } from '@phosphor-icons/vue'
 import AutocompleteAsync from '~/components/demos/autocomplete/AutocompleteAsync.vue'
 import autocompleteAsync from '~/components/demos/autocomplete/AutocompleteAsync.vue?highlight'
@@ -22,10 +21,6 @@ import install from '~/snippets/install.md?highlight'
 import { site } from '~/site'
 import autocompleteApi from 'virtual:component-api/autocomplete'
 
-const description = 'A text input that suggests matching options as you type.'
-
-useHead({ title: 'Autocomplete', meta: [{ name: 'description', content: description }] })
-
 const toc = [
   { id: 'installation', label: 'Installation' },
   { id: 'usage', label: 'Usage' },
@@ -42,7 +37,7 @@ const toc = [
 </script>
 
 <template>
-  <DocPage title="Autocomplete" :description="description" :toc="toc">
+  <DocPage :toc="toc">
     <template #links>
       <a
         :href="`${site.sourceBase}/autocomplete`"

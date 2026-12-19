@@ -34,6 +34,8 @@ Hepsi ücretsiz katmanlarda çalışır: Cloudflare Pages (statik site, ayda 500
    | `NODE_VERSION` | `24`      |
    | `PNPM_VERSION` | `10.18.2` |
 
+   Alan adı kesinleştiğinde Production için `NUXT_PUBLIC_SITE_URL` (örn. `https://base-vui.dev`) ekleyin: canonical, Open Graph ve sitemap adresleri buradan üretilir. Ayrıntılar `apps/docs/SEO.md` içinde.
+
    Cloudflare kökteki `pnpm-lock.yaml` dosyasını görüp bağımlılıkları pnpm ile kurar.
 
 4. Kaydedin. Her `main` push'u production'a, her pull request bir preview URL'ine dağıtılır.

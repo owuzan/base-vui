@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useHead } from '#imports'
 import { PhBookOpenText, PhGithubLogo } from '@phosphor-icons/vue'
 import FormActions from '~/components/demos/form/FormActions.vue'
 import formActions from '~/components/demos/form/FormActions.vue?highlight'
@@ -18,11 +17,6 @@ import install from '~/snippets/install.md?highlight'
 import { site } from '~/site'
 import formApi from 'virtual:component-api/form'
 
-const description =
-  'A native form element that validates its fields together and shows errors from a server.'
-
-useHead({ title: 'Form', meta: [{ name: 'description', content: description }] })
-
 const toc = [
   { id: 'installation', label: 'Installation' },
   { id: 'usage', label: 'Usage' },
@@ -37,7 +31,7 @@ const toc = [
 </script>
 
 <template>
-  <DocPage title="Form" :description="description" :toc="toc">
+  <DocPage :toc="toc">
     <template #links>
       <a
         :href="`${site.sourceBase}/form`"

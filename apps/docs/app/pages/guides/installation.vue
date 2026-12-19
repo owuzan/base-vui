@@ -1,11 +1,6 @@
 <script setup lang="ts">
-import { useHead } from '#imports'
 import snippets from '~/snippets/install.md?highlight'
 import { site } from '~/site'
-
-const description = `Add ${site.name} to a Vue 3 or Nuxt project and render your first component.`
-
-useHead({ title: 'Installation', meta: [{ name: 'description', content: description }] })
 
 const toc = [
   { id: 'requirements', label: 'Requirements' },
@@ -18,7 +13,7 @@ const toc = [
 </script>
 
 <template>
-  <DocPage title="Installation" :description="description" :toc="toc">
+  <DocPage :toc="toc">
     <div class="prose">
       <p>
         {{ site.name }} is a set of unstyled, accessible components. Each one is split into parts
@@ -84,8 +79,12 @@ const toc = [
           page is organised: examples, then the API of each part.
         </li>
         <li>
+          Pick a component from the <NuxtLink to="/components">list of all components</NuxtLink>, or
+          read how to <NuxtLink to="/guides/styling">style the parts</NuxtLink>.
+        </li>
+        <li>
           Browse the <a :href="site.github" target="_blank" rel="noopener noreferrer">source</a>
-          for the full list of components and their tests.
+          for each component and its tests.
         </li>
       </ul>
     </div>

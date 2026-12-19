@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useHead } from '#imports'
 import { PhBookOpenText, PhGithubLogo } from '@phosphor-icons/vue'
 import { ScrollArea } from 'base-vui'
 import LayeringModal from '~/components/demos/layering/LayeringModal.vue'
@@ -12,11 +11,6 @@ import LayeringToastOverDialog from '~/components/demos/layering/LayeringToastOv
 import layeringToastOverDialog from '~/components/demos/layering/LayeringToastOverDialog.vue?highlight'
 import snippets from '~/snippets/layering.md?highlight'
 import { site } from '~/site'
-
-const description =
-  'How portals, nested popups, modal layers and toasts stack, and how to keep them in order.'
-
-useHead({ title: 'Layering', meta: [{ name: 'description', content: description }] })
 
 const toc = [
   { id: 'portals', label: 'Portals' },
@@ -58,7 +52,7 @@ const modalDefaults = [
 </script>
 
 <template>
-  <DocPage title="Layering" :description="description" :toc="toc">
+  <DocPage :toc="toc">
     <template #links>
       <a
         :href="`${site.sourceRoot}/internal/layer`"

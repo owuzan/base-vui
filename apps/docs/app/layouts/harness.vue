@@ -1,4 +1,9 @@
 <script setup lang="ts">
+import { useHead } from '#imports'
+
+// Test fixtures, not documentation: keep them out of search results.
+useHead({ title: 'Test harness', meta: [{ name: 'robots', content: 'noindex, nofollow' }] })
+
 const pages = [
   { to: '/harness', label: 'Home' },
   { to: '/harness/forms', label: 'Forms' },

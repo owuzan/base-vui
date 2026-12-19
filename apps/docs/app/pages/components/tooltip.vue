@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useHead } from '#imports'
 import { PhBookOpenText, PhGithubLogo } from '@phosphor-icons/vue'
 import TooltipControlled from '~/components/demos/tooltip/TooltipControlled.vue'
 import tooltipControlled from '~/components/demos/tooltip/TooltipControlled.vue?highlight'
@@ -22,10 +21,6 @@ import install from '~/snippets/install.md?highlight'
 import { site } from '~/site'
 import tooltipApi from 'virtual:component-api/tooltip'
 
-const description = 'A short label that appears when an element is hovered or focused.'
-
-useHead({ title: 'Tooltip', meta: [{ name: 'description', content: description }] })
-
 const toc = [
   { id: 'installation', label: 'Installation' },
   { id: 'usage', label: 'Usage' },
@@ -42,7 +37,7 @@ const toc = [
 </script>
 
 <template>
-  <DocPage title="Tooltip" :description="description" :toc="toc">
+  <DocPage :toc="toc">
     <template #links>
       <a
         :href="`${site.sourceBase}/tooltip`"

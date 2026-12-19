@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useHead } from '#imports'
 import { PhBookOpenText, PhGithubLogo } from '@phosphor-icons/vue'
 import FieldAsyncValidation from '~/components/demos/field/FieldAsyncValidation.vue'
 import fieldAsyncValidation from '~/components/demos/field/FieldAsyncValidation.vue?highlight'
@@ -18,11 +17,6 @@ import install from '~/snippets/install.md?highlight'
 import { site } from '~/site'
 import fieldApi from 'virtual:component-api/field'
 
-const description =
-  'Label, describe and validate a form control, with error messages that follow its state.'
-
-useHead({ title: 'Field', meta: [{ name: 'description', content: description }] })
-
 const toc = [
   { id: 'installation', label: 'Installation' },
   { id: 'usage', label: 'Usage' },
@@ -37,7 +31,7 @@ const toc = [
 </script>
 
 <template>
-  <DocPage title="Field" :description="description" :toc="toc">
+  <DocPage :toc="toc">
     <template #links>
       <a
         :href="`${site.sourceBase}/field`"
