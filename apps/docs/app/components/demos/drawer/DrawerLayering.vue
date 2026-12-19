@@ -1,15 +1,8 @@
 <script setup lang="ts">
-import {
-  AlertDialog,
-  createToastManager,
-  Drawer,
-  Select,
-  Toast,
-  useToastManager,
-  type ToastObject,
-} from 'base-vui'
+import { AlertDialog, createToastManager, Drawer, Select, Toast } from 'base-vui'
 import { PhCaretUpDown, PhCheck, PhX } from '@phosphor-icons/vue'
-import { defineComponent, ref, type SlotsType } from 'vue'
+import { ref } from 'vue'
+import ToastList from '../toast/ToastList.vue'
 
 const priorities = { low: 'Low', medium: 'Medium', high: 'High', urgent: 'Urgent' }
 
@@ -26,14 +19,6 @@ function create() {
   open.value = false
   toastManager.add({ type: 'success', title: 'Issue created', description: title.value })
 }
-
-const ToastList = defineComponent({
-  slots: Object as SlotsType<{ default: { toasts: ToastObject[] } }>,
-  setup(_, { slots }) {
-    const { toasts } = useToastManager()
-    return () => slots.default({ toasts: toasts.value })
-  },
-})
 </script>
 
 <template>

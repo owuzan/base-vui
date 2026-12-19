@@ -1,16 +1,8 @@
 <script setup lang="ts">
-import {
-  createToastManager,
-  Dialog,
-  Field,
-  Form,
-  PasswordField,
-  Toast,
-  useToastManager,
-  type ToastObject,
-} from 'base-vui'
+import { createToastManager, Dialog, Field, Form, PasswordField, Toast } from 'base-vui'
 import { PhEye, PhEyeSlash, PhSparkle, PhX } from '@phosphor-icons/vue'
-import { defineComponent, ref, type SlotsType } from 'vue'
+import { ref } from 'vue'
+import ToastList from '../toast/ToastList.vue'
 
 const toastManager = createToastManager()
 const open = ref(false)
@@ -41,14 +33,6 @@ function save() {
   revealed.value = false
   toastManager.add({ type: 'success', title: 'Password updated' })
 }
-
-const ToastList = defineComponent({
-  slots: Object as SlotsType<{ default: { toasts: ToastObject[] } }>,
-  setup(_, { slots }) {
-    const { toasts } = useToastManager()
-    return () => slots.default({ toasts: toasts.value })
-  },
-})
 </script>
 
 <template>

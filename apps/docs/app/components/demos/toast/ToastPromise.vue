@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { createToastManager, Toast, useToastManager, type ToastObject } from 'base-vui'
+import { createToastManager, Toast } from 'base-vui'
 import { PhCheckCircle, PhSpinnerGap, PhWarningCircle, PhX } from '@phosphor-icons/vue'
-import { defineComponent, type SlotsType } from 'vue'
+import ToastList from './ToastList.vue'
 
 const toastManager = createToastManager()
 
@@ -20,14 +20,6 @@ function upload(file: string, sizeInMb: number) {
     })
     .catch(() => {})
 }
-
-const ToastList = defineComponent({
-  slots: Object as SlotsType<{ default: { toasts: ToastObject[] } }>,
-  setup(_, { slots }) {
-    const { toasts } = useToastManager()
-    return () => slots.default({ toasts: toasts.value })
-  },
-})
 </script>
 
 <template>

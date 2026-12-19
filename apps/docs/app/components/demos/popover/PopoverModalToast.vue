@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { createToastManager, Popover, Toast, useToastManager, type ToastObject } from 'base-vui'
+import { createToastManager, Popover, Toast } from 'base-vui'
 import { PhCopy, PhShareFat, PhX } from '@phosphor-icons/vue'
-import { defineComponent, type SlotsType } from 'vue'
+import ToastList from '../toast/ToastList.vue'
 
 const previewUrl = 'https://checkout.preview.acme.dev'
 const toastManager = createToastManager()
@@ -10,14 +10,6 @@ function copyLink() {
   navigator.clipboard?.writeText(previewUrl).catch(() => {})
   toastManager.add({ title: 'Link copied', description: 'Paste it anywhere to share the preview.' })
 }
-
-const ToastList = defineComponent({
-  slots: Object as SlotsType<{ default: { toasts: ToastObject[] } }>,
-  setup(_, { slots }) {
-    const { toasts } = useToastManager()
-    return () => slots.default({ toasts: toasts.value })
-  },
-})
 </script>
 
 <template>

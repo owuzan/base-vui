@@ -1,17 +1,8 @@
 <script setup lang="ts">
-import {
-  createToastManager,
-  Dialog,
-  Field,
-  Form,
-  Select,
-  Toast,
-  useToastManager,
-  type FormErrors,
-  type ToastObject,
-} from 'base-vui'
+import { createToastManager, Dialog, Field, Form, Select, Toast, type FormErrors } from 'base-vui'
 import { PhCaretUpDown, PhCheck, PhX } from '@phosphor-icons/vue'
-import { defineComponent, ref, type SlotsType } from 'vue'
+import { ref } from 'vue'
+import ToastList from '../toast/ToastList.vue'
 
 type InviteValues = { email: string; role: string }
 
@@ -40,14 +31,6 @@ async function invite(values: InviteValues) {
     description: `${values.email} joins as ${roles[values.role as keyof typeof roles]}.`,
   })
 }
-
-const ToastList = defineComponent({
-  slots: Object as SlotsType<{ default: { toasts: ToastObject[] } }>,
-  setup(_, { slots }) {
-    const { toasts } = useToastManager()
-    return () => slots.default({ toasts: toasts.value })
-  },
-})
 </script>
 
 <template>

@@ -1,15 +1,8 @@
 <script setup lang="ts">
-import {
-  Button,
-  createToastManager,
-  Dialog,
-  Progress,
-  Toast,
-  useToastManager,
-  type ToastObject,
-} from 'base-vui'
+import { Button, createToastManager, Dialog, Progress, Toast } from 'base-vui'
 import { PhX } from '@phosphor-icons/vue'
-import { defineComponent, onBeforeUnmount, ref, type SlotsType } from 'vue'
+import { onBeforeUnmount, ref } from 'vue'
+import ToastList from '../toast/ToastList.vue'
 
 type Phase = 'idle' | 'preparing' | 'restoring' | 'done'
 
@@ -67,14 +60,6 @@ function onOpenChange(value: boolean) {
 }
 
 onBeforeUnmount(stop)
-
-const ToastList = defineComponent({
-  slots: Object as SlotsType<{ default: { toasts: ToastObject[] } }>,
-  setup(_, { slots }) {
-    const { toasts } = useToastManager()
-    return () => slots.default({ toasts: toasts.value })
-  },
-})
 </script>
 
 <template>

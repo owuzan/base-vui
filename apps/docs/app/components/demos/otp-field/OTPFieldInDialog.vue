@@ -1,14 +1,8 @@
 <script setup lang="ts">
-import {
-  createToastManager,
-  Dialog,
-  OTPField,
-  Toast,
-  useToastManager,
-  type ToastObject,
-} from 'base-vui'
+import { createToastManager, Dialog, OTPField, Toast } from 'base-vui'
 import { PhX } from '@phosphor-icons/vue'
-import { defineComponent, ref, useId, useTemplateRef, type SlotsType } from 'vue'
+import { ref, useId, useTemplateRef } from 'vue'
+import ToastList from '../toast/ToastList.vue'
 
 const id = useId()
 const toastManager = createToastManager()
@@ -32,14 +26,6 @@ function verify() {
 function onOpenChange(next: boolean) {
   if (next) code.value = ''
 }
-
-const ToastList = defineComponent({
-  slots: Object as SlotsType<{ default: { toasts: ToastObject[] } }>,
-  setup(_, { slots }) {
-    const { toasts } = useToastManager()
-    return () => slots.default({ toasts: toasts.value })
-  },
-})
 </script>
 
 <template>

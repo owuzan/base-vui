@@ -7,11 +7,10 @@ import {
   Select,
   Switch,
   Toast,
-  useToastManager,
-  type ToastObject,
 } from 'base-vui'
 import { PhCaretRight, PhCaretUpDown, PhCheck, PhCopy, PhX } from '@phosphor-icons/vue'
-import { computed, defineComponent, ref, type SlotsType } from 'vue'
+import { computed, ref } from 'vue'
+import ToastList from '../toast/ToastList.vue'
 
 const toastManager = createToastManager()
 
@@ -43,14 +42,6 @@ function copyRequest() {
 function create() {
   toastManager.add({ type: 'success', title: 'Token created', description: name.value })
 }
-
-const ToastList = defineComponent({
-  slots: Object as SlotsType<{ default: { toasts: ToastObject[] } }>,
-  setup(_, { slots }) {
-    const { toasts } = useToastManager()
-    return () => slots.default({ toasts: toasts.value })
-  },
-})
 </script>
 
 <template>

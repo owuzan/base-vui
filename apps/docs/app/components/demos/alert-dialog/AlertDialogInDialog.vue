@@ -1,14 +1,8 @@
 <script setup lang="ts">
-import {
-  AlertDialog,
-  createToastManager,
-  Dialog,
-  Toast,
-  useToastManager,
-  type ToastObject,
-} from 'base-vui'
+import { AlertDialog, createToastManager, Dialog, Toast } from 'base-vui'
 import { PhTrash, PhX } from '@phosphor-icons/vue'
-import { defineComponent, ref, type SlotsType } from 'vue'
+import { ref } from 'vue'
+import ToastList from '../toast/ToastList.vue'
 
 interface EnvVar {
   name: string
@@ -41,14 +35,6 @@ function remove(variable: EnvVar | undefined) {
     },
   })
 }
-
-const ToastList = defineComponent({
-  slots: Object as SlotsType<{ default: { toasts: ToastObject[] } }>,
-  setup(_, { slots }) {
-    const { toasts } = useToastManager()
-    return () => slots.default({ toasts: toasts.value })
-  },
-})
 </script>
 
 <template>

@@ -1,15 +1,8 @@
 <script setup lang="ts">
-import {
-  createToastManager,
-  Dialog,
-  Radio,
-  RadioGroup,
-  Toast,
-  useToastManager,
-  type ToastObject,
-} from 'base-vui'
+import { createToastManager, Dialog, Radio, RadioGroup, Toast } from 'base-vui'
 import { PhX } from '@phosphor-icons/vue'
-import { defineComponent, ref, useId, type SlotsType } from 'vue'
+import { ref, useId } from 'vue'
+import ToastList from '../toast/ToastList.vue'
 
 const levels = [
   { value: 'private', label: 'Private', description: 'Only you can open the project.' },
@@ -29,14 +22,6 @@ function save() {
     description: `The project is now ${labels[draft.value]!.toLowerCase()}.`,
   })
 }
-
-const ToastList = defineComponent({
-  slots: Object as SlotsType<{ default: { toasts: ToastObject[] } }>,
-  setup(_, { slots }) {
-    const { toasts } = useToastManager()
-    return () => slots.default({ toasts: toasts.value })
-  },
-})
 </script>
 
 <template>

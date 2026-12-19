@@ -1,14 +1,8 @@
 <script setup lang="ts">
-import {
-  createToastManager,
-  Dialog,
-  Meter,
-  Toast,
-  useToastManager,
-  type ToastObject,
-} from 'base-vui'
+import { createToastManager, Dialog, Meter, Toast } from 'base-vui'
 import { PhX } from '@phosphor-icons/vue'
-import { computed, defineComponent, ref, type SlotsType } from 'vue'
+import { computed, ref } from 'vue'
+import ToastList from '../toast/ToastList.vue'
 
 const toastManager = createToastManager()
 const gigabytes = { style: 'unit', unit: 'gigabyte', maximumFractionDigits: 1 } as const
@@ -31,14 +25,6 @@ function clearCache() {
     description: `Freed ${freed.toFixed(1)} GB of storage.`,
   })
 }
-
-const ToastList = defineComponent({
-  slots: Object as SlotsType<{ default: { toasts: ToastObject[] } }>,
-  setup(_, { slots }) {
-    const { toasts } = useToastManager()
-    return () => slots.default({ toasts: toasts.value })
-  },
-})
 </script>
 
 <template>

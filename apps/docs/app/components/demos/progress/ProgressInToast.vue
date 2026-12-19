@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { createToastManager, Progress, Toast, useToastManager, type ToastObject } from 'base-vui'
+import { createToastManager, Progress, Toast } from 'base-vui'
 import { PhCheckCircle, PhX } from '@phosphor-icons/vue'
-import { defineComponent, onBeforeUnmount, type SlotsType } from 'vue'
+import { onBeforeUnmount } from 'vue'
+import ToastList from '../toast/ToastList.vue'
 
 type UploadData = { progress: number }
 
@@ -43,14 +44,6 @@ function upload(count: number) {
 }
 
 onBeforeUnmount(() => timers.forEach((_, id) => stop(id)))
-
-const ToastList = defineComponent({
-  slots: Object as SlotsType<{ default: { toasts: ToastObject<UploadData>[] } }>,
-  setup(_, { slots }) {
-    const { toasts } = useToastManager<UploadData>()
-    return () => slots.default({ toasts: toasts.value })
-  },
-})
 </script>
 
 <template>
@@ -74,7 +67,7 @@ const ToastList = defineComponent({
               <Toast.Description class="toast-description" />
               <Progress.Root
                 v-if="toast.type === 'loading'"
-                :value="toast.data?.progress ?? 0"
+                :value="Number(toast.data?.progress ?? 0)"
                 class="progress progress-inline"
                 aria-label="Upload progress"
               >

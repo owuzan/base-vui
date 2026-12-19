@@ -36,7 +36,7 @@ import { createToastManager } from 'base-vui'
 
 export const toastManager = createToastManager()
 
-// Anywhere: a store, a fetch wrapper, a router guard
+// Anywhere in client code: a store, a fetch wrapper, a router guard in the browser
 toastManager.add({ title: 'Signed out', description: 'Your session expired.' })
 ```
 

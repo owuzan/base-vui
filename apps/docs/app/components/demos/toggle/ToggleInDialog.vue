@@ -1,15 +1,8 @@
 <script setup lang="ts">
-import {
-  createToastManager,
-  Dialog,
-  Toast,
-  Toggle,
-  Tooltip,
-  useToastManager,
-  type ToastObject,
-} from 'base-vui'
+import { createToastManager, Dialog, Toast, Toggle, Tooltip } from 'base-vui'
 import { PhBell, PhChatCircle, PhPushPin, PhX } from '@phosphor-icons/vue'
-import { defineComponent, reactive, ref, type SlotsType } from 'vue'
+import { reactive, ref } from 'vue'
+import ToastList from '../toast/ToastList.vue'
 
 const toastManager = createToastManager()
 const open = ref(false)
@@ -34,14 +27,6 @@ function publish() {
     description: settings.pin ? 'Pinned to your profile.' : 'Visible on your timeline.',
   })
 }
-
-const ToastList = defineComponent({
-  slots: Object as SlotsType<{ default: { toasts: ToastObject[] } }>,
-  setup(_, { slots }) {
-    const { toasts } = useToastManager()
-    return () => slots.default({ toasts: toasts.value })
-  },
-})
 </script>
 
 <template>

@@ -8,11 +8,10 @@ import {
   Form,
   Select,
   Toast,
-  useToastManager,
-  type ToastObject,
 } from 'base-vui'
 import { PhCaretUpDown, PhCheck, PhX } from '@phosphor-icons/vue'
-import { defineComponent, nextTick, ref, useTemplateRef, type SlotsType } from 'vue'
+import { nextTick, ref, useTemplateRef } from 'vue'
+import ToastList from '../toast/ToastList.vue'
 
 const toastManager = createToastManager()
 const regions = { fra: 'Frankfurt', iad: 'Washington, D.C.', sin: 'Singapore' }
@@ -35,14 +34,6 @@ async function save() {
     description: `${name.value} now deploys to ${regions[region.value]}.`,
   })
 }
-
-const ToastList = defineComponent({
-  slots: Object as SlotsType<{ default: { toasts: ToastObject[] } }>,
-  setup(_, { slots }) {
-    const { toasts } = useToastManager()
-    return () => slots.default({ toasts: toasts.value })
-  },
-})
 </script>
 
 <template>

@@ -1,14 +1,8 @@
 <script setup lang="ts">
-import {
-  createToastManager,
-  Dialog,
-  Menu,
-  Toast,
-  useToastManager,
-  type ToastObject,
-} from 'base-vui'
+import { createToastManager, Dialog, Menu, Toast } from 'base-vui'
 import { PhDotsThree, PhX } from '@phosphor-icons/vue'
-import { defineComponent, ref, type SlotsType } from 'vue'
+import { ref } from 'vue'
+import ToastList from './ToastList.vue'
 
 const toastManager = createToastManager()
 const open = ref(false)
@@ -40,14 +34,6 @@ function save() {
   open.value = false
   toastManager.add({ type: 'success', title: 'Settings saved', description: name.value })
 }
-
-const ToastList = defineComponent({
-  slots: Object as SlotsType<{ default: { toasts: ToastObject[] } }>,
-  setup(_, { slots }) {
-    const { toasts } = useToastManager()
-    return () => slots.default({ toasts: toasts.value })
-  },
-})
 </script>
 
 <template>

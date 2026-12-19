@@ -3,7 +3,7 @@ import { definePageMeta } from '#imports'
 import { Combobox, createToastManager, Dialog, Menu, Toast } from 'base-vui'
 import { ref } from 'vue'
 import FruitSelect from '~/components/harness/FruitSelect.vue'
-import ToastList from '~/components/harness/ToastList.vue'
+import ScenarioToasts from '~/components/harness/ScenarioToasts.vue'
 
 definePageMeta({ layout: 'harness' })
 
@@ -107,7 +107,7 @@ function notify(from: string) {
     </section>
 
     <Toast.Portal>
-      <Toast.Viewport><ToastList /></Toast.Viewport>
+      <Toast.Viewport><ScenarioToasts /></Toast.Viewport>
     </Toast.Portal>
   </Toast.Provider>
 </template>

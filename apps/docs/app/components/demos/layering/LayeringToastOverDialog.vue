@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { createToastManager, Dialog, Toast, useToastManager, type ToastObject } from 'base-vui'
+import { createToastManager, Dialog, Toast } from 'base-vui'
 import { PhX } from '@phosphor-icons/vue'
-import { defineComponent, ref, type SlotsType } from 'vue'
+import { ref } from 'vue'
+import ToastList from '../toast/ToastList.vue'
 
 const toastManager = createToastManager()
 const allKeys = ['Production', 'Staging', 'CI']
@@ -22,14 +23,6 @@ function revoke(name: string) {
     },
   })
 }
-
-const ToastList = defineComponent({
-  slots: Object as SlotsType<{ default: { toasts: ToastObject[] } }>,
-  setup(_, { slots }) {
-    const { toasts } = useToastManager()
-    return () => slots.default({ toasts: toasts.value })
-  },
-})
 </script>
 
 <template>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { createToastManager, Toast, useToastManager, type ToastObject } from 'base-vui'
+import { createToastManager, Toast } from 'base-vui'
 import { PhX } from '@phosphor-icons/vue'
-import { defineComponent, type SlotsType } from 'vue'
+import ToastList from './ToastList.vue'
 
 const toastManager = createToastManager()
 let invites = 0
@@ -13,14 +13,6 @@ function invite() {
     description: `${invites} ${invites === 1 ? 'person has' : 'people have'} been invited.`,
   })
 }
-
-const ToastList = defineComponent({
-  slots: Object as SlotsType<{ default: { toasts: ToastObject[] } }>,
-  setup(_, { slots }) {
-    const { toasts } = useToastManager()
-    return () => slots.default({ toasts: toasts.value })
-  },
-})
 </script>
 
 <template>

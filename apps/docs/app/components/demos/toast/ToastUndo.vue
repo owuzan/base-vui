@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { createToastManager, Toast, useToastManager, type ToastObject } from 'base-vui'
+import { createToastManager, Toast } from 'base-vui'
 import { PhArchive, PhX } from '@phosphor-icons/vue'
-import { defineComponent, ref, type SlotsType } from 'vue'
+import { ref } from 'vue'
+import ToastList from './ToastList.vue'
 
 const toastManager = createToastManager()
 const inbox = ref(['Quarterly report', 'Design review notes', 'Team offsite plan'])
@@ -23,14 +24,6 @@ function archive() {
     },
   })
 }
-
-const ToastList = defineComponent({
-  slots: Object as SlotsType<{ default: { toasts: ToastObject[] } }>,
-  setup(_, { slots }) {
-    const { toasts } = useToastManager()
-    return () => slots.default({ toasts: toasts.value })
-  },
-})
 </script>
 
 <template>

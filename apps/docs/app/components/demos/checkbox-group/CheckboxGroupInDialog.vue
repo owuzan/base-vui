@@ -1,15 +1,8 @@
 <script setup lang="ts">
-import {
-  Checkbox,
-  CheckboxGroup,
-  createToastManager,
-  Dialog,
-  Toast,
-  useToastManager,
-  type ToastObject,
-} from 'base-vui'
+import { Checkbox, CheckboxGroup, createToastManager, Dialog, Toast } from 'base-vui'
 import { PhCheck, PhMinus, PhX } from '@phosphor-icons/vue'
-import { defineComponent, ref, useId, type SlotsType } from 'vue'
+import { ref, useId } from 'vue'
+import ToastList from '../toast/ToastList.vue'
 
 const events = [
   { value: 'deploy-failed', label: 'Deployment failed' },
@@ -41,14 +34,6 @@ function save() {
   open.value = false
   toastManager.add({ type: 'success', title: 'Notification settings saved' })
 }
-
-const ToastList = defineComponent({
-  slots: Object as SlotsType<{ default: { toasts: ToastObject[] } }>,
-  setup(_, { slots }) {
-    const { toasts } = useToastManager()
-    return () => slots.default({ toasts: toasts.value })
-  },
-})
 </script>
 
 <template>

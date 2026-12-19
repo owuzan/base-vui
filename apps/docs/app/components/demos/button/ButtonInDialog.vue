@@ -1,15 +1,8 @@
 <script setup lang="ts">
-import {
-  Button,
-  createToastManager,
-  Dialog,
-  Toast,
-  useToastManager,
-  type DialogOpenChangeDetails,
-  type ToastObject,
-} from 'base-vui'
+import { Button, createToastManager, Dialog, Toast, type DialogOpenChangeDetails } from 'base-vui'
 import { PhCopy, PhSpinnerGap, PhX } from '@phosphor-icons/vue'
-import { defineComponent, ref, type SlotsType } from 'vue'
+import { ref } from 'vue'
+import ToastList from '../toast/ToastList.vue'
 
 const toastManager = createToastManager()
 const open = ref(false)
@@ -32,14 +25,6 @@ async function deleteProject() {
   open.value = false
   toastManager.add({ title: 'Project deleted', description: 'acme-storefront is gone.' })
 }
-
-const ToastList = defineComponent({
-  slots: Object as SlotsType<{ default: { toasts: ToastObject[] } }>,
-  setup(_, { slots }) {
-    const { toasts } = useToastManager()
-    return () => slots.default({ toasts: toasts.value })
-  },
-})
 </script>
 
 <template>

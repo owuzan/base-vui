@@ -1,14 +1,8 @@
 <script setup lang="ts">
-import {
-  createToastManager,
-  Dialog,
-  ScrollArea,
-  Toast,
-  useToastManager,
-  type ToastObject,
-} from 'base-vui'
+import { createToastManager, Dialog, ScrollArea, Toast } from 'base-vui'
 import { PhDownloadSimple, PhX } from '@phosphor-icons/vue'
-import { defineComponent, ref, type SlotsType } from 'vue'
+import { ref } from 'vue'
+import ToastList from '../toast/ToastList.vue'
 
 const sections = [
   {
@@ -39,14 +33,6 @@ const toastManager = createToastManager()
 function download() {
   toastManager.add({ title: 'Download started', description: 'terms-of-service.pdf (84 KB)' })
 }
-
-const ToastList = defineComponent({
-  slots: Object as SlotsType<{ default: { toasts: ToastObject[] } }>,
-  setup(_, { slots }) {
-    const { toasts } = useToastManager()
-    return () => slots.default({ toasts: toasts.value })
-  },
-})
 </script>
 
 <template>

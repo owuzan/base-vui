@@ -1,15 +1,8 @@
 <script setup lang="ts">
-import {
-  Avatar,
-  createToastManager,
-  Dialog,
-  Menu,
-  Toast,
-  useToastManager,
-  type ToastObject,
-} from 'base-vui'
+import { Avatar, createToastManager, Dialog, Menu, Toast } from 'base-vui'
 import { PhDotsThree, PhShieldCheck, PhUserMinus, PhUsers, PhX } from '@phosphor-icons/vue'
-import { defineComponent, ref, type SlotsType } from 'vue'
+import { ref } from 'vue'
+import ToastList from '../toast/ToastList.vue'
 
 interface Member {
   id: string
@@ -64,14 +57,6 @@ function remove(member: Member) {
     },
   })
 }
-
-const ToastList = defineComponent({
-  slots: Object as SlotsType<{ default: { toasts: ToastObject[] } }>,
-  setup(_, { slots }) {
-    const { toasts } = useToastManager()
-    return () => slots.default({ toasts: toasts.value })
-  },
-})
 </script>
 
 <template>

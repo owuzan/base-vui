@@ -1,17 +1,8 @@
 <script setup lang="ts">
-import {
-  Accordion,
-  createToastManager,
-  Dialog,
-  ScrollArea,
-  Select,
-  Switch,
-  Toast,
-  useToastManager,
-  type ToastObject,
-} from 'base-vui'
+import { Accordion, createToastManager, Dialog, ScrollArea, Select, Switch, Toast } from 'base-vui'
 import { PhCaretDown, PhCaretUpDown, PhCheck, PhX } from '@phosphor-icons/vue'
-import { defineComponent, ref, type SlotsType } from 'vue'
+import { ref } from 'vue'
+import ToastList from '../toast/ToastList.vue'
 
 const toastManager = createToastManager()
 
@@ -31,14 +22,6 @@ function sendTest() {
 function save() {
   toastManager.add({ title: 'Notification settings saved' })
 }
-
-const ToastList = defineComponent({
-  slots: Object as SlotsType<{ default: { toasts: ToastObject[] } }>,
-  setup(_, { slots }) {
-    const { toasts } = useToastManager()
-    return () => slots.default({ toasts: toasts.value })
-  },
-})
 </script>
 
 <template>

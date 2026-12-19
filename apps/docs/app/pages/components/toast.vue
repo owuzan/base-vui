@@ -9,6 +9,7 @@ import ToastHero from '~/components/demos/toast/ToastHero.vue'
 import toastHero from '~/components/demos/toast/ToastHero.vue?highlight'
 import ToastInDialog from '~/components/demos/toast/ToastInDialog.vue'
 import toastInDialog from '~/components/demos/toast/ToastInDialog.vue?highlight'
+import toastList from '~/components/demos/toast/ToastList.vue?highlight'
 import ToastPosition from '~/components/demos/toast/ToastPosition.vue'
 import toastPosition from '~/components/demos/toast/ToastPosition.vue?highlight'
 import ToastPromise from '~/components/demos/toast/ToastPromise.vue'
@@ -169,19 +170,25 @@ const toastOptions = [
       <p>
         Create a manager with <code>createToastManager()</code> and pass it to the provider to add
         toasts from anywhere, including plain modules outside components. It has <code>add</code>,
-        <code>close</code>, <code>update</code> and <code>promise</code>.
+        <code>close</code>, <code>update</code> and <code>promise</code>. Toasts only exist in the
+        browser, so add them from client-side code: a toast added during a server render, for
+        example from a Nuxt route middleware running on the server, is dropped.
       </p>
       <CodeBlock :snippet="snippets.manager!" />
       <CodeBlock :snippet="snippets.app!" />
       <p>
         <code>useToastManager()</code> returns the reactive <code>toasts</code> of the nearest
         provider, so render them from a component placed inside it. The same composable gives the
-        manager methods to any component in the tree. To fit in one file, the examples below use a
-        small renderless <code>ToastList</code> component that passes <code>toasts</code> to its
-        slot.
+        manager methods to any component in the tree.
       </p>
       <CodeBlock :snippet="snippets.toaster!" />
       <CodeBlock :snippet="snippets.use!" />
+      <p>
+        The examples on this site create their provider and render the toasts in the same file, so
+        they read <code>toasts</code> through this small renderless <code>ToastList</code> component
+        placed inside the provider.
+      </p>
+      <CodeBlock :snippet="toastList" />
       <p>
         Timers pause while the pointer is over the viewport, while it has focus and while the window
         is in the background. Press <kbd class="kbd">F6</kbd> to move focus to the toasts and again

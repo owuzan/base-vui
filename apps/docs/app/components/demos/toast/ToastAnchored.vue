@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { createToastManager, Toast, useToastManager, type ToastObject } from 'base-vui'
+import { createToastManager, Toast } from 'base-vui'
 import { PhCopy } from '@phosphor-icons/vue'
-import { defineComponent, ref, type SlotsType } from 'vue'
+import { ref } from 'vue'
+import ToastList from './ToastList.vue'
 
 const apiKey = 'sk_live_4f9a2c7e1b'
 const toastManager = createToastManager()
@@ -16,14 +17,6 @@ function copy() {
     positionerProps: { anchor: copyButton.value, sideOffset: 10 },
   })
 }
-
-const ToastList = defineComponent({
-  slots: Object as SlotsType<{ default: { toasts: ToastObject[] } }>,
-  setup(_, { slots }) {
-    const { toasts } = useToastManager()
-    return () => slots.default({ toasts: toasts.value })
-  },
-})
 </script>
 
 <template>
