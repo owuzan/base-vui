@@ -1,0 +1,272 @@
+.radio-group {
+  display: grid;
+  gap: 10px;
+  color: var(--text-color-kumo-default);
+  font-size: var(--text-base);
+}
+
+.radio-caption {
+  font-weight: 500;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 20px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.radio-label:has([data-disabled]) {
+  color: var(--text-color-kumo-inactive);
+  cursor: not-allowed;
+}
+
+.radio-label:has([data-readonly]) {
+  cursor: default;
+}
+
+.radio {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-kumo-control);
+  box-shadow:
+    0 0 0 1px color-mix(in oklch, var(--text-color-kumo-subtle) 45%, transparent),
+    var(--shadow-xs);
+  cursor: pointer;
+  outline: none;
+  transition:
+    background-color var(--duration),
+    box-shadow var(--duration);
+}
+
+.radio:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--color-kumo-base),
+    0 0 0 4px var(--color-kumo-brand);
+}
+
+.radio[data-checked] {
+  background: var(--color-kumo-brand);
+  box-shadow: 0 0 0 1px var(--color-kumo-brand);
+}
+
+.radio[data-checked]:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--color-kumo-base),
+    0 0 0 4px var(--color-kumo-brand);
+}
+
+.radio[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.radio[data-readonly] {
+  cursor: default;
+}
+
+.radio[data-readonly][data-checked] {
+  background: var(--text-color-kumo-subtle);
+  box-shadow: 0 0 0 1px var(--text-color-kumo-subtle);
+}
+
+.radio[data-invalid] {
+  box-shadow: 0 0 0 1px var(--color-kumo-danger);
+}
+
+.radio-indicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform var(--duration) var(--ease-out);
+}
+
+.radio-indicator[data-starting-style],
+.radio-indicator[data-ending-style] {
+  transform: scale(0);
+}
+
+.radio-segmented {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-lg);
+  background: var(--color-kumo-recessed);
+  box-shadow: inset 0 0 0 1px var(--color-kumo-hairline);
+}
+
+.radio-segment {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: var(--radius-md);
+  color: var(--text-color-kumo-subtle);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  transition:
+    background-color var(--duration),
+    color var(--duration),
+    box-shadow var(--duration);
+}
+
+.radio-segment:hover:not([data-checked]) {
+  color: var(--text-color-kumo-default);
+}
+
+.radio-segment[data-checked] {
+  background: var(--color-kumo-control);
+  color: var(--text-color-kumo-default);
+  box-shadow:
+    0 0 0 1px var(--color-kumo-line),
+    var(--shadow-xs);
+}
+
+.radio-segment:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--color-kumo-brand);
+}
+
+.radio-cards {
+  display: grid;
+  gap: 8px;
+  width: min(100%, 360px);
+  color: var(--text-color-kumo-default);
+  font-size: var(--text-base);
+}
+
+.radio-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  column-gap: 10px;
+  padding: 12px;
+  border-radius: var(--radius-lg);
+  background: var(--color-kumo-control);
+  box-shadow: 0 0 0 1px var(--color-kumo-line);
+  transition:
+    background-color var(--duration),
+    box-shadow var(--duration);
+}
+
+label.radio-card,
+.radio-card label {
+  cursor: pointer;
+  user-select: none;
+}
+
+.radio-card:has([data-disabled]) {
+  opacity: 0.5;
+}
+
+.radio-card:has([data-checked]) {
+  background: var(--color-kumo-tint);
+  box-shadow: 0 0 0 1px var(--color-kumo-brand);
+}
+
+.radio-card .radio {
+  margin-top: 2px;
+}
+
+.radio-card-text {
+  display: grid;
+  gap: 2px;
+}
+
+.radio-card-title {
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.radio-card-description {
+  color: var(--text-color-kumo-subtle);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+.radio-card-price {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 20px;
+}
+
+.radio-fieldset {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.radio-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, max-content));
+  justify-content: center;
+  gap: 24px 48px;
+  width: 100%;
+}
+
+.radio-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 20px;
+}
+
+.radio-row-label {
+  cursor: pointer;
+  user-select: none;
+}
+
+.radio-scroll {
+  width: min(100%, 320px);
+  height: 248px;
+  border-radius: var(--radius-lg);
+  background: var(--color-kumo-control);
+  box-shadow: 0 0 0 1px var(--color-kumo-line);
+}
+
+.radio-list {
+  display: grid;
+  gap: 2px;
+  padding: 4px;
+  color: var(--text-color-kumo-default);
+  font-size: var(--text-base);
+}
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: var(--radius-md);
+  line-height: 20px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.radio-option:hover,
+.radio-option:has([data-checked]) {
+  background: var(--color-kumo-tint);
+}
+
+.radio-option-meta {
+  margin-inline-start: auto;
+  color: var(--text-color-kumo-subtle);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
