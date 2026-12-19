@@ -1,0 +1,151 @@
+.accordion {
+  width: min(100%, 440px);
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: var(--color-kumo-base);
+  box-shadow:
+    0 0 0 1px var(--color-kumo-line),
+    var(--shadow-xs);
+}
+
+.accordion-item + .accordion-item {
+  border-top: 1px solid var(--color-kumo-hairline);
+}
+
+.accordion-header {
+  font-size: var(--text-base);
+  font-weight: 500;
+}
+
+.accordion-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 16px;
+  line-height: 20px;
+  text-align: start;
+  color: var(--text-color-kumo-strong);
+  cursor: pointer;
+  outline: none;
+  transition: background-color var(--duration);
+}
+
+.accordion-trigger:hover:not([data-disabled]) {
+  background: var(--color-kumo-tint);
+}
+
+.accordion-trigger:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--color-kumo-brand);
+}
+
+.accordion-trigger[data-disabled] {
+  color: var(--text-color-kumo-subtle);
+  cursor: not-allowed;
+}
+
+.accordion-trigger-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.accordion-trigger-icon {
+  flex-shrink: 0;
+  color: var(--text-color-kumo-subtle);
+  transition: rotate var(--duration) var(--ease-out);
+}
+
+.accordion-trigger[data-panel-open] .accordion-trigger-icon {
+  rotate: 180deg;
+}
+
+.accordion-trigger[data-disabled] .accordion-trigger-icon {
+  opacity: 0.5;
+}
+
+/* The height variable is `auto` at rest and the measured size while opening or closing. */
+.accordion-panel {
+  height: var(--accordion-panel-height);
+  overflow: hidden;
+  transition: height 200ms var(--ease-out);
+}
+
+.accordion-panel[data-starting-style],
+.accordion-panel[data-ending-style] {
+  height: 0;
+}
+
+.accordion-content {
+  padding: 0 16px 16px;
+  font-size: var(--text-base);
+  line-height: 1.55;
+  color: var(--text-color-kumo-subtle);
+  text-wrap: pretty;
+}
+
+.accordion-stack {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  width: min(100%, 440px);
+}
+
+.accordion-toolbar {
+  display: flex;
+  justify-self: end;
+  gap: 8px;
+}
+
+.accordion-form {
+  display: grid;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.accordion-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.accordion-settings {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.accordion-setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  justify-self: stretch;
+  color: var(--text-color-kumo-default);
+}
+
+.dialog-popup.accordion-dialog-popup {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.accordion-dialog-scroll {
+  min-height: 0;
+  flex: 1;
+}
+
+.accordion-dialog-viewport {
+  max-height: min(60dvh, 360px);
+}
+
+.accordion-dialog-content {
+  padding: 16px 20px 20px;
+}
+
+.accordion-dialog-content .accordion {
+  width: 100%;
+}
