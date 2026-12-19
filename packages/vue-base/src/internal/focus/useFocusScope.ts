@@ -234,9 +234,12 @@ export function useFocusScope(options: UseFocusScopeOptions) {
       focusElement(previouslyFocused)
       return
     }
-    const focusInside = contains(el, active) || !!options.layer?.contains(active)
-    const fallback = focusInside ? options.fallbackFocus?.() : null
-    if (fallback?.isConnected) focusElement(fallback)
+    const hadFocus = contains(el, active) || !!options.layer?.contains(active)
+    const fallback = hadFocus ? options.fallbackFocus?.() : null
+    if (fallback?.isConnected && focusElement(fallback)) return
+    // The return target is gone (e.g. its row was deleted): stay inside the trap underneath.
+    const parent = topTrap()
+    if (parent && (hadFocus || !active || active === document.body)) focusInside(parent)
   }
 
   watch(

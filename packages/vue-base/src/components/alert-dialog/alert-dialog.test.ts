@@ -294,6 +294,38 @@ describe('AlertDialog', () => {
       await userEvent.keyboard('{Escape}')
       await expect.element(outer).not.toBeInTheDocument()
     })
+
+    it('keeps focus in the parent dialog when the confirmed action removes the trigger', async () => {
+      const items = ref(['alpha', 'beta'])
+      await renderAlert(
+        `<DialogRoot default-open>
+          <DialogPortal>
+            <DialogPopup class="popup" data-testid="outer">
+              <button>Done</button>
+              <AlertDialogRoot v-slot="{ payload }">
+                <AlertDialogTrigger v-for="item in items" :key="item" :payload="item">
+                  Remove {{ item }}
+                </AlertDialogTrigger>
+                <AlertDialogPortal>
+                  <AlertDialogPopup class="popup" data-testid="inner">
+                    <AlertDialogClose @click="items = items.filter((i) => i !== payload)">
+                      Confirm
+                    </AlertDialogClose>
+                  </AlertDialogPopup>
+                </AlertDialogPortal>
+              </AlertDialogRoot>
+            </DialogPopup>
+          </DialogPortal>
+        </DialogRoot>`,
+        () => ({ items }),
+      )
+      await userEvent.click(page.getByRole('button', { name: 'Remove beta' }))
+      await userEvent.click(page.getByRole('button', { name: 'Confirm' }))
+      await expect.element(page.getByTestId('inner')).not.toBeInTheDocument()
+      await expect
+        .poll(() => page.getByTestId('outer').element().contains(document.activeElement))
+        .toBe(true)
+    })
   })
 
   describe('detached triggers', () => {
