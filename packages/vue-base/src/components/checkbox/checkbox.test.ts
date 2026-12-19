@@ -79,6 +79,21 @@ describe('Checkbox', () => {
     })
   })
 
+  it('keeps the hidden input indeterminate property in sync with the prop', async () => {
+    const indeterminate = ref(false)
+    await render({
+      components,
+      setup: () => ({ indeterminate }),
+      template: `<CheckboxRoot :indeterminate="indeterminate" aria-label="x" />`,
+    })
+    expect(hiddenInput().hasAttribute('indeterminate')).toBe(false)
+    expect(hiddenInput().indeterminate).toBe(false)
+    indeterminate.value = true
+    await expect.poll(() => hiddenInput().indeterminate).toBe(true)
+    indeterminate.value = false
+    await expect.poll(() => hiddenInput().indeterminate).toBe(false)
+  })
+
   it('exposes state to slots and throws when Indicator is outside Root', async () => {
     await render({
       components,

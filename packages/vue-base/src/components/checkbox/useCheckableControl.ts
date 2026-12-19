@@ -5,6 +5,7 @@ import {
   ref,
   shallowRef,
   toValue,
+  watch,
   type InputHTMLAttributes,
   type MaybeRefOrGetter,
 } from 'vue'
@@ -147,10 +148,18 @@ export function useCheckableControl(options: UseCheckableControlOptions) {
     }
   })
 
-  const inputProps = computed<InputHTMLAttributes & { indeterminate: boolean }>(() => ({
+  // `indeterminate` is a DOM property only: binding it would render `indeterminate="false"` on the server.
+  watch(
+    [inputEl, () => options.indeterminate?.() ?? false],
+    ([input, indeterminate]) => {
+      if (input) input.indeterminate = indeterminate
+    },
+    { flush: 'post' },
+  )
+
+  const inputProps = computed<InputHTMLAttributes>(() => ({
     type: options.role === 'radio' ? 'radio' : 'checkbox',
     checked: options.checked(),
-    indeterminate: options.indeterminate?.() ?? false,
     disabled: options.disabled() || undefined,
     required: options.required() || undefined,
     'aria-hidden': 'true',
