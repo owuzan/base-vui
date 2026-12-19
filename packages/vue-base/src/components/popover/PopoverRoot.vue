@@ -1,5 +1,5 @@
-<script setup lang="ts">
-import { computed, ref, shallowRef, watch } from 'vue'
+<script setup lang="ts" generic="Payload = unknown">
+import { computed, ref, shallowRef, watch, type ComputedRef } from 'vue'
 import {
   createPopupStore,
   usePopupActionsRef,
@@ -23,13 +23,13 @@ import {
   type PopoverOpenChangeReason,
 } from './context'
 
-export interface PopoverRootProps {
+export interface PopoverRootProps<Payload = unknown> {
   /** Whether the popover is open (controlled). Use with `v-model:open`. */
   open?: boolean
   /** Whether the popover is initially open (uncontrolled). */
   defaultOpen?: boolean
   /** Connects detached triggers created with `createHandle()` and opens it imperatively. */
-  handle?: PopupHandle<unknown>
+  handle?: PopupHandle<Payload>
   /** Id of the trigger the popup is anchored to (controlled, `v-model:trigger-id`). */
   triggerId?: string | null
   /** Id of the trigger an initially open popup is anchored to (uncontrolled). */
@@ -43,17 +43,17 @@ export interface PopoverRootProps {
   actionsRef?: PopupActionsRef
 }
 
-export interface PopoverRootState {
+export interface PopoverRootState<Payload = unknown> {
   open: boolean
   /** Payload of the active trigger. */
-  payload: unknown
+  payload: Payload | undefined
 }
 
 export type PopoverRootActions = PopupRootActions
 
 const PATIENT_CLICK_THRESHOLD = 500
 
-const props = withDefaults(defineProps<PopoverRootProps>(), {
+const props = withDefaults(defineProps<PopoverRootProps<Payload>>(), {
   open: undefined,
   defaultOpen: false,
   triggerId: undefined,
@@ -69,7 +69,7 @@ const emit = defineEmits<{
   'update:triggerId': [triggerId: string | null]
 }>()
 
-defineSlots<{ default?: (state: PopoverRootState) => unknown }>()
+defineSlots<{ default?: (state: PopoverRootState<Payload>) => unknown }>()
 
 const open = useControllableState({
   prop: () => props.open,
@@ -210,7 +210,7 @@ const payload = usePopupHandleRoot({
     isOpen: () => open.value,
   },
   activeTrigger: () => anchorTrigger.value,
-})
+}) as ComputedRef<Payload | undefined>
 
 useActiveTriggerId({
   store,

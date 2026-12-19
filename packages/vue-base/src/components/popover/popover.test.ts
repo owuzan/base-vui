@@ -677,6 +677,14 @@ describe('Popover', () => {
       await expect.element(page.getByTestId('popup')).not.toBeInTheDocument()
     })
 
+    it('types the root slot payload from the handle', () => {
+      type Member = { name: string }
+      type Root = typeof Popover.Root<Member>
+      type Slots = NonNullable<ReturnType<Root>['__ctx']>['slots']
+      type SlotState = Parameters<NonNullable<Slots['default']>>[0]
+      expectTypeOf<SlotState['payload']>().toEqualTypeOf<Member | undefined>()
+    })
+
     it('connects detached triggers, passes payloads and opens imperatively', async () => {
       const handle = Popover.createHandle<string>()
       await render({
