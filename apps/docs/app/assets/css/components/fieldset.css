@@ -1,0 +1,183 @@
+.fieldset-root {
+  display: grid;
+  gap: 16px;
+  width: min(100%, 320px);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.fieldset-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--color-kumo-hairline);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--text-color-kumo-strong);
+  transition: color var(--duration);
+}
+
+.fieldset-legend[data-disabled] {
+  color: var(--text-color-kumo-inactive);
+}
+
+.fieldset-root[data-disabled] .input {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.fieldset-root[data-disabled] .field-label {
+  color: var(--text-color-kumo-inactive);
+}
+
+.fieldset-form {
+  gap: 24px;
+  width: min(100%, 320px);
+}
+
+.fieldset-settings {
+  display: grid;
+  gap: 20px;
+  width: min(100%, 320px);
+}
+
+.fieldset-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-lg);
+  background: var(--color-kumo-recessed);
+}
+
+.fieldset-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fieldset-check-label {
+  font-size: var(--text-base);
+  line-height: 20px;
+  color: var(--text-color-kumo-default);
+  cursor: pointer;
+  user-select: none;
+}
+
+.fieldset-check-label[data-disabled] {
+  color: var(--text-color-kumo-inactive);
+  cursor: not-allowed;
+}
+
+.fieldset-nested {
+  gap: 12px;
+  padding-left: 16px;
+  border-left: 2px solid var(--color-kumo-hairline);
+}
+
+.fieldset-nested-legend {
+  padding-bottom: 0;
+  border-bottom: 0;
+  font-size: var(--text-base);
+}
+
+.fieldset-badge {
+  color: var(--text-color-kumo-success);
+  background: var(--color-kumo-success-tint);
+}
+
+.fieldset-nested-legend[data-disabled] .fieldset-badge {
+  color: var(--text-color-kumo-subtle);
+  background: var(--color-kumo-fill);
+}
+
+.fieldset-options {
+  gap: 8px;
+}
+
+.fieldset-options .fieldset-legend {
+  margin-bottom: 4px;
+}
+
+.fieldset-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 0 0 1px var(--color-kumo-line);
+  transition:
+    background-color var(--duration),
+    box-shadow var(--duration);
+}
+
+.fieldset-option:has([data-checked]) {
+  background: var(--color-kumo-tint);
+  box-shadow: 0 0 0 1px var(--color-kumo-brand);
+}
+
+.fieldset-option-text {
+  display: grid;
+  gap: 2px;
+}
+
+.fieldset-option-label {
+  font-size: var(--text-base);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.fieldset-radio {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-kumo-control);
+  box-shadow: 0 0 0 1px var(--color-kumo-line);
+  cursor: pointer;
+}
+
+.fieldset-radio:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--color-kumo-base),
+    0 0 0 4px var(--color-kumo-brand);
+}
+
+.fieldset-radio[data-checked] {
+  background: var(--color-kumo-brand);
+  box-shadow: 0 0 0 1px var(--color-kumo-brand);
+}
+
+.fieldset-radio-indicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.fieldset-dialog {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.fieldset-dialog .fieldset-root {
+  width: 100%;
+}
+
+.fieldset-dialog .fieldset-legend {
+  font-size: var(--text-base);
+}
