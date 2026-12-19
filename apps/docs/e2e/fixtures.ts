@@ -37,6 +37,8 @@ export const test = base.extend<{
     })
     page.on('pageerror', (error) => errors.push(`pageerror: ${error.message}`))
     await use(async (path) => {
+      // Leaving a page cancels its payload prefetches, which Nuxt logs as NUXT_E7002 errors.
+      if (page.url() !== 'about:blank') await page.waitForLoadState('networkidle')
       await page.goto(path)
       await expect(page.locator('html[data-hydrated]')).toHaveCount(1)
       return page
